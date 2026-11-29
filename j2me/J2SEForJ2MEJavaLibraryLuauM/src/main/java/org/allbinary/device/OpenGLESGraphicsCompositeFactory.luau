@@ -1,0 +1,80 @@
+--!nonstrict
+local JR = require(("../../../allbinary_java"))
+local require, math, io, collectgarbage, string = JR.require, JR.math, JR.io, JR.collectgarbage, JR.string
+-- 
+-- AllBinary Open License Version 1 
+-- Copyright (c) 2022 AllBinary 
+--  
+-- By agreeing to this license you and any business entity you represent are 
+-- legally bound to the AllBinary Open License Version 1 legal agreement. 
+--  
+-- You may obtain the AllBinary Open License Version 1 legal agreement from 
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+--  
+-- Created By: Travis Berthelot 
+--   
+-- Generated Code Do Not Modify
+-- package org.allbinary.device
+
+local OpenGLESGraphicsCompositeFactory = {}
+JR.loaded["org.allbinary.device.OpenGLESGraphicsCompositeFactory"] = OpenGLESGraphicsCompositeFactory
+
+require("java.lang.String")
+local java_lazy, java_real = JR.java_lazy, JR.java_real
+
+local OpenGLESGraphicsFactory = java_lazy("org.allbinary.device.OpenGLESGraphicsFactory")
+
+local function java_idiv(a, b)
+    local q = a / b
+    if q < 0 then return math.ceil(q) end
+    return math.floor(q)
+end
+
+local function java_int(value)
+    -- a char (1 character string) whose type the converter did not know: (byte) name.charAt(i)
+    if type(value) == "string" then
+        local ok, code = pcall(utf8.codepoint, value)
+        if ok and code ~= nil then return code end
+        return string.byte(value) or 0
+    end
+    if value < 0 then return math.tointeger(math.ceil(value)) end
+    return math.tointeger(math.floor(value))
+end
+
+-- class table OpenGLESGraphicsCompositeFactory is declared before the requires
+OpenGLESGraphicsCompositeFactory.__index = OpenGLESGraphicsCompositeFactory
+OpenGLESGraphicsCompositeFactory.className = "OpenGLESGraphicsCompositeFactory"
+OpenGLESGraphicsCompositeFactory.javaClassName = "org.allbinary.device.OpenGLESGraphicsCompositeFactory"
+
+function OpenGLESGraphicsCompositeFactory:_init_fields()
+    self.openGLESGraphicsFactory = OpenGLESGraphicsFactory.new()
+end
+
+function OpenGLESGraphicsCompositeFactory._jinit(self)
+    OpenGLESGraphicsCompositeFactory._init_fields(self)
+    return self
+end
+
+function OpenGLESGraphicsCompositeFactory.new()
+    return OpenGLESGraphicsCompositeFactory._jinit(setmetatable({}, OpenGLESGraphicsCompositeFactory))
+end
+
+
+function OpenGLESGraphicsCompositeFactory.getInstance()
+        return OpenGLESGraphicsCompositeFactory.instance_f
+end
+
+
+function OpenGLESGraphicsCompositeFactory:set(openGLESGraphicsFactory)
+        self.openGLESGraphicsFactory = openGLESGraphicsFactory
+end
+
+
+function OpenGLESGraphicsCompositeFactory:get()
+        return self.openGLESGraphicsFactory
+end
+
+OpenGLESGraphicsCompositeFactory.instance_f = OpenGLESGraphicsCompositeFactory.new()
+
+return OpenGLESGraphicsCompositeFactory
+

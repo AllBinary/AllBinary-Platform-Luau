@@ -1,0 +1,143 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>CombatGameJavaLibraryPOMLuau</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>CombatGameJavaLibraryPOMLuau</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+
+        <!--
+
+        -->
+
+        <module>../../games/TickableJavaLibraryLuauM</module>
+
+        <module>../../games/CommonHeadsUpDisplayLibraryLuauM</module>
+
+        <module>../../../physics/MovementJavaLibraryLuauM</module>
+        <!--        -->
+        <module>../../games/PartsJavaLibraryLuauM</module>
+        <module>../../games/PickupGameJavaLibraryLuauM</module>
+
+        <module>../../../allbinary_src/licensing/HardCodedLicenseInitInfoJavaLibraryLuauM</module>
+        <module>../../../allbinary_src/licensing/FileLicenseInitInfoJavaLibraryLuauM</module>
+        <module>../../../allbinary_src/licensing/ClientInfoLicensingJavaLibraryLuauM</module>
+
+        <module>../../games/licensing/PartnerJ2MEJavaLibraryLuauM</module>
+        <!--<module>../../games/licensing/PartnerHTMLJavaLibraryLuauM</module>-->
+        <module>../../games/licensing/PartnerAndroidJavaLibraryLuauM</module>
+        <module>../../games/licensing/NoGameLicensingJavaLibraryLuauM</module>
+        <module>../../games/licensing/GameLicensingOnlyDemoJavaLibraryLuauM</module>
+        <!--<module>../../games/licensing/GameLicensingOnlyNormalJavaLibraryLuauM</module>-->
+        <module>../../games/licensing/GameLicensingBaseJavaLibraryLuauM</module>
+
+        <!--
+        <module>../../games/GameScoresBaseLibraryLuauM</module>
+        <module>../../games/GameScoresBaseHTMLLibraryLuauM</module>
+        <module>../../games/GameScoresBaseJ2MELibraryLuauM</module>
+        -->
+        <module>../../games/GameScoresLocalJavaLibraryLuauM</module>
+        <!--<module>../../games/GameScoresRemoteAndLocalJavaLibraryLuauM</module>-->
+
+        <module>../../../store/ThirdPartyStoreJavaLibraryLuauM</module>
+        <module>../../../store/NoThirdPartyStoreJavaLibraryLuauM</module>
+
+        <module>../../media/graphics/layer/CollisionLayerJavaLibraryLuauM</module>
+        <module>../../games/CollisionLibraryLuauM</module>
+
+        <module>../../games/multiplayer/AllBinaryGameClientBaseNullJavaLibraryLuauM</module>
+
+        <module>../../games/PickupLayerJavaLibraryLuauM</module>
+
+        <module>../../games/DamageGameJavaLibraryLuauM</module>
+        <module>../../games/DropJavaLibraryLuauM</module>
+        <module>../../games/WeaponLayerJavaLibraryLuauM</module>
+
+        <module>../../games/CombatGameJavaLibraryLuauM</module>
+        <module>../../games/LifeJavaLibraryLuauM</module>
+
+        <module>../../games/CommonHeadsUpDisplayCombatGameLibraryLuauM</module>
+        <module>../../games/LifeOrDeathDataJavaLibraryLuauM</module>
+
+        <module>../../games/BasicWeaponPartsJavaLibraryLuauM</module>
+        <module>../../games/weapon/WeaponPropertiesJavaLibraryLuauM</module>
+
+        <module>../../games/weapon/WeaponMineJavaLibraryLuauM</module>
+
+        <!--
+        <module>../../media/graphics/effects/fireworks/FireworksJavaLibraryLuauM</module>
+        -->
+
+        <module>../../media/graphics/geography/map/TerrainEventJavaLibraryLuauM</module>
+
+<!--
+        <module>../../media/graphics/geography/map/BasicPlatformGeographicMapJavaLibraryLuauM</module>
+        -->
+
+        <!--
+        <module>../../media/graphics/geography/map/RaceTrackP</module>
+        -->
+
+        <!--
+        XmlRpcJavaLibrary
+        RemoteXmlRpcJavaLibrary
+
+        Since POMs are built before the other libs is it best to handle this differently
+        ../../
+        <module>../../../../work/j2me/games/strategy/rts/RTSGameJavaLibraryP</module>
+        -->
+
+        <module>../../media/graphics/OtherGraphicsMediaLibraryLuauP</module>
+
+        <module>../../input/NoTouchButtonResourceAnimationJavaLibraryLuauM</module>
+        <module>../../input/TouchButtonResourceAnimationJavaLibraryLuauM</module>
+        <module>../../input/TouchButtonResourceOpenGLESAnimationJavaLibraryLuauM</module>
+
+        <module>../../input/TrackingEventJavaLibraryLuauM</module>
+        <module>../../../game/behavior/BehaviorLibraryLuauP</module>
+
+        <module>../../media/sound/OtherSoundMediaLibraryLuauP</module>
+
+        <module>../../../allbinary_src/licensing/ApplicationConfigurationJavaLibraryLuauM</module>
+        <module>../../../allbinary_src/licensing/ApplicationConfigurationNoFSJavaLibraryLuauM</module>
+        <module>../../input/AllBinaryMagneticFieldSensorJavaLibraryLuauM</module>
+        <module>../../android/VirtualKeyboardJavaLibraryLuauM</module>
+
+    </modules>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+
+</project>
+

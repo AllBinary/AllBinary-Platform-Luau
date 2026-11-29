@@ -1,0 +1,164 @@
+--!nonstrict
+local JR = require(("../../../../allbinary_java"))
+local require, math, io, collectgarbage, string = JR.require, JR.math, JR.io, JR.collectgarbage, JR.string
+-- Generated Code Do Not Modify
+-- package org.allbinary.physics.movement
+
+local PreciseConstantVelocityMovement = {}
+JR.loaded["org.allbinary.physics.movement.PreciseConstantVelocityMovement"] = PreciseConstantVelocityMovement
+
+require("java.lang.String")
+local java_lazy, java_real = JR.java_lazy, JR.java_real
+
+local AllBinaryGameLayer = java_lazy("org.allbinary.game.layer.AllBinaryGameLayer")
+local BasicVelocityProperties = java_lazy("org.allbinary.game.physics.velocity.BasicVelocityProperties")
+local BasicDecimal = java_lazy("org.allbinary.logic.math.BasicDecimal")
+local MathUtil = java_lazy("org.allbinary.logic.math.MathUtil")
+local ScaleFactorFactory = java_lazy("org.allbinary.logic.math.ScaleFactorFactory")
+local BasicConstantVelocityMovement = require("org.allbinary.physics.movement.BasicConstantVelocityMovement")
+
+-- Sub interfaces: the interface tables a class implements (java_interfaces) and the interfaces they extend
+local function java_is_interface(interface, name, depth)
+    interface = java_real(interface)
+    if type(interface) ~= "table" or depth > 32 then return false end
+    if rawget(interface, "className") == name then return true end
+    local interfaces = rawget(interface, "java_interfaces")
+    if interfaces ~= nil then
+        for _, each in pairs(interfaces()) do if java_is_interface(each, name, depth + 1) then return true end end
+    end
+    local parent = getmetatable(interface)
+    return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
+end
+
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    while type(class) == "table" do
+        class = java_real(class)
+        if rawget(class, "className") == name then return true end
+        local implements = rawget(class, "java_implements")
+        if implements ~= nil and string.find(implements, " " .. name .. " ", 1, true) then return true end
+        local interfaces = rawget(class, "java_interfaces")
+        if interfaces ~= nil then
+            for _, each in pairs(interfaces()) do if java_is_interface(each, name, 0) then return true end end
+        end
+        local parent = getmetatable(class)
+        if parent ~= nil then class = parent.__index
+        else
+            local index = rawget(class, "__index")
+            if index ~= class then class = index else class = nil end
+        end
+    end
+    return false
+end
+
+local function java_super_init(base, self, ...)
+    local init = rawget(base, "_jinit")
+    if init ~= nil then return init(self, ...) end
+    if base.new ~= nil then
+        local object = base.new(...)
+        if type(object) == "table" then
+            for key, value in pairs(object) do if rawget(self, key) == nil then self[key] = value end end
+        end
+    end
+end
+
+local function java_overload(class, name, count, test)
+    local parent = getmetatable(class)
+    local base = parent and parent.__index
+    if type(base) ~= "table" or base == class then return end
+    local override = rawget(class, name)
+    local mangled = name .. "_j" .. count
+    -- an inherited overload with the same count and other parameter types (Control.drawBackground(hDC, rect, pixel, tx, ty)
+    -- and Canvas.drawBackground(gc, x, y, width, height)) is called when the arguments do not match the override
+    local typed = function(self, ...)
+        if test == nil or test(...) then return override(self, ...) end
+        local inherited = base[mangled]
+        if inherited == nil then local plain = base[name] if plain ~= nil and plain ~= base[name .. "__jdispatcher"] then inherited = plain end end
+        if inherited == nil or inherited == override then return override(self, ...) end
+        return inherited(self, ...)
+    end
+    class[mangled] = typed
+    -- the inherited method is looked up at the call: the base class can still be loading (require cycle)
+    local dispatcher = function(self, ...)
+        if select("#", ...) == count then return typed(self, ...) end
+        local inherited = base[name]
+        if inherited == nil then return override(self, ...) end
+        return inherited(self, ...)
+    end
+    class[name] = dispatcher
+    class[name .. "__jdispatcher"] = dispatcher
+end
+
+local function java_idiv(a, b)
+    local q = a / b
+    if q < 0 then return math.ceil(q) end
+    return math.floor(q)
+end
+
+local function java_int(value)
+    -- a char (1 character string) whose type the converter did not know: (byte) name.charAt(i)
+    if type(value) == "string" then
+        local ok, code = pcall(utf8.codepoint, value)
+        if ok and code ~= nil then return code end
+        return string.byte(value) or 0
+    end
+    if value < 0 then return math.tointeger(math.ceil(value)) end
+    return math.tointeger(math.floor(value))
+end
+
+-- class table PreciseConstantVelocityMovement is declared before the requires
+PreciseConstantVelocityMovement.__index = PreciseConstantVelocityMovement
+PreciseConstantVelocityMovement.className = "PreciseConstantVelocityMovement"
+PreciseConstantVelocityMovement.javaClassName = "org.allbinary.physics.movement.PreciseConstantVelocityMovement"
+setmetatable(PreciseConstantVelocityMovement, {__index = BasicConstantVelocityMovement})
+
+function PreciseConstantVelocityMovement:_init_fields()
+    if self.accumulatedX == nil then self.accumulatedX = 0 end
+    if self.accumulatedY == nil then self.accumulatedY = 0 end
+    if self.accumulatedZ == nil then self.accumulatedZ = 0 end
+    self.factorValue = ScaleFactorFactory.getInstance().DEFAULT_SCALE_VALUE
+end
+
+
+function PreciseConstantVelocityMovement._jinit(self, basicDecimal, velocityProperties)
+    java_super_init(BasicConstantVelocityMovement, self, basicDecimal, velocityProperties)
+    PreciseConstantVelocityMovement._init_fields(self)
+        -- super(...) made self above
+    return self
+end
+
+function PreciseConstantVelocityMovement.new(...)
+    local self = setmetatable({}, PreciseConstantVelocityMovement)
+    PreciseConstantVelocityMovement._jinit(self, ...)
+    return self
+end
+
+
+function PreciseConstantVelocityMovement:init(speedBasicDecimal, angle, otherAngle)
+end
+java_overload(PreciseConstantVelocityMovement, "init", 3, function(java_a1, java_a2, java_a3) return true and (java_a1 == nil or java_is(java_a1, "BasicDecimal")) and type(java_a2) == "number" and type(java_a3) == "number" end)
+
+
+-- throws Exception
+function PreciseConstantVelocityMovement:process(layer)
+        local mathUtil = MathUtil.getInstance()
+        local velocityProperties = self:getVelocityProperties()
+        self.accumulatedX = java_int((self.accumulatedX + velocityProperties:getVelocityXBasicDecimalP():getUnscaled()))
+        self.accumulatedY = java_int((self.accumulatedY + velocityProperties:getVelocityYBasicDecimalP():getUnscaled()))
+        self.accumulatedZ = java_int((self.accumulatedZ + velocityProperties:getVelocityZBasicDecimalP():getUnscaled()))
+        layer:moveDXYZ(java_idiv(self.accumulatedX, self.factorValue), java_idiv(self.accumulatedY, self.factorValue), java_idiv(self.accumulatedZ, self.factorValue))
+        if mathUtil:abs(self.accumulatedX) > self.factorValue then
+            self.accumulatedX = 0
+        end
+        if mathUtil:abs(self.accumulatedY) > self.factorValue then
+            self.accumulatedY = 0
+        end
+        if mathUtil:abs(self.accumulatedZ) > self.factorValue then
+            self.accumulatedZ = 0
+        end
+end
+java_overload(PreciseConstantVelocityMovement, "process", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "AllBinaryGameLayer")) end)
+
+return PreciseConstantVelocityMovement
+

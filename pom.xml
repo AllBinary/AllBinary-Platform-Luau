@@ -1,0 +1,69 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>AllBinaryPlatformPOMLuau</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>AllBinaryPlatformPOMLuau</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+
+        <!--
+        -->
+        <module>../working_thirdpartyluau/embedded/j2me/microemulator/2_0_4/microemu-cldcLuau</module>
+        <module>../working_thirdpartyluau/embedded/j2me/microemulator/2_0_4/microemu-midpLuau</module>
+        <module>../working_thirdpartyluau/embedded/j2me/microemulator/2_0_4/microemu-extensions/microemu-jsr-135Luau</module>
+        
+        <module>./j2me/AllBinaryBaseLibraryPOLuauM</module>
+        <module>./j2me/AllBinaryJ2MELibraryLuauP</module>
+        <module>./AllBinaryPersistenceLibraryLuauP</module>
+
+        <!--<module>./automation/InputAutomationToolsLuauP</module>-->
+        <module>./graphics/GraphicsToolsLuauP</module>
+        <!--<module>./allbinary_src/FreeblisketJavaLibraryLuauP</module>-->
+        <module>./j2me/games/platform/AllBinaryOnAllPlatformsJavaLibraryLuauP</module>
+
+        <!--
+        <module>./j2me/media/graphics/animation/image/AllBinaryHTMLImageAnimationRotationJavaLibraryLuauM</module>
+        <module>./j2me/media/graphics/animation/image/AllBinaryHTML2ImageAnimationRotationJavaLibraryLuauM</module>
+        -->
+        <!--<module>./j2me/media/graphics/animation/image/AllBinaryJ2SEImageAnimationRotationJavaLibraryLuauM</module>-->
+        <!--<module>./j2me/games/Resources/sounds/release/GameSoundsJ2SEOggResourcesJavaLibraryLuauM</module>-->
+        <!--<module>./graphics/opengl/AllBinaryJOGLResourcesJavaLibraryLuauM</module>-->
+
+    </modules>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+
+</project>
+

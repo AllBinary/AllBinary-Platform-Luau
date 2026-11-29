@@ -1,0 +1,88 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryBaseLibraryPOMLuau</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryBaseLibraryPOMLuau</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        <module>../CommonJavaLibraryLuauM</module>
+        <module>../TempBaseJavaLibraryLuauM</module>
+        
+        <module>../../allbinary_src/LogLuauM</module>
+        <module>../../allbinary_src/allbinary_src_designpatterns_srcLuauM</module>
+        <module>../../allbinary_src/data/BaseDataJavaLibraryLuauM</module>
+        <module>../../allbinary_src/cache/BaseCacheJavaLibraryLuauM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJavaLibraryLuauM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJ2MEJavaLibraryLuauM</module>
+
+        <module>../ExceptionHTMLJavaLibraryLuauM</module>
+        <module>../J2MEExceptionLibraryLuauM</module>
+        <module>../../allbinary_src/J2SEExceptionLibraryLuauM</module>
+        <module>../J2MEUtilJavaLibraryLuauM</module>
+        <module>../J2MEColorJavaLibraryLuauM</module>
+        <module>../EventJ2MELibraryLuauM</module>
+
+        <module>../../allbinary_src/LogNoPlatformJavaLibraryLuauM</module>
+        <module>../../allbinary_src/LogJ2MEJavaLibraryLuauM</module>
+        <module>../../allbinary_src/LogJ2SEJavaLibraryLuauM</module>
+<!--        <module>../../allbinary_src/LogAndroidJavaLibraryLuauM</module>-->
+        <module>../logging/LoggingNoneLuauM</module>
+        <module>../logging/LoggingJ2MEAllLuauM</module>
+        <module>../logging/LoggingJ2MEExceptionLuauM</module>
+<!--        <module>../logging/LoggingAndroidAllLuauM</module>-->
+        <!--
+        //While it is a possible dependency option it really does not fit here
+        //as such it is actually build in the final POM builds instead
+        <module>../logging/LoggingRemoteExceptionLuauM</module>  
+        -->
+        
+        <module>../J2MEWindowingJavaLibraryLuauM</module>
+        
+        <module>../lib/BaseMathLibraryLuauM</module>
+        <module>../lib/BasicMathLibraryLuauM</module>
+        
+        <module>../../allbinary_src/ThreadLibraryLuauM</module>
+        <!--<module>../../allbinary_src/ThreadHTMLLibraryLuauM</module>-->
+        <module>../../replace_these_stub_projects/allbinary_src/NoneOnlyJavaLibraryLuauM</module>
+        <module>../../allbinary_src/ThreadJ2MELibraryLuauM</module>
+        <module>../time/TimeJavaLibraryLuauM</module>
+
+        <module>../statistics/ApplicationStatisticsJ2SELibraryLuauM</module>
+        <module>../statistics/ApplicationStatisticsJ2MELibraryLuauM</module>
+        <module>../statistics/ApplicationStatisticsJavaLibraryLuauM</module>
+
+        <module>../../allbinary_src/logging/BasicLogConfigTypeJavaLibraryLuauM</module>
+        <module>../../allbinary_src/logging/LogConfigTypeGameClientJavaLibraryLuauM</module>
+
+        <module>../../allbinary_src/hardware/HardwareLibraryPOLuauM</module>
+
+        <module>../lib/TrigBaseLibraryLuauM</module>
+
+    </modules>
+
+</project>
+

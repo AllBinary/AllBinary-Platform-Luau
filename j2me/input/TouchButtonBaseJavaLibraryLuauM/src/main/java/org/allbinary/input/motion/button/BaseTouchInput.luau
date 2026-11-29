@@ -1,0 +1,80 @@
+--!nonstrict
+local JR = require(("../../../../../allbinary_java"))
+local require, math, io, collectgarbage, string = JR.require, JR.math, JR.io, JR.collectgarbage, JR.string
+--
+-- AllBinary Open License Version 1
+-- Copyright (c) 2011 AllBinary
+-- 
+-- By agreeing to this license you and any business entity you represent are
+-- legally bound to the AllBinary Open License Version 1 legal agreement.
+-- 
+-- You may obtain the AllBinary Open License Version 1 legal agreement from
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- 
+-- Created By: Travis Berthelot
+--  
+-- Generated Code Do Not Modify
+-- package org.allbinary.input.motion.button
+
+local BaseTouchInput = {}
+JR.loaded["org.allbinary.input.motion.button.BaseTouchInput"] = BaseTouchInput
+
+require("java.lang.String")
+local java_lazy, java_real = JR.java_lazy, JR.java_real
+
+local CommonStrings = java_lazy("org.allbinary.string.CommonStrings")
+local BasicArrayList = java_lazy("org.allbinary.util.BasicArrayList")
+local BasicArrayListUtil = java_lazy("org.allbinary.util.BasicArrayListUtil")
+
+local function java_idiv(a, b)
+    local q = a / b
+    if q < 0 then return math.ceil(q) end
+    return math.floor(q)
+end
+
+local function java_int(value)
+    -- a char (1 character string) whose type the converter did not know: (byte) name.charAt(i)
+    if type(value) == "string" then
+        local ok, code = pcall(utf8.codepoint, value)
+        if ok and code ~= nil then return code end
+        return string.byte(value) or 0
+    end
+    if value < 0 then return math.tointeger(math.ceil(value)) end
+    return math.tointeger(math.floor(value))
+end
+
+-- class table BaseTouchInput is declared before the requires
+BaseTouchInput.__index = BaseTouchInput
+BaseTouchInput.className = "BaseTouchInput"
+BaseTouchInput.javaClassName = "org.allbinary.input.motion.button.BaseTouchInput"
+
+function BaseTouchInput:_init_fields()
+    self.commonStrings = CommonStrings.getInstance()
+    self.basicArrayListUtil = BasicArrayListUtil.getInstance()
+end
+
+
+function BaseTouchInput._jinit(self)
+    BaseTouchInput._init_fields(self)
+    return self
+end
+
+function BaseTouchInput.new(...)
+    local self = setmetatable({}, BaseTouchInput)
+    BaseTouchInput._jinit(self, ...)
+    return self
+end
+
+
+function BaseTouchInput:getList()
+        return self.basicArrayListUtil:getImmutableInstance()
+end
+
+
+function BaseTouchInput:toString()
+        return (getmetatable(self).javaClassName or getmetatable(self).className)
+end
+BaseTouchInput.__tostring = function(self) return self:toString() end
+
+return BaseTouchInput
+

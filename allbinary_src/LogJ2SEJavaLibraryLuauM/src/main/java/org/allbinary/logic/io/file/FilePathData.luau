@@ -1,0 +1,77 @@
+--!nonstrict
+local JR = require(("../../../../../allbinary_java"))
+local require, math, io, collectgarbage, string = JR.require, JR.math, JR.io, JR.collectgarbage, JR.string
+--
+-- AllBinary Open License Version 1
+-- Copyright (c) 2011 AllBinary
+-- 
+-- By agreeing to this license you and any business entity you represent are
+-- legally bound to the AllBinary Open License Version 1 legal agreement.
+-- 
+-- You may obtain the AllBinary Open License Version 1 legal agreement from
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- 
+-- Created By: Travis Berthelot
+--   
+-- Generated Code Do Not Modify
+-- package org.allbinary.logic.io.file
+
+local FilePathData = {}
+JR.loaded["org.allbinary.logic.io.file.FilePathData"] = FilePathData
+
+require("java.lang.String")
+local java_lazy, java_real = JR.java_lazy, JR.java_real
+
+local File = java_lazy("java.io.File")
+
+local function java_idiv(a, b)
+    local q = a / b
+    if q < 0 then return math.ceil(q) end
+    return math.floor(q)
+end
+
+local function java_int(value)
+    -- a char (1 character string) whose type the converter did not know: (byte) name.charAt(i)
+    if type(value) == "string" then
+        local ok, code = pcall(utf8.codepoint, value)
+        if ok and code ~= nil then return code end
+        return string.byte(value) or 0
+    end
+    if value < 0 then return math.tointeger(math.ceil(value)) end
+    return math.tointeger(math.floor(value))
+end
+
+-- class table FilePathData is declared before the requires
+FilePathData.__index = FilePathData
+FilePathData.className = "FilePathData"
+FilePathData.javaClassName = "org.allbinary.logic.io.file.FilePathData"
+
+function FilePathData:_init_fields()
+    self.SEPARATORCHAR = File.separatorChar
+    self.PATH_START = File.separator
+end
+
+
+function FilePathData.getInstance()
+        return FilePathData.instance_f
+end
+
+
+function FilePathData._jinit(self)
+    FilePathData._init_fields(self)
+        if File.separatorChar == "\\" then
+            self.PATH_START = File.separator + File.separator
+        end
+    return self
+end
+
+function FilePathData.new(...)
+    local self = setmetatable({}, FilePathData)
+    FilePathData._jinit(self, ...)
+    return self
+end
+
+FilePathData.instance_f = FilePathData.new()
+
+return FilePathData
+

@@ -1,0 +1,117 @@
+--!nonstrict
+local JR = require(("../../../../allbinary_java"))
+local require, math, io, collectgarbage, string = JR.require, JR.math, JR.io, JR.collectgarbage, JR.string
+-- Generated Code Do Not Modify
+-- package org.allbinary.logic.math
+
+local MathUtil = {}
+JR.loaded["org.allbinary.logic.math.MathUtil"] = MathUtil
+
+require("java.lang.String")
+local java_lazy, java_real = JR.java_lazy, JR.java_real
+
+local JsType = java_lazy("jsinterop.annotations.JsType")
+
+local function java_idiv(a, b)
+    local q = a / b
+    if q < 0 then return math.ceil(q) end
+    return math.floor(q)
+end
+
+local function java_int(value)
+    -- a char (1 character string) whose type the converter did not know: (byte) name.charAt(i)
+    if type(value) == "string" then
+        local ok, code = pcall(utf8.codepoint, value)
+        if ok and code ~= nil then return code end
+        return string.byte(value) or 0
+    end
+    if value < 0 then return math.tointeger(math.ceil(value)) end
+    return math.tointeger(math.floor(value))
+end
+
+-- class table MathUtil is declared before the requires
+MathUtil.__index = MathUtil
+MathUtil.className = "MathUtil"
+MathUtil.javaClassName = "org.allbinary.logic.math.MathUtil"
+
+function MathUtil:_init_fields()
+    self.ACCURACY = 100
+end
+
+function MathUtil._jinit(self)
+    MathUtil._init_fields(self)
+    return self
+end
+
+function MathUtil.new()
+    return MathUtil._jinit(setmetatable({}, MathUtil))
+end
+
+
+function MathUtil.getInstance()
+        return MathUtil.instance_f
+end
+
+
+function MathUtil:getTotalDigits(digits)
+        local total = 0
+        while digits > 0 do
+            digits = java_idiv(digits, 10)
+            total = total + 1
+        end
+        return total
+end
+
+
+function MathUtil:sqrt(value)
+        if value <= 1 then
+            return value
+        end
+        local accumulated = JR.arshift(value, 1)
+        local result = JR.arshift((accumulated + (java_idiv(value, accumulated))), 1)
+        repeat
+            accumulated = result
+            result = JR.arshift((accumulated + (java_idiv(value, accumulated))), 1)
+        until not (accumulated > result)
+        return accumulated
+end
+
+
+function MathUtil:sqrtd(x)
+        if x == 0 then
+            return 0.0
+        end
+        if x < 0 then
+            return -1.0
+        end
+        local result = (x + 0.0)
+        for index = 0, self.ACCURACY - 1 do
+            result = (result + ((x + 0.0) / result)) / 2.0
+        end
+        return result
+end
+
+
+function MathUtil:abs(value)
+        return (function() if (value < 0) then return -value else return value end end)()
+end
+
+
+function MathUtil:abslong(value)
+        return (function() if (value < 0) then return -value else return value end end)()
+end
+
+
+function MathUtil:min(value, value2)
+        return (function() if (value <= value2) then return value else return value2 end end)()
+end
+
+
+function MathUtil:max(value, value2)
+        return (function() if (value >= value2) then return value else return value2 end end)()
+end
+
+MathUtil.instance_f = MathUtil.new()
+
+return MathUtil
+

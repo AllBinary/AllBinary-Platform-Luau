@@ -1,0 +1,179 @@
+--!nonstrict
+local JR = require(("../../../../allbinary_java"))
+local require, math, io, collectgarbage, string = JR.require, JR.math, JR.io, JR.collectgarbage, JR.string
+--
+-- AllBinary Open License Version 1
+-- Copyright (c) 2011 AllBinary
+-- 
+-- By agreeing to this license you and any business entity you represent are
+-- legally bound to the AllBinary Open License Version 1 legal agreement.
+-- 
+-- You may obtain the AllBinary Open License Version 1 legal agreement from
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- 
+-- Created By: Travis Berthelot
+--  
+-- Generated Code Do Not Modify
+-- package org.allbinary.game.paint
+
+local ColorFillBasePaintable = {}
+JR.loaded["org.allbinary.game.paint.ColorFillBasePaintable"] = ColorFillBasePaintable
+
+require("java.lang.String")
+local java_lazy, java_real = JR.java_lazy, JR.java_real
+
+local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
+local BasicColor = java_lazy("org.allbinary.graphics.color.BasicColor")
+local BasicColorFactory = java_lazy("org.allbinary.graphics.color.BasicColorFactory")
+local ColorCompositeInterface = java_lazy("org.allbinary.graphics.color.ColorCompositeInterface")
+local Paintable = require("org.allbinary.graphics.paint.Paintable")
+
+-- Sub interfaces: the interface tables a class implements (java_interfaces) and the interfaces they extend
+local function java_is_interface(interface, name, depth)
+    interface = java_real(interface)
+    if type(interface) ~= "table" or depth > 32 then return false end
+    if rawget(interface, "className") == name then return true end
+    local interfaces = rawget(interface, "java_interfaces")
+    if interfaces ~= nil then
+        for _, each in pairs(interfaces()) do if java_is_interface(each, name, depth + 1) then return true end end
+    end
+    local parent = getmetatable(interface)
+    return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
+end
+
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    while type(class) == "table" do
+        class = java_real(class)
+        if rawget(class, "className") == name then return true end
+        local implements = rawget(class, "java_implements")
+        if implements ~= nil and string.find(implements, " " .. name .. " ", 1, true) then return true end
+        local interfaces = rawget(class, "java_interfaces")
+        if interfaces ~= nil then
+            for _, each in pairs(interfaces()) do if java_is_interface(each, name, 0) then return true end end
+        end
+        local parent = getmetatable(class)
+        if parent ~= nil then class = parent.__index
+        else
+            local index = rawget(class, "__index")
+            if index ~= class then class = index else class = nil end
+        end
+    end
+    return false
+end
+
+local function java_super_init(base, self, ...)
+    local init = rawget(base, "_jinit")
+    if init ~= nil then return init(self, ...) end
+    if base.new ~= nil then
+        local object = base.new(...)
+        if type(object) == "table" then
+            for key, value in pairs(object) do if rawget(self, key) == nil then self[key] = value end end
+        end
+    end
+end
+
+local function java_overload(class, name, count, test)
+    local parent = getmetatable(class)
+    local base = parent and parent.__index
+    if type(base) ~= "table" or base == class then return end
+    local override = rawget(class, name)
+    local mangled = name .. "_j" .. count
+    -- an inherited overload with the same count and other parameter types (Control.drawBackground(hDC, rect, pixel, tx, ty)
+    -- and Canvas.drawBackground(gc, x, y, width, height)) is called when the arguments do not match the override
+    local typed = function(self, ...)
+        if test == nil or test(...) then return override(self, ...) end
+        local inherited = base[mangled]
+        if inherited == nil then local plain = base[name] if plain ~= nil and plain ~= base[name .. "__jdispatcher"] then inherited = plain end end
+        if inherited == nil or inherited == override then return override(self, ...) end
+        return inherited(self, ...)
+    end
+    class[mangled] = typed
+    -- the inherited method is looked up at the call: the base class can still be loading (require cycle)
+    local dispatcher = function(self, ...)
+        if select("#", ...) == count then return typed(self, ...) end
+        local inherited = base[name]
+        if inherited == nil then return override(self, ...) end
+        return inherited(self, ...)
+    end
+    class[name] = dispatcher
+    class[name .. "__jdispatcher"] = dispatcher
+end
+
+local function java_idiv(a, b)
+    local q = a / b
+    if q < 0 then return math.ceil(q) end
+    return math.floor(q)
+end
+
+local function java_int(value)
+    -- a char (1 character string) whose type the converter did not know: (byte) name.charAt(i)
+    if type(value) == "string" then
+        local ok, code = pcall(utf8.codepoint, value)
+        if ok and code ~= nil then return code end
+        return string.byte(value) or 0
+    end
+    if value < 0 then return math.tointeger(math.ceil(value)) end
+    return math.tointeger(math.floor(value))
+end
+
+-- class table ColorFillBasePaintable is declared before the requires
+ColorFillBasePaintable.__index = ColorFillBasePaintable
+ColorFillBasePaintable.className = "ColorFillBasePaintable"
+ColorFillBasePaintable.javaClassName = "org.allbinary.game.paint.ColorFillBasePaintable"
+setmetatable(ColorFillBasePaintable, {__index = Paintable})
+ColorFillBasePaintable.java_implements = " ColorCompositeInterface "
+ColorFillBasePaintable.java_interfaces = function() return {ColorCompositeInterface} end
+
+function ColorFillBasePaintable:_init_fields()
+    self.basicColor = BasicColorFactory.getInstance().WHITE
+    if self.colorP == nil then self.colorP = 0 end
+end
+
+
+function ColorFillBasePaintable._jinit(self, basicColor)
+    java_super_init(Paintable, self)
+    ColorFillBasePaintable._init_fields(self)
+        self:setBasicColorP(basicColor)
+    return self
+end
+
+function ColorFillBasePaintable.new(...)
+    local self = setmetatable({}, ColorFillBasePaintable)
+    ColorFillBasePaintable._jinit(self, ...)
+    return self
+end
+
+
+function ColorFillBasePaintable:setBasicColorP(basicColor)
+        self.basicColor = basicColor
+        self:setColor(math.tointeger(self:getBasicColorP() // 1))
+end
+java_overload(ColorFillBasePaintable, "setBasicColorP", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "BasicColor")) end)
+
+
+function ColorFillBasePaintable:getBasicColorP()
+        return self.basicColor
+end
+java_overload(ColorFillBasePaintable, "getBasicColorP", 0)
+
+
+function ColorFillBasePaintable:getColor()
+        return self.colorP
+end
+java_overload(ColorFillBasePaintable, "getColor", 0)
+
+
+function ColorFillBasePaintable:setColor(color)
+        self.colorP = color
+end
+java_overload(ColorFillBasePaintable, "setColor", 1, function(java_a1) return true and type(java_a1) == "number" end)
+
+
+function ColorFillBasePaintable:paint(graphics)
+end
+java_overload(ColorFillBasePaintable, "paint", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "Graphics")) end)
+
+return ColorFillBasePaintable
+
