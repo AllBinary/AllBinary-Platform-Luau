@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.logic.io.file.SimpleFileUtil"] = SimpleFileUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local ByteArrayOutputStream = java_lazy("java.io.ByteArrayOutputStream")
 local InputStream = java_lazy("java.io.InputStream")
 local OutputStream = java_lazy("java.io.OutputStream")
@@ -130,11 +132,11 @@ function SimpleFileUtil:loadFileAsListReturnLine(inputStream, max, byteArray1, i
         local returnLine = 0
         while index < size do
             startIndex = index
-            while index < size - 1 and byteArray[index + 1] ~= string.byte("\n") do
+            while index < size - 1 and byteArray[index + 1] ~= require("allbinary_java").char_code("\n") do
                 index = index + 1
             end
             if includeReturnLine == 0 then
-                if index > 0 and byteArray[index - 1 + 1] == string.byte("\r") then
+                if index > 0 and byteArray[index - 1 + 1] == require("allbinary_java").char_code("\r") then
                     returnLine = 1
                 else
                     returnLine = 0

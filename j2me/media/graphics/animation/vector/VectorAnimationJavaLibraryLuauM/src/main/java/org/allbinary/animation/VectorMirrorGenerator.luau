@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.animation.VectorMirrorGenerator"] = VectorMirrorGenerat
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local PointFactory = java_lazy("org.allbinary.graphics.PointFactory")
 local BasicGraphicsPipeline = java_lazy("org.allbinary.graphics.pipeline.BasicGraphicsPipeline")
 local NullUtil = java_lazy("org.allbinary.logic.NullUtil")
@@ -44,9 +45,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -64,6 +63,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_idiv(a, b)
@@ -97,6 +108,7 @@ end
 function VectorMirrorGenerator.getInstance()
         return VectorMirrorGenerator.instance_f
 end
+VectorMirrorGenerator.getInstance__static = VectorMirrorGenerator.getInstance
 
 
 function VectorMirrorGenerator._jinit(self)
@@ -162,6 +174,14 @@ function VectorMirrorGenerator:getInstance_j2(...)
     local java_a1, java_a2 = ...
     if true and (java_a1 == nil or (type(java_a1) == "table" and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == "table"))) and math.type(java_a2) == "integer" then return VectorMirrorGenerator.getInstance_j2_1(self, ...) end
     return VectorMirrorGenerator.getInstance_j2_2(self, ...)
+end
+VectorMirrorGenerator.getInstance__instance = VectorMirrorGenerator.getInstance
+function VectorMirrorGenerator.getInstance(...)
+                
+    if select("#", ...) == 0 then return VectorMirrorGenerator.getInstance__static() end
+                
+    return VectorMirrorGenerator.getInstance__instance(...)
+                
 end
 
 VectorMirrorGenerator.instance_f = VectorMirrorGenerator.new()

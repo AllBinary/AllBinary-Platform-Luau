@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.health.HealthBarAnimation"] = HealthBarAnimation
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local Animation = require("org.allbinary.animation.Animation")
 local BasicHudFactory = java_lazy("org.allbinary.game.graphics.hud.BasicHudFactory")
 local BasicColorFactory = java_lazy("org.allbinary.graphics.color.BasicColorFactory")
@@ -53,9 +54,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -73,6 +72,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_super_init(base, self, ...)
@@ -140,7 +151,7 @@ function HealthBarAnimation:_init_fields()
     self.basicColorFactory = BasicColorFactory.getInstance()
     if self.x2 == nil then self.x2 = 0 end
     if self.thickness == nil then self.thickness = 0 end
-    if self.location == nil then self.location = nil end
+    if self.location == nil then self.location = 0 end
     if self.allbinaryLayer == nil then self.allbinaryLayer = nil end
 end
 
@@ -176,16 +187,16 @@ function HealthBarAnimation:onHealthChange(newX2)
         local quarter = (JR.arshift(self.allbinaryLayer:getWidth(), 2))
         if self.x2 > quarter * 3 then
             self.basicColor = self.basicColorFactory.GREEN
-            self.colorP = math.tointeger(self.basicColor // 1)
+            self.colorP = require("allbinary_java").number_value(self.basicColor, "intValue")
         elseif self.x2 > quarter * 2 then
             self.basicColor = self.basicColorFactory.YELLOW
-            self.colorP = math.tointeger(self.basicColor // 1)
+            self.colorP = require("allbinary_java").number_value(self.basicColor, "intValue")
         elseif self.x2 > quarter then
             self.basicColor = self.basicColorFactory.ORANGE
-            self.colorP = math.tointeger(self.basicColor // 1)
+            self.colorP = require("allbinary_java").number_value(self.basicColor, "intValue")
         else
             self.basicColor = self.basicColorFactory.RED
-            self.colorP = math.tointeger(self.basicColor // 1)
+            self.colorP = require("allbinary_java").number_value(self.basicColor, "intValue")
         end
 end
 java_overload(HealthBarAnimation, "onHealthChange", 1, function(java_a1) return true and type(java_a1) == "number" end)

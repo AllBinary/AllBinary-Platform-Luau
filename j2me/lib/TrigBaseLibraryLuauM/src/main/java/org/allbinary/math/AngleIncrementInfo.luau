@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.math.AngleIncrementInfo"] = AngleIncrementInfo
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Integer = JR.java_lazy("java.lang.Integer")
 local JsType = java_lazy("jsinterop.annotations.JsType")
 local SmallIntegerSingletonFactory = java_lazy("org.allbinary.logic.math.SmallIntegerSingletonFactory")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")
@@ -54,7 +56,7 @@ AngleIncrementInfo.className = "AngleIncrementInfo"
 AngleIncrementInfo.javaClassName = "org.allbinary.math.AngleIncrementInfo"
 
 function AngleIncrementInfo:_init_fields()
-    if self.angleIncrement == nil then self.angleIncrement = nil end
+    if self.angleIncrement == nil then self.angleIncrement = 0 end
     if self.DOWN_FRAME == nil then self.DOWN_FRAME = nil end
     if self.UP_FRAME == nil then self.UP_FRAME = nil end
     if self.LEFT_FRAME == nil then self.LEFT_FRAME = nil end
@@ -100,19 +102,19 @@ AngleIncrementInfo.__tostring = function(self) return self:toString() end
 
 function AngleIncrementInfo:getClosestGeneralDirection(angle)
         local closestDirection = SmallIntegerSingletonFactory.getInstance():getAt(360)
-        if math.tointeger(self.UP_FRAME // 1) - angle < math.tointeger(closestDirection // 1) - angle then
+        if require("allbinary_java").number_value(self.UP_FRAME, "intValue") - angle < require("allbinary_java").number_value(closestDirection, "intValue") - angle then
             closestDirection = self.UP_FRAME
         end
-        if math.tointeger(self.DOWN_FRAME // 1) - angle < math.tointeger(closestDirection // 1) - angle then
+        if require("allbinary_java").number_value(self.DOWN_FRAME, "intValue") - angle < require("allbinary_java").number_value(closestDirection, "intValue") - angle then
             closestDirection = self.DOWN_FRAME
         end
-        if math.tointeger(self.LEFT_FRAME // 1) - angle < math.tointeger(closestDirection // 1) - angle then
+        if require("allbinary_java").number_value(self.LEFT_FRAME, "intValue") - angle < require("allbinary_java").number_value(closestDirection, "intValue") - angle then
             closestDirection = self.LEFT_FRAME
         end
-        if math.tointeger(self.RIGHT_FRAME // 1) - angle < math.tointeger(closestDirection // 1) - angle then
+        if require("allbinary_java").number_value(self.RIGHT_FRAME, "intValue") - angle < require("allbinary_java").number_value(closestDirection, "intValue") - angle then
             closestDirection = self.RIGHT_FRAME
         end
-        return math.tointeger(closestDirection // 1)
+        return require("allbinary_java").number_value(closestDirection, "intValue")
 end
 
 AngleIncrementInfo.INCREMENT = "Inc: "

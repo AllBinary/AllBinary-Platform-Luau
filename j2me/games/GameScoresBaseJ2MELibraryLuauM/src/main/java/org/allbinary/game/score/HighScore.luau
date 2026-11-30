@@ -22,6 +22,9 @@ JR.loaded["org.allbinary.game.score.HighScore"] = HighScore
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Long = JR.java_lazy("java.lang.Long")
+local Exception = JR.java_lazy("java.lang.Exception")
 local ByteArrayOutputStream = java_lazy("java.io.ByteArrayOutputStream")
 local DataOutputStream = java_lazy("java.io.DataOutputStream")
 local GameInfo = java_lazy("org.allbinary.game.GameInfo")
@@ -51,10 +54,10 @@ HighScore.className = "HighScore"
 HighScore.javaClassName = "org.allbinary.game.score.HighScore"
 
 function HighScore:_init_fields()
-    if self.id == nil then self.id = nil end
+    if self.id == nil then self.id = 0 end
     if self.name_f == nil then self.name_f = nil end
     if self.gameInfo == nil then self.gameInfo = nil end
-    if self.score == nil then self.score = nil end
+    if self.score == nil then self.score = 0 end
     if self.scoreString == nil then self.scoreString = nil end
 end
 

@@ -22,6 +22,10 @@ JR.loaded["org.allbinary.game.input.TextNotificationUtil"] = TextNotificationUti
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Integer = JR.java_lazy("java.lang.Integer")
+local Boolean = JR.java_lazy("java.lang.Boolean")
+local Exception = JR.java_lazy("java.lang.Exception")
 local GameNotificationEvent = java_lazy("org.allbinary.game.layer.hud.event.GameNotificationEvent")
 local GameNotificationEventHandler = java_lazy("org.allbinary.game.layer.hud.event.GameNotificationEventHandler")
 local BasicColorFactory = java_lazy("org.allbinary.graphics.color.BasicColorFactory")

@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.physics.velocity.BasicVelocityProperties"] = Basic
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local Direction = java_lazy("org.allbinary.direction.Direction")
 local DirectionUtil = java_lazy("org.allbinary.direction.DirectionUtil")
 local LogUtil = java_lazy("org.allbinary.logic.communication.log.LogUtil")

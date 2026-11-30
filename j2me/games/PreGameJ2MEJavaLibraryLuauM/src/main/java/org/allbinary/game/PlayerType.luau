@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.PlayerType"] = PlayerType
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local StringUtil = java_lazy("org.allbinary.logic.string.StringUtil")
 
 local function java_idiv(a, b)
@@ -47,7 +48,7 @@ PlayerType.className = "PlayerType"
 PlayerType.javaClassName = "org.allbinary.game.PlayerType"
 
 function PlayerType:_init_fields()
-    if self.id == nil then self.id = nil end
+    if self.id == nil then self.id = 0 end
     self.name_f = StringUtil.getInstance().EMPTY_STRING
 end
 

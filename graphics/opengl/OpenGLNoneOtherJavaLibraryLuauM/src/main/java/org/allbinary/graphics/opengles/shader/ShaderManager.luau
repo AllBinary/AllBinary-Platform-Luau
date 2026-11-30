@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.graphics.opengles.shader.ShaderManager"] = ShaderManage
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local GL10 = java_lazy("javax.microedition.khronos.opengles.GL10")
 local CommonStrings = java_lazy("org.allbinary.string.CommonStrings")
 local BasicArrayList = java_lazy("org.allbinary.util.BasicArrayList")
@@ -51,8 +52,8 @@ ShaderManager.javaClassName = "org.allbinary.graphics.opengles.shader.ShaderMana
 function ShaderManager:_init_fields()
     self.LOAD_SHADER = "loadShader"
     self.commonStrings = CommonStrings.getInstance()
-    if self.GL_VERTEX_SHADER == nil then self.GL_VERTEX_SHADER = nil end
-    if self.GL_FRAGMENT_SHADER == nil then self.GL_FRAGMENT_SHADER = nil end
+    if self.GL_VERTEX_SHADER == nil then self.GL_VERTEX_SHADER = 0 end
+    if self.GL_FRAGMENT_SHADER == nil then self.GL_FRAGMENT_SHADER = 0 end
 end
 
 

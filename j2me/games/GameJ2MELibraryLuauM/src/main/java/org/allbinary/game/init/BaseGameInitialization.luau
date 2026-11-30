@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.init.BaseGameInitialization"] = BaseGameInitializa
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local CommandListener = java_lazy("javax.microedition.lcdui.CommandListener")
 local FeaturedAnimationInterfaceFactoryInterfaceFactory = java_lazy("org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory")
 local GameConfigurationCentral = java_lazy("org.allbinary.game.configuration.GameConfigurationCentral")
@@ -82,7 +83,7 @@ BaseGameInitialization.java_interfaces = function() return {GameInitializationIn
 
 function BaseGameInitialization:_init_fields()
     if self.resourceInitializationArray == nil then self.resourceInitializationArray = nil end
-    if self.portion == nil then self.portion = nil end
+    if self.portion == nil then self.portion = 0 end
     if self.initialized == nil then self.initialized = false end
     self.EARLY_RESOURCES = 0
     self.GAME_RESOURCES = 1

@@ -29,9 +29,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -49,6 +47,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_idiv(a, b)
@@ -104,6 +114,8 @@ function GL11Ext:glDrawTexfvOES(...)
     local count = select("#", ...)
     if count == 2 then return self:glDrawTexfvOES_j2(...) end
     if count == 1 then return self:glDrawTexfvOES_j1(...) end
+    local parent = getmetatable(GL11Ext).__index
+    if parent.glDrawTexfvOES then return parent.glDrawTexfvOES(self, ...) end
     error("No method glDrawTexfvOES takes " .. count .. " arguments")
 end
 GL11Ext.glDrawTexfvOES__jdispatcher = GL11Ext.glDrawTexfvOES
@@ -126,6 +138,8 @@ function GL11Ext:glDrawTexivOES(...)
     local count = select("#", ...)
     if count == 2 then return self:glDrawTexivOES_j2(...) end
     if count == 1 then return self:glDrawTexivOES_j1(...) end
+    local parent = getmetatable(GL11Ext).__index
+    if parent.glDrawTexivOES then return parent.glDrawTexivOES(self, ...) end
     error("No method glDrawTexivOES takes " .. count .. " arguments")
 end
 GL11Ext.glDrawTexivOES__jdispatcher = GL11Ext.glDrawTexivOES
@@ -148,6 +162,8 @@ function GL11Ext:glDrawTexsvOES(...)
     local count = select("#", ...)
     if count == 2 then return self:glDrawTexsvOES_j2(...) end
     if count == 1 then return self:glDrawTexsvOES_j1(...) end
+    local parent = getmetatable(GL11Ext).__index
+    if parent.glDrawTexsvOES then return parent.glDrawTexsvOES(self, ...) end
     error("No method glDrawTexsvOES takes " .. count .. " arguments")
 end
 GL11Ext.glDrawTexsvOES__jdispatcher = GL11Ext.glDrawTexsvOES
@@ -170,6 +186,8 @@ function GL11Ext:glDrawTexxvOES(...)
     local count = select("#", ...)
     if count == 2 then return self:glDrawTexxvOES_j2(...) end
     if count == 1 then return self:glDrawTexxvOES_j1(...) end
+    local parent = getmetatable(GL11Ext).__index
+    if parent.glDrawTexxvOES then return parent.glDrawTexxvOES(self, ...) end
     error("No method glDrawTexxvOES takes " .. count .. " arguments")
 end
 GL11Ext.glDrawTexxvOES__jdispatcher = GL11Ext.glDrawTexxvOES
@@ -201,6 +219,8 @@ end
 function GL11Ext:glMatrixIndexPointerOES(...)
     local count = select("#", ...)
     if count == 4 then return self:glMatrixIndexPointerOES_j4(...) end
+    local parent = getmetatable(GL11Ext).__index
+    if parent.glMatrixIndexPointerOES then return parent.glMatrixIndexPointerOES(self, ...) end
     error("No method glMatrixIndexPointerOES takes " .. count .. " arguments")
 end
 GL11Ext.glMatrixIndexPointerOES__jdispatcher = GL11Ext.glMatrixIndexPointerOES
@@ -222,6 +242,8 @@ end
 function GL11Ext:glWeightPointerOES(...)
     local count = select("#", ...)
     if count == 4 then return self:glWeightPointerOES_j4(...) end
+    local parent = getmetatable(GL11Ext).__index
+    if parent.glWeightPointerOES then return parent.glWeightPointerOES(self, ...) end
     error("No method glWeightPointerOES takes " .. count .. " arguments")
 end
 GL11Ext.glWeightPointerOES__jdispatcher = GL11Ext.glWeightPointerOES

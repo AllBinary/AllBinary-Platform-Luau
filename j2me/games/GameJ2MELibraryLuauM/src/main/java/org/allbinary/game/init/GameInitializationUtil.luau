@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.init.GameInitializationUtil"] = GameInitialization
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local ChangedGameFeatureListener = java_lazy("org.allbinary.game.configuration.event.ChangedGameFeatureListener")
 local GameInitializedEvent = java_lazy("org.allbinary.game.configuration.event.GameInitializedEvent")
 local GameInitializedEventHandler = java_lazy("org.allbinary.game.configuration.event.GameInitializedEventHandler")

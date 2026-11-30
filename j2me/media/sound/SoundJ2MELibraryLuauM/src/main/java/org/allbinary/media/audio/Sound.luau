@@ -22,6 +22,9 @@ JR.loaded["org.allbinary.media.audio.Sound"] = Sound
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Runnable = JR.java_lazy("java.lang.Runnable")
+local Exception = JR.java_lazy("java.lang.Exception")
 local Player = java_lazy("javax.microedition.media.Player")
 local PreLogUtil = java_lazy("org.allbinary.logic.communication.log.PreLogUtil")
 local CommonStrings = java_lazy("org.allbinary.string.CommonStrings")

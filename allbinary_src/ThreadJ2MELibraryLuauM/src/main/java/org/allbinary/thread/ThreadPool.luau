@@ -22,6 +22,12 @@ JR.loaded["org.allbinary.thread.ThreadPool"] = ThreadPool
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Runnable = JR.java_lazy("java.lang.Runnable")
+local Thread = JR.java_lazy("java.lang.Thread")
+local Exception = JR.java_lazy("java.lang.Exception")
+local RuntimeException = JR.java_lazy("java.lang.RuntimeException")
+local InterruptedException = JR.java_lazy("java.lang.InterruptedException")
 local LogUtil = java_lazy("org.allbinary.logic.communication.log.LogUtil")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")
 local CommonStrings = java_lazy("org.allbinary.string.CommonStrings")
@@ -76,11 +82,11 @@ function ThreadPool:_init_fields()
     self.threadPoolStrings = ThreadPoolStrings.getInstance()
     self.threadObjectUtil = ThreadObjectUtil.getInstance()
     if self.poolName == nil then self.poolName = nil end
-    if self.priority == nil then self.priority = nil end
+    if self.priority == nil then self.priority = 0 end
     self.isAlive = false
     self.taskQueue = BasicArrayListUtil.getInstance():getImmutableInstance()
     if self.threadID == nil then self.threadID = 0 end
-    if self.numThreads == nil then self.numThreads = nil end
+    if self.numThreads == nil then self.numThreads = 0 end
     if self.runningTask == nil then self.runningTask = false end
 end
 
@@ -142,7 +148,7 @@ function ThreadPool:runTaskWithPriority(task)
                     local index = self.taskQueue:indexOf(lowerPriorityRunnable)
                     self.taskQueue:addAt(index, task)
                 end
-                self:notify()
+                require("java.lang.Thread").signal(self)
             end
         end
 end
@@ -155,7 +161,7 @@ function ThreadPool:runTask(task)
             end
             if task ~= nil then
                 self.taskQueue:add(task)
-                self:notify()
+                require("java.lang.Thread").signal(self)
             end
         end
 end
@@ -168,7 +174,7 @@ function ThreadPool:getTask()
                 if not self.isAlive then
                     return self.NULL_RUNNABLE
                 end
-                self:wait()
+                require("java.lang.Thread").waitOn(self)
             end
             local runnable = self.taskQueue:removeAt(0)
             return runnable
@@ -199,7 +205,7 @@ function ThreadPool:join()
         do -- synchronized (self)
             self.isAlive = false
             self.taskQueue:clear()
-            self:notifyAll()
+            require("java.lang.Thread").signal(self, true)
         end
 end
 

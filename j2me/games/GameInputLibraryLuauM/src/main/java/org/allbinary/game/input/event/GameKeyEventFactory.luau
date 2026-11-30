@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.input.event.GameKeyEventFactory"] = GameKeyEventFa
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local GameKeyEventSourceInterface = java_lazy("org.allbinary.game.input.GameKeyEventSourceInterface")
 local Input = java_lazy("org.allbinary.game.input.Input")
 local InputFactory = java_lazy("org.allbinary.game.input.InputFactory")

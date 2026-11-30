@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.string.CommonStrings"] = CommonStrings
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local JsType = java_lazy("jsinterop.annotations.JsType")
 local JsMethod = java_lazy("jsinterop.annotations.JsMethod")
 local JsProperty = java_lazy("jsinterop.annotations.JsProperty")

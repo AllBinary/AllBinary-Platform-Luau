@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.logic.math.PrimitiveLongSingleton"] = PrimitiveLongSing
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")
 
 -- Java library Throwable. tostring gives the message like Java getMessage.

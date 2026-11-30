@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.logic.ABSystemWrapper"] = ABSystemWrapper
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local System = JR.java_lazy("java.lang.System")
 local JsType = java_lazy("jsinterop.annotations.JsType")
 
 local function java_idiv(a, b)
@@ -66,7 +67,7 @@ end
 
 
 function ABSystemWrapper:currentTimeMillis()
-        return math.floor(os.time() * 1000)
+        return require("java.lang.System").currentTimeMillis()
 end
 
 ABSystemWrapper.instance_f = ABSystemWrapper.new()

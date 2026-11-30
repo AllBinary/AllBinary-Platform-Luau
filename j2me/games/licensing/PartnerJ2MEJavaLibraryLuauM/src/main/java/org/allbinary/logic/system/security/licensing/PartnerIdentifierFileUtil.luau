@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.logic.system.security.licensing.PartnerIdentifierFileUt
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local InputStream = java_lazy("java.io.InputStream")
 local InputStreamReader = java_lazy("java.io.InputStreamReader")
 local ResourceUtil = java_lazy("org.allbinary.data.resource.ResourceUtil")

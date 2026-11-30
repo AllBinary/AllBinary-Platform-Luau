@@ -56,7 +56,7 @@ MotionEventFactory.java_interfaces = function() return {AllBinaryEventObjectFact
 
 function MotionEventFactory:_init_fields()
     if self.source == nil then self.source = nil end
-    if self.id == nil then self.id = nil end
+    if self.id == nil then self.id = 0 end
 end
 
 

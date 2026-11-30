@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.layer.event.LayerManagerEventListener"] = LayerManagerE
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local AllBinaryEventObject = java_lazy("org.allbinary.logic.util.event.AllBinaryEventObject")
 local LayerManagerEventListenerInterface = require("org.allbinary.layer.event.LayerManagerEventListenerInterface")
 local LayerManagerEvent = java_lazy("org.allbinary.layer.event.LayerManagerEvent")

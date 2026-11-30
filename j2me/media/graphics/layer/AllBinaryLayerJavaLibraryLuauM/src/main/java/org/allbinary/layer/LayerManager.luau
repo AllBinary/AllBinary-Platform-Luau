@@ -10,6 +10,7 @@ JR.loaded["org.allbinary.layer.LayerManager"] = LayerManager
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
 local TsUtil = java_lazy("org.allbinary.TsUtil")
 local LogUtil = java_lazy("org.allbinary.logic.communication.log.LogUtil")

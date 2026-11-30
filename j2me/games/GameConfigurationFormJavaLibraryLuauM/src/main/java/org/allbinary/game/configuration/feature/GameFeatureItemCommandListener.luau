@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.configuration.feature.GameFeatureItemCommandListen
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local Command = java_lazy("javax.microedition.lcdui.Command")
 local Item = java_lazy("javax.microedition.lcdui.Item")
 local ItemCommandListener = java_lazy("javax.microedition.lcdui.ItemCommandListener")

@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.image.opengles.OpenGLImageFactory"] = OpenGLImageFactor
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local RuntimeException = JR.java_lazy("java.lang.RuntimeException")
 local Image = java_lazy("javax.microedition.lcdui.Image")
 local PlatformBitmapBaseFactory = java_lazy("org.allbinary.platform.graphics.PlatformBitmapBaseFactory")
 local PlatformTextureBaseFactory = java_lazy("org.allbinary.platform.opengles.PlatformTextureBaseFactory")

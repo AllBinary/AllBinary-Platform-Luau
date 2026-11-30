@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.logic.util.cache.PoolInterfaceFactory"] = PoolInterface
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local CachePolicy = java_lazy("org.allbinary.logic.util.cache.CachePolicy")
 local CacheableInterfaceFactoryInterface = java_lazy("org.allbinary.logic.util.cache.CacheableInterfaceFactoryInterface")
 local PoolInterface = java_lazy("org.allbinary.logic.util.cache.PoolInterface")

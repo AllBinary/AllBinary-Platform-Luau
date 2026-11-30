@@ -22,6 +22,9 @@ JR.loaded["org.allbinary.image.ImageCacheBase"] = ImageCacheBase
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
+local RuntimeException = JR.java_lazy("java.lang.RuntimeException")
 local InputStream = java_lazy("java.io.InputStream")
 local Image = java_lazy("javax.microedition.lcdui.Image")
 local NullImage = java_lazy("javax.microedition.lcdui.NullImage")

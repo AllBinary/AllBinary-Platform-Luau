@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.MIDPUtil"] = MIDPUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local IOException = java_lazy("java.io.IOException")
 local InputStream = java_lazy("java.io.InputStream")
 local Form = java_lazy("javax.microedition.lcdui.Form")

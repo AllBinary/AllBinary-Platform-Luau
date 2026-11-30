@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.input.motion.button.ReleaseHelper"] = ReleaseHelper
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local GameKeyEvent = java_lazy("org.allbinary.game.input.event.GameKeyEvent")
 local TouchButtonInput = java_lazy("org.allbinary.input.motion.button.TouchButtonInput")
 local TouchButtonRecognizer = java_lazy("org.allbinary.input.motion.button.TouchButtonRecognizer")

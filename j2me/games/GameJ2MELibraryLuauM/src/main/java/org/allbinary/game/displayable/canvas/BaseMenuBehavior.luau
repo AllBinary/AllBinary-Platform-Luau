@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.displayable.canvas.BaseMenuBehavior"] = BaseMenuBe
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local DisplayChangeEvent = java_lazy("org.allbinary.graphics.displayable.event.DisplayChangeEvent")
 local NullPaintable = java_lazy("org.allbinary.graphics.paint.NullPaintable")
 local AllBinaryGameCanvas = java_lazy("org.allbinary.game.displayable.canvas.AllBinaryGameCanvas")

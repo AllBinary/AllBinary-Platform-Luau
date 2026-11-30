@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.logic.math.BasicDecimal"] = BasicDecimal
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Long = JR.java_lazy("java.lang.Long")
 local ScaleFactorFactory = java_lazy("org.allbinary.logic.math.ScaleFactorFactory")
 
 local function java_idiv(a, b)
@@ -47,7 +49,7 @@ BasicDecimal.className = "BasicDecimal"
 BasicDecimal.javaClassName = "org.allbinary.logic.math.BasicDecimal"
 
 function BasicDecimal:_init_fields()
-    if self.units == nil then self.units = nil end
+    if self.units == nil then self.units = 0 end
     if self.scaled == nil then self.scaled = 0 end
     self.factor = ScaleFactorFactory.getInstance().DEFAULT_SCALE_FACTOR
     self.factorValue = ScaleFactorFactory.getInstance().DEFAULT_SCALE_VALUE

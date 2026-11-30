@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.ag.ai.tactical.BasicRandomAI"] = BasicRandomAI
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Integer = JR.java_lazy("java.lang.Integer")
+local Exception = JR.java_lazy("java.lang.Exception")
 local Canvas = java_lazy("javax.microedition.lcdui.Canvas")
 local BasicAI = require("org.allbinary.game.ai.BasicAI")
 local InputProbability = java_lazy("org.allbinary.game.ag.ai.InputProbability")
@@ -45,9 +47,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -65,6 +65,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_super_init(base, self, ...)
@@ -159,7 +171,7 @@ function BasicRandomAI:processAI(allBinaryLayerManager)
             self.i_random = self.myRandomFactory:getAbsoluteNextInt(self.inputProbability:getMax())
             local repeat_ = false
             local repeatLikelyhoodIntegerArray = self.inputProbability:getRepeatLikelyhoodIntegerArray()
-            if self:getLastKey() ~= -1 and math.tointeger(repeatLikelyhoodIntegerArray[self:getLastKey() + 1] // 1) >= self.i_random then
+            if self:getLastKey() ~= -1 and require("allbinary_java").number_value(repeatLikelyhoodIntegerArray[self:getLastKey() + 1], "intValue") >= self.i_random then
                 repeat_ = true
             end
             if not repeat_ then
@@ -171,7 +183,7 @@ function BasicRandomAI:processAI(allBinaryLayerManager)
                     local key = self.keyArray[index + 1]
                     likelyhoodIntegerKeyArray = likelyhoodIntegerArray[key + 1]
                     if (likelyhoodIntegerArray.n or #likelyhoodIntegerArray) >= key and likelyhoodIntegerKeyArray[1] ~= nil then
-                        if self.i_random >= math.tointeger(likelyhoodIntegerKeyArray[1] // 1) and self.i_random < math.tointeger(likelyhoodIntegerKeyArray[2] // 1) then
+                        if self.i_random >= require("allbinary_java").number_value(likelyhoodIntegerKeyArray[1], "intValue") and self.i_random < require("allbinary_java").number_value(likelyhoodIntegerKeyArray[2], "intValue") then
                             self:setLastKey(key)
                             break
                         end

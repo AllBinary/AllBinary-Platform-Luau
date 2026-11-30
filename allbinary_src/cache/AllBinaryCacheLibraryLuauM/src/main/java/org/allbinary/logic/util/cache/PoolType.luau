@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.logic.util.cache.PoolType"] = PoolType
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local CacheType = java_lazy("org.allbinary.logic.util.cache.CacheType")
 
 local function java_idiv(a, b)

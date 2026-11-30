@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.tick.TickableInterface"] = TickableInterface
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local AllBinaryLayerManager = java_lazy("org.allbinary.layer.AllBinaryLayerManager")
 local NamedInterface = require("org.allbinary.layer.NamedInterface")
 

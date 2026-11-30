@@ -22,6 +22,10 @@ JR.loaded["org.allbinary.game.rand.MyRandomFactory"] = MyRandomFactory
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Integer = JR.java_lazy("java.lang.Integer")
+local System = JR.java_lazy("java.lang.System")
+local RuntimeException = JR.java_lazy("java.lang.RuntimeException")
 local Random = java_lazy("java.util.Random")
 local JsType = java_lazy("jsinterop.annotations.JsType")
 local JsMethod = java_lazy("jsinterop.annotations.JsMethod")
@@ -93,7 +97,7 @@ end
 
 function MyRandomFactory._jinit(self)
     MyRandomFactory._init_fields(self)
-        self.rand = Random.new(math.floor(os.time() * 1000))
+        self.rand = Random.new(require("java.lang.System").currentTimeMillis())
     return self
 end
 

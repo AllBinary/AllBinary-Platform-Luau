@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.displayable.canvas.CommandRunnable"] = CommandRunn
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Runnable = JR.java_lazy("java.lang.Runnable")
+local Exception = JR.java_lazy("java.lang.Exception")
 local Command = java_lazy("javax.microedition.lcdui.Command")
 local CommandListener = java_lazy("javax.microedition.lcdui.CommandListener")
 local MyCanvas = java_lazy("org.allbinary.graphics.displayable.MyCanvas")

@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.layer.resources.BasicGameResources"] = BasicGameRe
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local GameConfigurationCentral = java_lazy("org.allbinary.game.configuration.GameConfigurationCentral")
 local LogUtil = java_lazy("org.allbinary.logic.communication.log.LogUtil")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")
@@ -85,7 +87,7 @@ end
 
 function BasicGameResources:init(ROOT, SIZE)
         local try_ok, try_error, try_value = pcall(function()
-            local scale = math.tointeger(GameConfigurationCentral.getInstance().SCALE:getValue() // 1)
+            local scale = require("allbinary_java").number_value(GameConfigurationCentral.getInstance().SCALE:getValue(), "intValue")
             if scale > 1 and scale - 1 < (SIZE.n or #SIZE) then
                 self:append(ROOT, SIZE[scale - 1 + 1])
             else

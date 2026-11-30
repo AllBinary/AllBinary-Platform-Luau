@@ -22,6 +22,9 @@ JR.loaded["org.allbinary.media.audio.Sounds"] = Sounds
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Integer = JR.java_lazy("java.lang.Integer")
+local Exception = JR.java_lazy("java.lang.Exception")
 local Player = java_lazy("javax.microedition.media.Player")
 local ProgressCanvas = java_lazy("org.allbinary.graphics.canvas.transition.progress.ProgressCanvas")
 local ProgressCanvasFactory = java_lazy("org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory")

@@ -10,6 +10,7 @@ JR.loaded["org.allbinary.graphics.opengles.OpenGLUtil"] = OpenGLUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Runnable = JR.java_lazy("java.lang.Runnable")
 local Image = java_lazy("javax.microedition.lcdui.Image")
 
 local function java_idiv(a, b)

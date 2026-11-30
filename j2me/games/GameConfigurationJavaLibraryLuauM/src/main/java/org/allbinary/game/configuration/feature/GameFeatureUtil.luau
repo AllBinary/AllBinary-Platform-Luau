@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.configuration.feature.GameFeatureUtil"] = GameFeat
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local Enumeration = java_lazy("java.util.Enumeration")
 local ChoiceGroup = java_lazy("javax.microedition.lcdui.ChoiceGroup")
 local TsUtil = java_lazy("org.allbinary.TsUtil")

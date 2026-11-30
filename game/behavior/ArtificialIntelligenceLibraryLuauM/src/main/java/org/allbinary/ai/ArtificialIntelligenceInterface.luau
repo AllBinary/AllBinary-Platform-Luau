@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.ai.ArtificialIntelligenceInterface"] = ArtificialIntell
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local IdentifierInterface = require("org.allbinary.graphics.IdentifierInterface")
 local AllBinaryLayerManager = java_lazy("org.allbinary.layer.AllBinaryLayerManager")
 

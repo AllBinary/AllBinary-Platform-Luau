@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.layer.pickup.IconLayerFactory"] = IconLayerFactory
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local Animation = java_lazy("org.allbinary.animation.Animation")
 local IconLayer = java_lazy("org.allbinary.game.layer.pickup.IconLayer")
 

@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.ag.layer.hud.basic.NumberStringHud"] = NumberStrin
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local RuntimeException = JR.java_lazy("java.lang.RuntimeException")
 local Font = java_lazy("javax.microedition.lcdui.Font")
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
 local BasicHud = require("org.allbinary.game.graphics.hud.BasicHud")
@@ -58,9 +60,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -78,6 +78,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_super_init(base, self, ...)
@@ -169,8 +181,8 @@ function NumberStringHud:_init_fields()
     if self.primitiveLongUtil == nil then self.primitiveLongUtil = nil end
     if self.prependString == nil then self.prependString = nil end
     if self.PREPEND_STRING == nil then self.PREPEND_STRING = nil end
-    if self.value == nil then self.value = nil end
-    if self.max == nil then self.max = nil end
+    if self.value == nil then self.value = 0 end
+    if self.max == nil then self.max = 0 end
     if self.offset == nil then self.offset = 0 end
     if self.valueString == nil then self.valueString = nil end
     if self.valueTotalDigits == nil then self.valueTotalDigits = 0 end

@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.graphics.paint.SimpleTextPaintable"] = SimpleTextPainta
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local Font = java_lazy("javax.microedition.lcdui.Font")
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
 local Anchor = java_lazy("org.allbinary.graphics.Anchor")
@@ -45,9 +46,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -65,6 +64,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_super_init(base, self, ...)
@@ -169,7 +180,7 @@ java_overload(SimpleTextPaintable, "updateMeasurement", 1, function(java_a1) ret
 function SimpleTextPaintable:paint(graphics)
         self.myFontProcessor:process(graphics)
         local width = self.displayInfoSingleton:getLast()[self.displayInfoSingleton.WIDTH + 1]
-        graphics:setColor(math.tointeger(self:getBasicColorP() // 1))
+        graphics:setColor(require("allbinary_java").number_value(self:getBasicColorP(), "intValue"))
         graphics:drawString(self.text, (JR.arshift(width, 1)) - self.topScoresWidth, self.fontHeight, self.anchor)
 end
 java_overload(SimpleTextPaintable, "paint", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "Graphics")) end)

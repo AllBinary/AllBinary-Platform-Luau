@@ -56,7 +56,7 @@ function GameInput:_init_fields()
     self.commonStrings = CommonStrings.getInstance()
     if self.gameKeyEventList == nil then self.gameKeyEventList = nil end
     if self.removalGameKeyEventList == nil then self.removalGameKeyEventList = nil end
-    if self.isRemoveDuplicateKeyPresses == nil then self.isRemoveDuplicateKeyPresses = nil end
+    if self.isRemoveDuplicateKeyPresses == nil then self.isRemoveDuplicateKeyPresses = false end
 end
 
 

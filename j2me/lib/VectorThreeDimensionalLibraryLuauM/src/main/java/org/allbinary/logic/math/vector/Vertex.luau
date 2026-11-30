@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.logic.math.vector.Vertex"] = Vertex
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local BasicDecimal = java_lazy("org.allbinary.logic.math.BasicDecimal")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")
 local PositionStrings = java_lazy("org.allbinary.math.PositionStrings")

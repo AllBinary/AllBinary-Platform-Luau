@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.input.TouchJ2ME"] = TouchJ2ME
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local AllMotionRecognizer = java_lazy("org.allbinary.input.motion.AllMotionRecognizer")
 local BasicMotionGesturesHandler = java_lazy("org.allbinary.input.motion.gesture.observer.BasicMotionGesturesHandler")
 local GameMotionGestureListener = java_lazy("org.allbinary.input.motion.gesture.observer.GameMotionGestureListener")

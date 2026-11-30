@@ -22,6 +22,9 @@ JR.loaded["org.allbinary.game.configuration.persistance.BasicPersitance"] = Basi
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Integer = JR.java_lazy("java.lang.Integer")
+local Exception = JR.java_lazy("java.lang.Exception")
 local RecordStore = java_lazy("javax.microedition.rms.RecordStore")
 local LogUtil = java_lazy("org.allbinary.logic.communication.log.LogUtil")
 local PreLogUtil = java_lazy("org.allbinary.logic.communication.log.PreLogUtil")
@@ -91,7 +94,7 @@ function BasicPersitance:deleteAll(abeClientInformation)
         local size = self.idList:size()
         for index = 0, size - 1 do
             local integer = self.idList.objectArray[index + 1]
-            self:delete(abeClientInformation, math.tointeger(integer // 1))
+            self:delete(abeClientInformation, require("allbinary_java").number_value(integer, "intValue"))
         end
         self:clear()
 end

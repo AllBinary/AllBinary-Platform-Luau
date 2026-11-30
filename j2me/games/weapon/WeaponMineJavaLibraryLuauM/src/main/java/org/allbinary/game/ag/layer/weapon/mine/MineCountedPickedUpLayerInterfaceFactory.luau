@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.ag.layer.weapon.mine.MineCountedPickedUpLayerInter
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Integer = JR.java_lazy("java.lang.Integer")
+local Exception = JR.java_lazy("java.lang.Exception")
 local FeaturedAnimationInterfaceFactoryInterfaceFactory = java_lazy("org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory")
 local WeaponProperties = java_lazy("org.allbinary.game.combat.weapon.WeaponProperties")
 local CountedPickedUpLayerInterfaceFactory = require("org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory")
@@ -49,9 +51,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -69,6 +69,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_super_init(base, self, ...)
@@ -175,7 +187,7 @@ function MineCountedPickedUpLayerInterfaceFactory:getNextInstance(hashtable, x, 
         local sourceLayerInterface = hashtable:get(self.smallIntegerSingletonFactory:getAt(0))
         local angle = hashtable:get(self.smallIntegerSingletonFactory:getAt(1))
         local scoreableInterface = sourceLayerInterface
-        return self.weaponLayerCircularStaticPool:getInstanceWeaponLayer(sourceLayerInterface, x, y, z, java_int(math.tointeger(angle // 1)), 0, self.weaponProperties, scoreableInterface)
+        return self.weaponLayerCircularStaticPool:getInstanceWeaponLayer(sourceLayerInterface, x, y, z, java_int(require("allbinary_java").number_value(angle, "intValue")), 0, self.weaponProperties, scoreableInterface)
 end
 java_overload(MineCountedPickedUpLayerInterfaceFactory, "getNextInstance", 4, function(java_a1, java_a2, java_a3, java_a4) return true and (java_a1 == nil or java_is(java_a1, "ABHashtable")) and type(java_a2) == "number" and type(java_a3) == "number" and type(java_a4) == "number" end)
 

@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.input.motion.gesture.MotionGestureRecognizer"] = Motion
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Math = JR.java_lazy("java.lang.Math")
+local Exception = JR.java_lazy("java.lang.Exception")
 local GPoint = java_lazy("org.allbinary.graphics.GPoint")
 local Line = java_lazy("org.allbinary.graphics.Line")
 local PointFactory = java_lazy("org.allbinary.graphics.PointFactory")

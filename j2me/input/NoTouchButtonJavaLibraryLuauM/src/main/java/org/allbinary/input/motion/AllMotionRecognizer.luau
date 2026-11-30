@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.input.motion.AllMotionRecognizer"] = AllMotionRecognize
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 
 local function java_idiv(a, b)
     local q = a / b
@@ -46,7 +47,7 @@ AllMotionRecognizer.className = "AllMotionRecognizer"
 AllMotionRecognizer.javaClassName = "org.allbinary.input.motion.AllMotionRecognizer"
 
 function AllMotionRecognizer:_init_fields()
-    if self.id == nil then self.id = nil end
+    if self.id == nil then self.id = 0 end
 end
 
 

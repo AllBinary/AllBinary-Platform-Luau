@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.animation.image.sprite.ImageCaptionIndexedAnimationFact
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local Image = java_lazy("javax.microedition.lcdui.Image")
 local Sprite = java_lazy("javax.microedition.lcdui.game.Sprite")
 local Player = java_lazy("javax.microedition.media.Player")
@@ -81,13 +82,13 @@ function ImageCaptionIndexedAnimationFactory:_init_fields()
     self.animationFactorySpriteScaleUtil = AnimationFactorySpriteScaleUtil.getInstance()
     if self.captionImage == nil then self.captionImage = nil end
     if self.spriteMovieImage == nil then self.spriteMovieImage = nil end
-    if self.frameWidth == nil then self.frameWidth = nil end
-    if self.frameHeight == nil then self.frameHeight = nil end
-    if self.captionDx == nil then self.captionDx = nil end
-    if self.captionDy == nil then self.captionDy = nil end
-    if self.dx == nil then self.dx = nil end
-    if self.dy == nil then self.dy = nil end
-    if self.time == nil then self.time = nil end
+    if self.frameWidth == nil then self.frameWidth = 0 end
+    if self.frameHeight == nil then self.frameHeight = 0 end
+    if self.captionDx == nil then self.captionDx = 0 end
+    if self.captionDy == nil then self.captionDy = 0 end
+    if self.dx == nil then self.dx = 0 end
+    if self.dy == nil then self.dy = 0 end
+    if self.time == nil then self.time = 0 end
     if self.soundInterface == nil then self.soundInterface = nil end
     self.scaleProperties = ScaleProperties.instance_f
     if self.animationBehaviorFactory == nil then self.animationBehaviorFactory = nil end

@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.input.motion.gesture.observer.ReleaseControlledMotionGe
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local MotionGestureInput = java_lazy("org.allbinary.input.motion.gesture.MotionGestureInput")
 local TouchMotionGestureFactory = java_lazy("org.allbinary.input.motion.gesture.TouchMotionGestureFactory")
 local ForcedLogUtil = java_lazy("org.allbinary.logic.communication.log.ForcedLogUtil")

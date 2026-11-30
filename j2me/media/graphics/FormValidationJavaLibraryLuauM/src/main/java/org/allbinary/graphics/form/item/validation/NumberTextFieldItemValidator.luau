@@ -22,6 +22,10 @@ JR.loaded["org.allbinary.graphics.form.item.validation.NumberTextFieldItemValida
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Integer = JR.java_lazy("java.lang.Integer")
+local Boolean = JR.java_lazy("java.lang.Boolean")
+local NumberFormatException = JR.java_lazy("java.lang.NumberFormatException")
 local ABTextFieldItem = java_lazy("org.allbinary.graphics.form.item.ABTextFieldItem")
 local ValidatorBase = require("org.allbinary.logic.control.validate.ValidatorBase")
 local BooleanFactory = java_lazy("org.allbinary.logic.java.bool.BooleanFactory")
@@ -43,9 +47,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -63,6 +65,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_super_init(base, self, ...)
@@ -128,9 +142,9 @@ setmetatable(NumberTextFieldItemValidator, {__index = ValidatorBase})
 
 function NumberTextFieldItemValidator:_init_fields()
     if self.textFieldItem == nil then self.textFieldItem = nil end
-    if self.min == nil then self.min = nil end
-    if self.max == nil then self.max = nil end
-    if self.maxChars == nil then self.maxChars = nil end
+    if self.min == nil then self.min = 0 end
+    if self.max == nil then self.max = 0 end
+    if self.maxChars == nil then self.maxChars = 0 end
 end
 
 
@@ -199,10 +213,10 @@ function NumberTextFieldItemValidator:toList()
         if textLength > 0 and textLength < self.maxChars then
             local try_ok, try_error, try_value = pcall(function()
                 local number = smallIntegerSingletonFactory:createInstance(math.tointeger(tonumber(self.textFieldItem:getString())))
-                if math.tointeger(number // 1) > self.min then
+                if require("allbinary_java").number_value(number, "intValue") > self.min then
                     stringMaker:delete(0, stringMaker:length())
                     list:add(tostring(stringMaker:append(name):append(" is to small")))
-                elseif math.tointeger(number // 1) > self.max then
+                elseif require("allbinary_java").number_value(number, "intValue") > self.max then
                     stringMaker:delete(0, stringMaker:length())
                     list:add(tostring(stringMaker:append(name):append(" is to large")))
                 end

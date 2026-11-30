@@ -83,7 +83,15 @@ if [ "$sentinels" -lt "$batches" ]; then
 fi
 
 # Errors of the project files (relative ./ paths). The runtime module required by a file is reported with its absolute path.
-errors="$(grep -E '^\./[^:]+:[0-9]+:[0-9-]+: \(W[0-9]+\) (SyntaxError|TypeError)' "$analysis" | grep -v "^\./$sentinel:")"
+# "Code is too complex to typecheck" and "Type inference failed to complete" are limits of the type checker on very large
+# functions (SWT anonymous classes), not errors in the code: they are counted and printed, not failures.
+limits_pattern='TypeError: (Code is too complex to typecheck|Type inference failed to complete)'
+limit_count="$(grep -E '^\./' "$analysis" | grep -v "^\./$sentinel:" | grep -cE "$limits_pattern")"
+if [ "$limit_count" -gt 0 ]; then
+    echo "Luau analyzer limits (not failures): $limit_count"
+    grep -E '^\./' "$analysis" | grep -E "$limits_pattern" | head -20
+fi
+errors="$(grep -E '^\./[^:]+:[0-9]+:[0-9-]+: \(W[0-9]+\) (SyntaxError|TypeError)' "$analysis" | grep -v "^\./$sentinel:" | grep -vE "$limits_pattern")"
 error_count=0
 if [ -n "$errors" ]; then
     error_count="$(printf '%s\n' "$errors" | wc -l)"

@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.animation.RotationAnimationFactory"] = RotationAnimatio
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local GameConfigurationCentral = java_lazy("org.allbinary.game.configuration.GameConfigurationCentral")
 local AngleFactory = java_lazy("org.allbinary.math.AngleFactory")
 local AngleInfo = java_lazy("org.allbinary.math.AngleInfo")
@@ -57,8 +58,8 @@ RotationAnimationFactory.java_implements = " AnimationInterfaceFactoryInterface 
 RotationAnimationFactory.java_interfaces = function() return {AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface} end
 
 function RotationAnimationFactory:_init_fields()
-    if self.totalAngle == nil then self.totalAngle = nil end
-    if self.angleIncrement == nil then self.angleIncrement = nil end
+    if self.totalAngle == nil then self.totalAngle = 0 end
+    if self.angleIncrement == nil then self.angleIncrement = 0 end
 end
 
 

@@ -22,6 +22,9 @@ JR.loaded["org.allbinary.math.NoDecimalTrigTable"] = NoDecimalTrigTable
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Integer = JR.java_lazy("java.lang.Integer")
+local Exception = JR.java_lazy("java.lang.Exception")
 local JsType = java_lazy("jsinterop.annotations.JsType")
 local PreLogUtil = java_lazy("org.allbinary.logic.communication.log.PreLogUtil")
 local MathUtil = java_lazy("org.allbinary.logic.math.MathUtil")

@@ -22,6 +22,9 @@ JR.loaded["org.allbinary.game.displayable.canvas.GameRunnable"] = GameRunnable
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Runnable = JR.java_lazy("java.lang.Runnable")
+local Thread = JR.java_lazy("java.lang.Thread")
+local Exception = JR.java_lazy("java.lang.Exception")
 local DisplayInfoSingleton = java_lazy("org.allbinary.graphics.displayable.DisplayInfoSingleton")
 local Runnable = require("java.lang.Runnable")
 
@@ -80,7 +83,7 @@ end
 
 -- throws Exception
 function GameRunnable:processLoopSleep()
-        java_sleep(self.waitInMillis)
+        require("java.lang.Thread").sleep(self.waitInMillis)
 end
 
 return GameRunnable

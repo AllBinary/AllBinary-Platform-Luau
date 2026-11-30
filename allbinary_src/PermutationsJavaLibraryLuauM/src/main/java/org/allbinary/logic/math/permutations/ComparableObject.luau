@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.logic.math.permutations.ComparableObject"] = Comparable
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Comparable = JR.java_lazy("java.lang.Comparable")
 local TsUtil = java_lazy("org.allbinary.TsUtil")
 -- java.lang.Comparable has no Lua module
 local Comparable = {}

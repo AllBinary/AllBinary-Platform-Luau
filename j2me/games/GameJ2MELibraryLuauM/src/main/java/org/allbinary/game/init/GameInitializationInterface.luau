@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.init.GameInitializationInterface"] = GameInitializ
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local CommandListener = java_lazy("javax.microedition.lcdui.CommandListener")
 local AbeClientInformationInterface = java_lazy("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
 

@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.thread.ThreadFactoryUtil"] = ThreadFactoryUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Runnable = JR.java_lazy("java.lang.Runnable")
+local Thread = JR.java_lazy("java.lang.Thread")
 local J2MEUtil = java_lazy("org.allbinary.J2MEUtil")
 local RunnableCanvas = java_lazy("org.allbinary.canvas.RunnableCanvas")
 local AllBinaryGameCanvas = java_lazy("org.allbinary.game.displayable.canvas.AllBinaryGameCanvas")

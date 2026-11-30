@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.logic.system.security.crypt.jcehelper.BasicCrypt"] = Ba
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local TsUtil = java_lazy("org.allbinary.TsUtil")
 local CryptInterface = java_lazy("org.allbinary.init.crypt.jcehelper.CryptInterface")
 local NullUtil = java_lazy("org.allbinary.logic.NullUtil")

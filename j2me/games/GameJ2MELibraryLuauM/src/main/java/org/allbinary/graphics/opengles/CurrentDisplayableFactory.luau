@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.graphics.opengles.CurrentDisplayableFactory"] = Current
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local Displayable = java_lazy("javax.microedition.lcdui.Displayable")
 local J2MEUtil = java_lazy("org.allbinary.J2MEUtil")
 local Features = java_lazy("org.allbinary.game.configuration.feature.Features")

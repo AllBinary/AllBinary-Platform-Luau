@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.paint.OwnershipPaintable"] = OwnershipPaintable
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local Font = java_lazy("javax.microedition.lcdui.Font")
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
 local Anchor = java_lazy("org.allbinary.graphics.Anchor")
@@ -47,9 +48,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -67,6 +66,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_super_init(base, self, ...)
@@ -139,7 +150,7 @@ function OwnershipPaintable:_init_fields()
     self.myFontProcessor = UpdateMyFontProcessor.new(self)
     self.COPYRIGHT = "AllBinary Copyright (c) 2011"
     self.basicColor = BasicColorFactory.getInstance().WHITE
-    self.color = math.tointeger(self.basicColor // 1)
+    self.color = require("allbinary_java").number_value(self.basicColor, "intValue")
     self.anchor = Anchor.TOP_LEFT
     if self.COPYRIGHT_Y == nil then self.COPYRIGHT_Y = 0 end
     if self.beginWidth == nil then self.beginWidth = 0 end
@@ -175,7 +186,7 @@ java_overload(OwnershipPaintable, "updateMeasurement", 1, function(java_a1) retu
 
 function OwnershipPaintable:setBasicColorP(basicColor)
         self.basicColor = basicColor
-        self.color = math.tointeger(basicColor // 1)
+        self.color = require("allbinary_java").number_value(basicColor, "intValue")
 end
 java_overload(OwnershipPaintable, "setBasicColorP", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "BasicColor")) end)
 

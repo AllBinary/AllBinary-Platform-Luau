@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.input.accelerometer.AccelerometerSensorFactory"] = Acce
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local Features = java_lazy("org.allbinary.game.configuration.feature.Features")
 local SensorFeatureFactory = java_lazy("org.allbinary.game.configuration.feature.SensorFeatureFactory")
 local AllBinaryOrientationSensor = java_lazy("org.allbinary.input.gyro.AllBinaryOrientationSensor")

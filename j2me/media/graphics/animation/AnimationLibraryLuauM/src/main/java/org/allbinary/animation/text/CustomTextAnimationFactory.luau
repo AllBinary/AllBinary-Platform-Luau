@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.animation.text.CustomTextAnimationFactory"] = CustomTex
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local Font = java_lazy("javax.microedition.lcdui.Font")
 local Animation = java_lazy("org.allbinary.animation.Animation")
 local AnimationBehaviorFactory = java_lazy("org.allbinary.animation.AnimationBehaviorFactory")
@@ -62,7 +64,7 @@ function CustomTextAnimationFactory:_init_fields()
     if self.animationBehaviorFactory == nil then self.animationBehaviorFactory = nil end
     self.basicColor = BasicColorFactory.getInstance().BLACK
     if self.text == nil then self.text = nil end
-    if self.initScaleHeight == nil then self.initScaleHeight = nil end
+    if self.initScaleHeight == nil then self.initScaleHeight = 0 end
     self.dx = 0
     self.dy = 0
     if self.font == nil then self.font = nil end

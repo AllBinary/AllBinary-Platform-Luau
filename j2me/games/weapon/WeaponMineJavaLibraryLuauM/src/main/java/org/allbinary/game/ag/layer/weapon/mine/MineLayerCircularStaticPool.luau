@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.ag.layer.weapon.mine.MineLayerCircularStaticPool"]
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local WeaponLayerCircularPool = java_lazy("org.allbinary.game.layer.weapon.WeaponLayerCircularPool")
 local ViewPositionFactoryInterface = java_lazy("org.allbinary.view.ViewPositionFactoryInterface")
 local MineCountedPickedUpLayerInterfaceFactory = java_lazy("org.allbinary.game.ag.layer.weapon.mine.MineCountedPickedUpLayerInterfaceFactory")

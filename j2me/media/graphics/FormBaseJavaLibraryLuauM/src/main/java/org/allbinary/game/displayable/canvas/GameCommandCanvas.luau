@@ -22,6 +22,9 @@ JR.loaded["org.allbinary.game.displayable.canvas.GameCommandCanvas"] = GameComma
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
+local RuntimeException = JR.java_lazy("java.lang.RuntimeException")
 local CommandListener = java_lazy("javax.microedition.lcdui.CommandListener")
 local Font = java_lazy("javax.microedition.lcdui.Font")
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
@@ -104,9 +107,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -124,6 +125,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_super_init(base, self, ...)
@@ -202,8 +215,8 @@ function GameCommandCanvas:_init_fields()
     if self.repaintBehavior == nil then self.repaintBehavior = nil end
     self.updateMyFontProcessor = UpdateMyFontProcessor.new(self)
     self.myFontProcessor = self.updateMyFontProcessor
-    if self.foregroundColor == nil then self.foregroundColor = nil end
-    if self.backgroundColor == nil then self.backgroundColor = nil end
+    if self.foregroundColor == nil then self.foregroundColor = 0 end
+    if self.backgroundColor == nil then self.backgroundColor = 0 end
     self.menuInputProcessor = NoMenuInputProcessor.getInstance()
     self.menuPaintable = NullPaintable.getInstance()
     self.menuForm = PaintableForm.getNullPaintableForm()
@@ -219,8 +232,8 @@ function GameCommandCanvas._jinit(self, cmdListener, name, backgroundBasicColor,
         self.repaintBehavior = RepaintBehavior.getInstance()
         self.foregroundBasicColor = foregroundBasicColor
         self.backgroundBasicColor = backgroundBasicColor
-        self.foregroundColor = math.tointeger(self.foregroundBasicColor // 1)
-        self.backgroundColor = math.tointeger(self.backgroundBasicColor // 1)
+        self.foregroundColor = require("allbinary_java").number_value(self.foregroundBasicColor, "intValue")
+        self.backgroundColor = require("allbinary_java").number_value(self.backgroundBasicColor, "intValue")
         self:initCommands(cmdListener)
         if cmdListener ~= NullCommandListener.NULL_COMMAND_LISTENER then
             local try_ok, try_error, try_value = pcall(function()

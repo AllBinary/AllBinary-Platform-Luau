@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.PostGameCommandFactory"] = PostGameCommandFactory
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local RuntimeException = JR.java_lazy("java.lang.RuntimeException")
 local Canvas = java_lazy("javax.microedition.lcdui.Canvas")
 
 -- Java library Throwable. tostring gives the message like Java getMessage.

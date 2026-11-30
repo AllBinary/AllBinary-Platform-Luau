@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.part.weapon.BasicWeaponPartFactoryInterface"] = Ba
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local BasicWeaponPart = java_lazy("org.allbinary.game.part.weapon.BasicWeaponPart")
 
 local function java_idiv(a, b)

@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.logic.communication.log.PreLogUtil"] = PreLogUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local System = JR.java_lazy("java.lang.System")
 local NullUtil = java_lazy("org.allbinary.logic.NullUtil")
 local StringUtil = java_lazy("org.allbinary.logic.string.StringUtil")
 local CommonStrings = java_lazy("org.allbinary.string.CommonStrings")

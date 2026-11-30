@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.graphics.displayable.screen.WebCommandProcessor"] = Web
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local Desktop = java_lazy("java.awt.Desktop")
 local URI = java_lazy("java.net.URI")
 local Canvas = java_lazy("javax.microedition.lcdui.Canvas")

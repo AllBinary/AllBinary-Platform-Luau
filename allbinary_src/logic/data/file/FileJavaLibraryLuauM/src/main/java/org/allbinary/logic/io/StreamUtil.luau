@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.logic.io.StreamUtil"] = StreamUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local ByteArrayOutputStream = java_lazy("java.io.ByteArrayOutputStream")
 local Closeable = java_lazy("java.io.Closeable")
 local InputStream = java_lazy("java.io.InputStream")

@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.animation.special.TitleAnimation"] = TitleAnimation
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Integer = JR.java_lazy("java.lang.Integer")
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
 local AnimationBehavior = java_lazy("org.allbinary.animation.AnimationBehavior")
 local IndexedAnimation = java_lazy("org.allbinary.animation.IndexedAnimation")
@@ -46,9 +47,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -66,6 +65,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_super_init(base, self, ...)
@@ -137,11 +148,11 @@ function TitleAnimation:_init_fields()
     if self.basicColorArray == nil then self.basicColorArray = nil end
     if self.dxArray == nil then self.dxArray = nil end
     if self.dyArray == nil then self.dyArray = nil end
-    if self.widthP == nil then self.widthP = nil end
+    if self.widthP == nil then self.widthP = 0 end
     if self.animationInterfaceArray == nil then self.animationInterfaceArray = nil end
-    if self.sizeP == nil then self.sizeP = nil end
-    if self.y == nil then self.y = nil end
-    if self.lastFrameStartTime == nil then self.lastFrameStartTime = nil end
+    if self.sizeP == nil then self.sizeP = 0 end
+    if self.y == nil then self.y = 0 end
+    if self.lastFrameStartTime == nil then self.lastFrameStartTime = 0 end
     self.displayInfoSingleton = DisplayInfoSingleton.getInstance()
     self.CLEAR_COLOR = BasicColorFactory.getInstance().CLEAR_COLOR
 end

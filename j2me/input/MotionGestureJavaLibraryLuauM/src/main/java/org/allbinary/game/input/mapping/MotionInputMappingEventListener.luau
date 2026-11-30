@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.input.mapping.MotionInputMappingEventListener"] = 
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local InputMappingEvent = java_lazy("org.allbinary.game.input.mapping.event.InputMappingEvent")
 local InputMappingEventListenerInterface = java_lazy("org.allbinary.game.input.mapping.event.InputMappingEventListenerInterface")
 local GameKeyCompleteMotionGestureInputEventFactory = java_lazy("org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEventFactory")

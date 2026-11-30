@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.animation.text.CustomTextBoxIndexedAnimationFactory"] =
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local Font = java_lazy("javax.microedition.lcdui.Font")
 local TextField = java_lazy("javax.microedition.lcdui.TextField")
 local CustomTextBox = java_lazy("org.allbinary.graphics.form.item.CustomTextBox")
@@ -63,7 +64,7 @@ CustomTextBoxIndexedAnimationFactory.java_interfaces = function() return {Animat
 function CustomTextBoxIndexedAnimationFactory:_init_fields()
     self.logUtil = LogUtil.getInstance()
     if self.scaleProperties == nil then self.scaleProperties = nil end
-    if self.maxLength == nil then self.maxLength = nil end
+    if self.maxLength == nil then self.maxLength = 0 end
 end
 
 

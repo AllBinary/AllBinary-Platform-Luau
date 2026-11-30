@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.direction.Direction"] = Direction
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")
 
 local function java_new_array(default, size, ...)
@@ -63,8 +64,8 @@ Direction.javaClassName = "org.allbinary.direction.Direction"
 function Direction:_init_fields()
     if self.name_f == nil then self.name_f = nil end
     if self.otherName == nil then self.otherName = nil end
-    if self.value == nil then self.value = nil end
-    if self.frameFactor == nil then self.frameFactor = nil end
+    if self.value == nil then self.value = 0 end
+    if self.frameFactor == nil then self.frameFactor = 0 end
 end
 
 

@@ -22,6 +22,7 @@ JR.loaded["javax.microedition.lcdui.PlatformImage"] = PlatformImage
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local RuntimeException = JR.java_lazy("java.lang.RuntimeException")
 local NullUtil = java_lazy("org.allbinary.logic.NullUtil")
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
 local Image = java_lazy("javax.microedition.lcdui.Image")

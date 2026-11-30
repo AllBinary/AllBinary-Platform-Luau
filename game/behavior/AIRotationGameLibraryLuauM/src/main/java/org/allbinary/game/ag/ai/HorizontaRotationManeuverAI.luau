@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.ag.ai.HorizontaRotationManeuverAI"] = HorizontaRot
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Integer = JR.java_lazy("java.lang.Integer")
+local Exception = JR.java_lazy("java.lang.Exception")
 local Canvas = java_lazy("javax.microedition.lcdui.Canvas")
 local ArtificialIntelligence = java_lazy("org.allbinary.ai.ArtificialIntelligence")
 local ArtificialIntelligenceTransitionInterface = java_lazy("org.allbinary.ai.ArtificialIntelligenceTransitionInterface")
@@ -52,9 +54,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -72,6 +72,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_super_init(base, self, ...)
@@ -173,7 +185,7 @@ function HorizontaRotationManeuverAI._jinit(self, ownerLayerInterface, gameInput
         self.velocityInterface = self.baseVelocityInterface
         local rotationAnimationInterface = self.rotationAnimationInterface
         local angleIncrementInfo = rotationAnimationInterface:getAngleInfoP():getAngleIncrementInfo()
-        rotationAnimationInterfaceCompositeInterface:setFrame(math.tointeger(angleIncrementInfo.RIGHT_FRAME // 1))
+        rotationAnimationInterfaceCompositeInterface:setFrame(require("allbinary_java").number_value(angleIncrementInfo.RIGHT_FRAME, "intValue"))
     return self
 end
 
@@ -188,7 +200,7 @@ function HorizontaRotationManeuverAI:transition()
         local rotationAnimationInterface = self.rotationAnimationInterface
         local angleIncrementInfo = rotationAnimationInterface:getAngleInfoP():getAngleIncrementInfo()
         local rotationAnimationInterfaceCompositeInterface = self:getOwnerLayerInterface()
-        rotationAnimationInterfaceCompositeInterface:setFrame(math.tointeger(angleIncrementInfo.RIGHT_FRAME // 1))
+        rotationAnimationInterfaceCompositeInterface:setFrame(require("allbinary_java").number_value(angleIncrementInfo.RIGHT_FRAME, "intValue"))
         local allbinaryLayer = self:getOwnerLayerInterface()
         allbinaryLayer:setPosition(allbinaryLayer:getXP(), 1, allbinaryLayer:getZP())
 end
@@ -201,12 +213,12 @@ function HorizontaRotationManeuverAI:processAI(allBinaryLayerManager)
         local angleIncrementInfo = rotationAnimationInterface:getAngleInfoP():getAngleIncrementInfo()
         local frame = self.rotationAnimationInterface:getFrame()
         local ownerLayerInterface = self:getOwnerLayerInterface()
-        if ownerLayerInterface:getXP() - ownerLayerInterface:getWidth() <= 0 and frame == math.tointeger(angleIncrementInfo.LEFT_FRAME // 1) then
+        if ownerLayerInterface:getXP() - ownerLayerInterface:getWidth() <= 0 and frame == require("allbinary_java").number_value(angleIncrementInfo.LEFT_FRAME, "intValue") then
             self:reverse()
             self:drop()
         end
         local displayInfo = DisplayInfoSingleton.getInstance()
-        if ownerLayerInterface:getX2() + ownerLayerInterface:getWidth() > displayInfo:getLastWidth() and frame == math.tointeger(angleIncrementInfo.RIGHT_FRAME // 1) then
+        if ownerLayerInterface:getX2() + ownerLayerInterface:getWidth() > displayInfo:getLastWidth() and frame == require("allbinary_java").number_value(angleIncrementInfo.RIGHT_FRAME, "intValue") then
             self:reverse()
             self:accelerate()
             self:drop()
@@ -217,9 +229,9 @@ function HorizontaRotationManeuverAI:processAI(allBinaryLayerManager)
             self.velocityInterface:limitMaxXYVelocity(self.velocityInterface:getMaxForwardVelocity() / self.currentSpeedDivisor)
         end
         self.circularIndexUtil:next()
-        if frame == math.tointeger(angleIncrementInfo.LEFT_FRAME // 1) then
+        if frame == require("allbinary_java").number_value(angleIncrementInfo.LEFT_FRAME, "intValue") then
             java_super(BasicAI, "processKeyAI", 1)(self, Canvas.KEY_NUM0)
-        elseif frame == math.tointeger(angleIncrementInfo.RIGHT_FRAME // 1) then
+        elseif frame == require("allbinary_java").number_value(angleIncrementInfo.RIGHT_FRAME, "intValue") then
             java_super(BasicAI, "processKeyAI", 1)(self, Canvas.KEY_POUND)
         end
 end
@@ -230,13 +242,13 @@ function HorizontaRotationManeuverAI:reverse()
         local rotationAnimationInterface = self.rotationAnimationInterface
         local angleIncrementInfo = rotationAnimationInterface:getAngleInfoP():getAngleIncrementInfo()
         local frame = self.rotationAnimationInterface:getFrame()
-        if frame == math.tointeger(angleIncrementInfo.LEFT_FRAME // 1) then
+        if frame == require("allbinary_java").number_value(angleIncrementInfo.LEFT_FRAME, "intValue") then
             local rotationAnimationInterfaceCompositeInterface = self:getOwnerLayerInterface()
-            rotationAnimationInterfaceCompositeInterface:setFrame(math.tointeger(angleIncrementInfo.RIGHT_FRAME // 1))
+            rotationAnimationInterfaceCompositeInterface:setFrame(require("allbinary_java").number_value(angleIncrementInfo.RIGHT_FRAME, "intValue"))
             self.baseVelocityInterface:zero()
-        elseif frame == math.tointeger(angleIncrementInfo.RIGHT_FRAME // 1) then
+        elseif frame == require("allbinary_java").number_value(angleIncrementInfo.RIGHT_FRAME, "intValue") then
             local rotationAnimationInterfaceCompositeInterface = self:getOwnerLayerInterface()
-            rotationAnimationInterfaceCompositeInterface:setFrame(math.tointeger(angleIncrementInfo.LEFT_FRAME // 1))
+            rotationAnimationInterfaceCompositeInterface:setFrame(require("allbinary_java").number_value(angleIncrementInfo.LEFT_FRAME, "intValue"))
             self.baseVelocityInterface:zero()
         end
 end

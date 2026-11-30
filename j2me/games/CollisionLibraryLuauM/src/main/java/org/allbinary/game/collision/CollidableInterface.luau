@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.collision.CollidableInterface"] = CollidableInterf
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local CollidableCompositeLayer = java_lazy("org.allbinary.game.layer.CollidableCompositeLayer")
 local AllBinaryLayer = java_lazy("org.allbinary.layer.AllBinaryLayer")
 local NamedInterface = require("org.allbinary.layer.NamedInterface")

@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.logic.math.PrimitiveLongUtil"] = PrimitiveLongUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local NullUtil = java_lazy("org.allbinary.logic.NullUtil")
 local LogUtil = java_lazy("org.allbinary.logic.communication.log.LogUtil")
 local CommonStrings = java_lazy("org.allbinary.string.CommonStrings")
@@ -79,9 +80,9 @@ PrimitiveLongUtil.javaClassName = "org.allbinary.logic.math.PrimitiveLongUtil"
 
 function PrimitiveLongUtil:_init_fields()
     self.logUtil = LogUtil.getInstance()
-    if self.powerOfTen == nil then self.powerOfTen = nil end
-    if self.maxValue == nil then self.maxValue = nil end
-    if self.maxDigits == nil then self.maxDigits = nil end
+    if self.powerOfTen == nil then self.powerOfTen = 0 end
+    if self.maxValue == nil then self.maxValue = 0 end
+    if self.maxDigits == nil then self.maxDigits = 0 end
     if self.charArray == nil then self.charArray = nil end
     if self.currentTotalDigits == nil then self.currentTotalDigits = 0 end
     self.primitiveLongSingleton = PrimitiveLongSingleton.getInstance()

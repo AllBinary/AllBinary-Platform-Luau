@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.graphics.opengles.shader.ShaderComposite"] = ShaderComp
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local GL10 = java_lazy("javax.microedition.khronos.opengles.GL10")
 local NullOpenGLProcessorFactory = java_lazy("org.allbinary.graphics.opengles.NullOpenGLProcessorFactory")
 local OpenGLProcessor = java_lazy("org.allbinary.graphics.opengles.OpenGLProcessor")

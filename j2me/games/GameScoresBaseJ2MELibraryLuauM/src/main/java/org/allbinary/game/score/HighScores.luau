@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.score.HighScores"] = HighScores
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")
 local CommonLabels = java_lazy("org.allbinary.string.CommonLabels")
 local CommonSeps = java_lazy("org.allbinary.string.CommonSeps")

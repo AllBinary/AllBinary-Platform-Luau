@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.logic.NullUtil"] = NullUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Class = JR.java_lazy("java.lang.Class")
 local JsType = java_lazy("jsinterop.annotations.JsType")
 
 local function java_new_array(default, size, ...)

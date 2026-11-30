@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.input.NullPlayerGameInputComposite"] = NullPlayerG
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local AllBinaryLayerManager = java_lazy("org.allbinary.layer.AllBinaryLayerManager")
 local StringUtil = java_lazy("org.allbinary.logic.string.StringUtil")
 local PlayerGameInputCompositeInterface = require("org.allbinary.game.input.PlayerGameInputCompositeInterface")

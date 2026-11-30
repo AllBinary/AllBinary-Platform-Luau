@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.input.motion.gesture.observer.ResolveCompleteMotionGest
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local CompleteMotionGestureInputEventHandler = java_lazy("org.allbinary.game.input.CompleteMotionGestureInputEventHandler")
 local GameKeyCompleteMotionGestureInputEvent = java_lazy("org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent")
 local GameKeyFromMotionGestureEventListener = java_lazy("org.allbinary.game.input.motion.action.GameKeyFromMotionGestureEventListener")

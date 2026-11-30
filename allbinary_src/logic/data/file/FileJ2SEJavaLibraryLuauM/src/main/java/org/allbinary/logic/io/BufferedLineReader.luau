@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.logic.io.BufferedLineReader"] = BufferedLineReader
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local BufferedReader = java_lazy("java.io.BufferedReader")
 local FileReader = java_lazy("java.io.FileReader")
 local AbFile = java_lazy("org.allbinary.logic.io.file.AbFile")

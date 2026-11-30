@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.emulator.swt.SWTProcessor"] = SWTProcessor
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Runnable = JR.java_lazy("java.lang.Runnable")
 local Display = java_lazy("org.eclipse.swt.widgets.Display")
 local NullRunnable = java_lazy("org.allbinary.thread.NullRunnable")
 

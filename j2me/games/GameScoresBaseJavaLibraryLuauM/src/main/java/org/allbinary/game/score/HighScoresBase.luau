@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.score.HighScoresBase"] = HighScoresBase
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local RuntimeException = JR.java_lazy("java.lang.RuntimeException")
 local GameInfo = java_lazy("org.allbinary.game.GameInfo")
 local CommonStrings = java_lazy("org.allbinary.string.CommonStrings")
 local HighScoresFactoryInterface = require("org.allbinary.game.score.HighScoresFactoryInterface")

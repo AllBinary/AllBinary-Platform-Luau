@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.media.audio.SoundsFactoryInterface"] = SoundsFactoryInt
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local Sound = java_lazy("org.allbinary.media.audio.Sound")
 
 local function java_idiv(a, b)

@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.part.CountedLayersHudPaintable"] = CountedLayersHu
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local Font = java_lazy("javax.microedition.lcdui.Font")
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
 local PickedUpLayerInterfaceFactoryInterface = java_lazy("org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface")
@@ -61,10 +62,10 @@ CountedLayersHudPaintable.java_interfaces = function() return {PaintableInterfac
 function CountedLayersHudPaintable:_init_fields()
     self.displayInfoSingleton = DisplayInfoSingleton.getInstance()
     if self.partInterfaceArray == nil then self.partInterfaceArray = nil end
-    if self.countedTotalStringColor == nil then self.countedTotalStringColor = nil end
-    if self.countedPartsBorder == nil then self.countedPartsBorder = nil end
-    if self.startIndex == nil then self.startIndex = nil end
-    if self.dropSize == nil then self.dropSize = nil end
+    if self.countedTotalStringColor == nil then self.countedTotalStringColor = 0 end
+    if self.countedPartsBorder == nil then self.countedPartsBorder = 0 end
+    if self.startIndex == nil then self.startIndex = 0 end
+    if self.dropSize == nil then self.dropSize = 0 end
     self.myFontProcessor = UpdateMyFontProcessor.new(self)
     if self.height == nil then self.height = 0 end
 end

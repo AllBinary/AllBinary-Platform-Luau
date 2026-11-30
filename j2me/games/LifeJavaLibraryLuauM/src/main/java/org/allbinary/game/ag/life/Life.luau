@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.ag.life.Life"] = Life
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
+local RuntimeException = JR.java_lazy("java.lang.RuntimeException")
 local LifeInterface = require("org.allbinary.game.ag.life.LifeInterface")
 
 -- Java library Throwable. tostring gives the message like Java getMessage.
@@ -62,9 +64,9 @@ Life.java_implements = " LifeInterface "
 Life.java_interfaces = function() return {LifeInterface} end
 
 function Life:_init_fields()
-    if self.lives == nil then self.lives = nil end
-    if self.startLives == nil then self.startLives = nil end
-    if self.maxlives == nil then self.maxlives = nil end
+    if self.lives == nil then self.lives = 0 end
+    if self.startLives == nil then self.startLives = 0 end
+    if self.maxlives == nil then self.maxlives = 0 end
 end
 
 

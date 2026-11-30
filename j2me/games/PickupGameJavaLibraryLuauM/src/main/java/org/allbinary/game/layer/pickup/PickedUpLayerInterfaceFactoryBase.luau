@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryBase"] =
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local RuntimeException = JR.java_lazy("java.lang.RuntimeException")
 local Animation = java_lazy("org.allbinary.animation.Animation")
 local AllBinaryLayer = java_lazy("org.allbinary.layer.AllBinaryLayer")
 local PickedUpLayerInterfaceFactoryInterface = require("org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface")

@@ -22,6 +22,9 @@ JR.loaded["org.allbinary.game.init.DefaultGameInitializationListener"] = Default
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Thread = JR.java_lazy("java.lang.Thread")
+local Exception = JR.java_lazy("java.lang.Exception")
 local GameInitializedEvent = java_lazy("org.allbinary.game.configuration.event.GameInitializedEvent")
 local GameInitializedEventHandler = java_lazy("org.allbinary.game.configuration.event.GameInitializedEventHandler")
 local GameInitializedListenerInterface = java_lazy("org.allbinary.game.configuration.event.GameInitializedListenerInterface")
@@ -96,7 +99,7 @@ function DefaultGameInitializationListener:onGameInitialized(gameInitializedEven
             self.logUtil:putF(commonStrings.START, self, ON_GAME_INITIALIZED)
             while not self.swtJOGLProcessor:isHolderCreated() do
                 self.logUtil:putF(commonStrings.UPDATE, self, ON_GAME_INITIALIZED)
-                java_sleep(20)
+                require("java.lang.Thread").sleep(20)
             end
             FeatureResourceInitializationUtil.getInstance():init(gameInitializedEvent:getLevel())
             if self.firstTime then

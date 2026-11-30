@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.graphics.color.BasicColorCacheFactory"] = BasicColorCac
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Integer = JR.java_lazy("java.lang.Integer")
 local StdUtil = java_lazy("org.allbinary.logic.StdUtil")
 local ABHashtable = java_lazy("org.allbinary.util.ABHashtable")
 local BasicColor = java_lazy("org.allbinary.graphics.color.BasicColor")
@@ -72,14 +73,14 @@ end
 
 
 function BasicColorCacheFactory:add(basicDefaultColor)
-        self.hashtable:put(math.tointeger(basicDefaultColor // 1), basicDefaultColor)
+        self.hashtable:put(require("allbinary_java").number_value(basicDefaultColor, "intValue"), basicDefaultColor)
 end
 
 
 function BasicColorCacheFactory:getAndOrCreate(integer)
         local basicColor = self.hashtable:get(integer)
         if basicColor == nil then
-            basicColor = BasicColorFactory.getInstance():createInstance(math.tointeger(integer // 1))
+            basicColor = BasicColorFactory.getInstance():createInstance(require("allbinary_java").number_value(integer, "intValue"))
             self.hashtable:put(integer, basicColor)
         end
         return basicColor

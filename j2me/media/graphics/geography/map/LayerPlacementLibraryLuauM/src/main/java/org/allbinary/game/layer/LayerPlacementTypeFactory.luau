@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.layer.LayerPlacementTypeFactory"] = LayerPlacement
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Integer = JR.java_lazy("java.lang.Integer")
 local DirectionFactory = java_lazy("org.allbinary.direction.DirectionFactory")
 local LayerPlacementType = java_lazy("org.allbinary.game.layer.LayerPlacementType")
 

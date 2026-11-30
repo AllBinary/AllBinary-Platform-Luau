@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.layer.LayerProcessor"] = LayerProcessor
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local CommonStrings = java_lazy("org.allbinary.string.CommonStrings")
 local LayerProcessorInterface = require("org.allbinary.layer.LayerProcessorInterface")
 local AllBinaryLayer = java_lazy("org.allbinary.layer.AllBinaryLayer")

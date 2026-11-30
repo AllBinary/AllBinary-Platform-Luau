@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.score.ScoreComparator"] = ScoreComparator
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Long = JR.java_lazy("java.lang.Long")
+local Exception = JR.java_lazy("java.lang.Exception")
 local ByteArrayInputStream = java_lazy("java.io.ByteArrayInputStream")
 local DataInputStream = java_lazy("java.io.DataInputStream")
 local EOFException = java_lazy("java.io.EOFException")
@@ -56,7 +58,7 @@ ScoreComparator.java_interfaces = function() return {RecordComparator} end
 
 function ScoreComparator:_init_fields()
     self.logUtil = LogUtil.getInstance()
-    if self.isHighestBest == nil then self.isHighestBest = nil end
+    if self.isHighestBest == nil then self.isHighestBest = false end
 end
 
 

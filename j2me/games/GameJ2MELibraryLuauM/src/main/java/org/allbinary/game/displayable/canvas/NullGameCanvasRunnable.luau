@@ -22,6 +22,9 @@ JR.loaded["org.allbinary.game.displayable.canvas.NullGameCanvasRunnable"] = Null
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Thread = JR.java_lazy("java.lang.Thread")
+local Exception = JR.java_lazy("java.lang.Exception")
 local CommandListener = java_lazy("javax.microedition.lcdui.CommandListener")
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
 local Item = java_lazy("javax.microedition.lcdui.Item")

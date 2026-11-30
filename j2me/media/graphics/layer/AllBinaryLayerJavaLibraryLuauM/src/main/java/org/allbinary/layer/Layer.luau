@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.layer.Layer"] = Layer
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Integer = JR.java_lazy("java.lang.Integer")
+local IllegalArgumentException = JR.java_lazy("java.lang.IllegalArgumentException")
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
 local CanvasStrings = java_lazy("org.allbinary.graphics.displayable.CanvasStrings")
 local LogUtil = java_lazy("org.allbinary.logic.communication.log.LogUtil")

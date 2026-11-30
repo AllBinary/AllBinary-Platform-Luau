@@ -10,6 +10,7 @@ JR.loaded["org.allbinary.graphics.form.item.ABCustomItem"] = ABCustomItem
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
 local Screen = java_lazy("javax.microedition.lcdui.Screen")
 local BasicColor = java_lazy("org.allbinary.graphics.color.BasicColor")

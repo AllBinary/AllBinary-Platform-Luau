@@ -10,6 +10,8 @@ JR.loaded["org.allbinary.configuration.ApplicationConfiguration"] = ApplicationC
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local Closeable = java_lazy("java.io.Closeable")
 local InputStream = java_lazy("java.io.InputStream")
 local OutputStream = java_lazy("java.io.OutputStream")

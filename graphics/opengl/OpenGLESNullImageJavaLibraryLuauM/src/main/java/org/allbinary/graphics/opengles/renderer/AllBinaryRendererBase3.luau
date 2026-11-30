@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3"] = A
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local GL10 = java_lazy("javax.microedition.khronos.opengles.GL10")
 local Image = java_lazy("javax.microedition.lcdui.Image")
 local OpenGLESImage = java_lazy("org.allbinary.image.opengles.OpenGLESImage")

@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.part.weapon.SalvoInterface"] = SalvoInterface
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local WeaponProperties = java_lazy("org.allbinary.game.combat.weapon.WeaponProperties")
 local ScoreableInterface = java_lazy("org.allbinary.game.score.ScoreableInterface")
 local AllBinaryLayerManager = java_lazy("org.allbinary.layer.AllBinaryLayerManager")

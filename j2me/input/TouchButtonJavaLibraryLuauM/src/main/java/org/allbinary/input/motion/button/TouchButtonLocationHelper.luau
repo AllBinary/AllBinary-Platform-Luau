@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.input.motion.button.TouchButtonLocationHelper"] = Touch
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Math = JR.java_lazy("java.lang.Math")
 local DisplayInfoSingleton = java_lazy("org.allbinary.graphics.displayable.DisplayInfoSingleton")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")
 local CommonButtons = java_lazy("org.allbinary.input.motion.button.CommonButtons")
@@ -49,12 +51,12 @@ TouchButtonLocationHelper.className = "TouchButtonLocationHelper"
 TouchButtonLocationHelper.javaClassName = "org.allbinary.input.motion.button.TouchButtonLocationHelper"
 
 function TouchButtonLocationHelper:_init_fields()
-    if self.totalColumns == nil then self.totalColumns = nil end
-    if self.totalRows == nil then self.totalRows = nil end
-    if self.columnsRemainder == nil then self.columnsRemainder = nil end
-    if self.rowsRemainder == nil then self.rowsRemainder = nil end
-    if self.columnsRemainderHalf == nil then self.columnsRemainderHalf = nil end
-    if self.rowsRemainderHalf == nil then self.rowsRemainderHalf = nil end
+    if self.totalColumns == nil then self.totalColumns = 0 end
+    if self.totalRows == nil then self.totalRows = 0 end
+    if self.columnsRemainder == nil then self.columnsRemainder = 0 end
+    if self.rowsRemainder == nil then self.rowsRemainder = 0 end
+    if self.columnsRemainderHalf == nil then self.columnsRemainderHalf = 0 end
+    if self.rowsRemainderHalf == nil then self.rowsRemainderHalf = 0 end
 end
 
 

@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.util.BasicArrayListUtil"] = BasicArrayListUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local System = JR.java_lazy("java.lang.System")
 local JsType = java_lazy("jsinterop.annotations.JsType")
 local MyRandomFactory = java_lazy("org.allbinary.game.rand.MyRandomFactory")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")

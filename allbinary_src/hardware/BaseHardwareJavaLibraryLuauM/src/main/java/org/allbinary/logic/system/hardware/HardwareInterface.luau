@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.logic.system.hardware.HardwareInterface"] = HardwareInt
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local HardwareComponentInterface = java_lazy("org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface")
 local ABHashtable = java_lazy("org.allbinary.util.ABHashtable")
 

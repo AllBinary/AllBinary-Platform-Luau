@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.graphics.Rectangle"] = Rectangle
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")
 local CommonLabels = java_lazy("org.allbinary.string.CommonLabels")
 local CommonSeps = java_lazy("org.allbinary.string.CommonSeps")
@@ -51,8 +52,8 @@ Rectangle.javaClassName = "org.allbinary.graphics.Rectangle"
 
 function Rectangle:_init_fields()
     if self.point == nil then self.point = nil end
-    if self.width == nil then self.width = nil end
-    if self.height == nil then self.height = nil end
+    if self.width == nil then self.width = 0 end
+    if self.height == nil then self.height = 0 end
 end
 
 

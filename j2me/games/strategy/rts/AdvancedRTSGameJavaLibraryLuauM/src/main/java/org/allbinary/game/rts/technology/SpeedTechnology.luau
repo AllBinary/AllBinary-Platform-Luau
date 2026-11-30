@@ -1,0 +1,136 @@
+--!nonstrict
+local JR = require(("../../../../../allbinary_java"))
+local require, math, io, collectgarbage, string = JR.require, JR.math, JR.io, JR.collectgarbage, JR.string
+-- 
+-- AllBinary Open License Version 1 
+-- Copyright (c) 2006 AllBinary 
+--  
+-- By agreeing to this license you and any business entity you represent are 
+-- legally bound to the AllBinary Open License Version 1 legal agreement. 
+--  
+-- You may obtain the AllBinary Open License Version 1 legal agreement from 
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+--  
+-- Created By: Travis Berthelot 
+--   
+-- Generated Code Do Not Modify
+-- package org.allbinary.game.rts.technology
+
+local SpeedTechnology = {}
+JR.loaded["org.allbinary.game.rts.technology.SpeedTechnology"] = SpeedTechnology
+
+require("java.lang.String")
+local java_lazy, java_real = JR.java_lazy, JR.java_real
+
+local RTSInterface = java_lazy("org.allbinary.game.layer.RTSInterface")
+local UnitTechnologySingletonFactory = java_lazy("org.allbinary.game.rts.technology.UnitTechnologySingletonFactory")
+
+local function java_idiv(a, b)
+    local q = a / b
+    if q < 0 then return math.ceil(q) end
+    return math.floor(q)
+end
+
+local function java_int(value)
+    -- a char (1 character string) whose type the converter did not know: (byte) name.charAt(i)
+    if type(value) == "string" then
+        local ok, code = pcall(utf8.codepoint, value)
+        if ok and code ~= nil then return code end
+        return string.byte(value) or 0
+    end
+    if value < 0 then return math.tointeger(math.ceil(value)) end
+    return math.tointeger(math.floor(value))
+end
+
+-- class table SpeedTechnology is declared before the requires
+SpeedTechnology.__index = SpeedTechnology
+SpeedTechnology.className = "SpeedTechnology"
+SpeedTechnology.javaClassName = "org.allbinary.game.rts.technology.SpeedTechnology"
+SpeedTechnology.java_implements = " RTSInterface "
+SpeedTechnology.java_interfaces = function() return {RTSInterface} end
+
+function SpeedTechnology:_init_fields()
+    if self.level == nil then self.level = 0 end
+    if self.maxLevel == nil then self.maxLevel = 0 end
+end
+
+
+function SpeedTechnology._jinit(self, maxLevel)
+    SpeedTechnology._init_fields(self)
+        self.maxLevel = maxLevel
+    return self
+end
+
+function SpeedTechnology.new(...)
+    local self = setmetatable({}, SpeedTechnology)
+    SpeedTechnology._jinit(self, ...)
+    return self
+end
+
+
+function SpeedTechnology:isCompleted()
+        return false
+end
+
+
+function SpeedTechnology:getPercentComplete()
+        return 0
+end
+
+
+function SpeedTechnology:getLevel()
+        return self.level
+end
+
+
+function SpeedTechnology:getMaxLevel()
+        return self.maxLevel
+end
+
+
+function SpeedTechnology:getCost()
+        return 0
+end
+
+
+function SpeedTechnology:downgrade()
+end
+
+
+function SpeedTechnology:getDowngradeCost()
+        return 0
+end
+
+
+function SpeedTechnology:isDowngradeable()
+        return false
+end
+
+
+function SpeedTechnology:getUpgradeCost()
+        return (self:getLevel() * self:getLevel()) * 1000
+end
+
+
+function SpeedTechnology:isUpgradeable()
+        if self:getLevel() < self:getMaxLevel() then
+            return true
+        else
+            return false
+        end
+end
+
+
+function SpeedTechnology:upgrade()
+        self.level = self.level + 1
+        local unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance()
+        unitTechnologySingletonFactory:setSpeed(unitTechnologySingletonFactory:getSpeed() + (self:getLevel() * 100))
+end
+
+
+function SpeedTechnology:isSelfUpgradeable()
+        return false
+end
+
+return SpeedTechnology
+

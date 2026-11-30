@@ -52,7 +52,7 @@ HudTimer.javaClassName = "org.allbinary.game.ag.layer.hud.basic.time.HudTimer"
 function HudTimer:_init_fields()
     self.startTime = -1
     if self.hundredthTime == nil then self.hundredthTime = 0 end
-    if self.maxTime == nil then self.maxTime = nil end
+    if self.maxTime == nil then self.maxTime = 0 end
     if self.modifier == nil then self.modifier = 0 end
     self.hundrethsString = PrimitiveLongSingleton.getInstance().ZERO
     self.totalDigits = 1

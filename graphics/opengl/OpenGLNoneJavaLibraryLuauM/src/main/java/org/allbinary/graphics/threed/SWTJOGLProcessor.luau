@@ -22,6 +22,9 @@ JR.loaded["org.allbinary.graphics.threed.SWTJOGLProcessor"] = SWTJOGLProcessor
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Runnable = JR.java_lazy("java.lang.Runnable")
+local RuntimeException = JR.java_lazy("java.lang.RuntimeException")
 local Font = java_lazy("javax.microedition.lcdui.Font")
 local MIDlet = java_lazy("javax.microedition.midlet.MIDlet")
 local Runnable = require("java.lang.Runnable")

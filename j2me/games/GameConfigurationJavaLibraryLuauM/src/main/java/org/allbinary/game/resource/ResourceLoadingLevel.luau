@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.resource.ResourceLoadingLevel"] = ResourceLoadingL
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 
 local function java_idiv(a, b)
     local q = a / b
@@ -47,7 +48,7 @@ ResourceLoadingLevel.javaClassName = "org.allbinary.game.resource.ResourceLoadin
 
 function ResourceLoadingLevel:_init_fields()
     if self.name_f == nil then self.name_f = nil end
-    if self.level == nil then self.level = nil end
+    if self.level == nil then self.level = 0 end
 end
 
 

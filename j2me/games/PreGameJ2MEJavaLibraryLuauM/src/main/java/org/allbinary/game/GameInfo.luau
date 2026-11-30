@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.GameInfo"] = GameInfo
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Integer = JR.java_lazy("java.lang.Integer")
 local LogUtil = java_lazy("org.allbinary.logic.communication.log.LogUtil")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")
 local StringUtil = java_lazy("org.allbinary.logic.string.StringUtil")
@@ -65,7 +67,7 @@ function GameInfo:_init_fields()
     if self.gameMode == nil then self.gameMode = nil end
     if self.playerType == nil then self.playerType = nil end
     if self.highestLevel == nil then self.highestLevel = 0 end
-    if self.currentLevel == nil then self.currentLevel = nil end
+    if self.currentLevel == nil then self.currentLevel = 0 end
     self.NEW_LEVEL = "New Level: "
     self.SET_CURRENT_LEVEL = "setCurrentLevel"
     self.NEXT_GAME_LEVEL = "nextGameLevel"

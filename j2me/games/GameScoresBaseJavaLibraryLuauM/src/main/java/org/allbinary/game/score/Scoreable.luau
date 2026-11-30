@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.score.Scoreable"] = Scoreable
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Integer = JR.java_lazy("java.lang.Integer")
 local SmallIntegerSingletonFactory = java_lazy("org.allbinary.logic.math.SmallIntegerSingletonFactory")
 local ScoreableInterface = require("org.allbinary.game.score.ScoreableInterface")
 
@@ -50,7 +51,7 @@ Scoreable.java_implements = " ScoreableInterface "
 Scoreable.java_interfaces = function() return {ScoreableInterface} end
 
 function Scoreable:_init_fields()
-    if self.points == nil then self.points = nil end
+    if self.points == nil then self.points = 0 end
 end
 
 

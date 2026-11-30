@@ -10,6 +10,9 @@ JR.loaded["org.allbinary.util.ArrayUtil"] = ArrayUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Class = JR.java_lazy("java.lang.Class")
+local System = JR.java_lazy("java.lang.System")
 local JsType = java_lazy("jsinterop.annotations.JsType")
 local MathUtil = java_lazy("org.allbinary.logic.math.MathUtil")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")

@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.logic.util.cache.BaseCircularPool"] = BaseCircularPool
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local JsType = java_lazy("jsinterop.annotations.JsType")
 local NullUtil = java_lazy("org.allbinary.logic.NullUtil")
 local CircularIndexUtil = java_lazy("org.allbinary.util.CircularIndexUtil")

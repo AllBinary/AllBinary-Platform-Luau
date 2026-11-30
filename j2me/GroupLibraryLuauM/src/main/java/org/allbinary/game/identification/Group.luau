@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.identification.Group"] = Group
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")
 local StringUtil = java_lazy("org.allbinary.logic.string.StringUtil")
 local GroupInterface = require("org.allbinary.game.identification.GroupInterface")
@@ -53,7 +54,7 @@ Group.java_interfaces = function() return {GroupInterface} end
 
 function Group:_init_fields()
     self.name_f = StringUtil.getInstance().EMPTY_STRING
-    if self.teamId == nil then self.teamId = nil end
+    if self.teamId == nil then self.teamId = 0 end
     self.string_ = StringUtil.getInstance().EMPTY_STRING
 end
 

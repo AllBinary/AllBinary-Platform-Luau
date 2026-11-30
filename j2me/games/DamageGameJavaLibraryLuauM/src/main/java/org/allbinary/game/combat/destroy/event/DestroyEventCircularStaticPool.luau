@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.combat.destroy.event.DestroyEventCircularStaticPoo
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local AllBinaryGameCanvas = java_lazy("org.allbinary.game.displayable.canvas.AllBinaryGameCanvas")
 local AllBinaryLayer = java_lazy("org.allbinary.layer.AllBinaryLayer")
 local AllBinaryEventCircularPool = java_lazy("org.allbinary.logic.util.event.AllBinaryEventCircularPool")

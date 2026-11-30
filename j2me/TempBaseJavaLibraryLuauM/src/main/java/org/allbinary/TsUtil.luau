@@ -22,6 +22,10 @@ JR.loaded["org.allbinary.TsUtil"] = TsUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Float = JR.java_lazy("java.lang.Float")
+local Double = JR.java_lazy("java.lang.Double")
+local InterruptedException = JR.java_lazy("java.lang.InterruptedException")
 
 local function java_idiv(a, b)
     local q = a / b
@@ -71,14 +75,14 @@ end
 
 
 function TsUtil:hashCode(anyType)
-        return anyType:hashCode()
+        return require("allbinary_java").hash_code(anyType)
 end
 
 
 -- throws InterruptedException
 function TsUtil:waitFor(any, timeoutMillis)
         local anyType = any
-        anyType:wait(timeoutMillis)
+        require("java.lang.Thread").waitOn(anyType, timeoutMillis)
 end
 
 

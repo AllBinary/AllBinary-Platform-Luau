@@ -22,6 +22,9 @@ JR.loaded["org.allbinary.logic.system.os.OperatingSystemFactory"] = OperatingSys
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local System = JR.java_lazy("java.lang.System")
+local Exception = JR.java_lazy("java.lang.Exception")
 local LogUtil = java_lazy("org.allbinary.logic.communication.log.LogUtil")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")
 local CommonStrings = java_lazy("org.allbinary.string.CommonStrings")

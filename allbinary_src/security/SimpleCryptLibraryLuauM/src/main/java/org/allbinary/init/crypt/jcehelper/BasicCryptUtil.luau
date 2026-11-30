@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.init.crypt.jcehelper.BasicCryptUtil"] = BasicCryptUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local ByteArrayInputStream = java_lazy("java.io.ByteArrayInputStream")
 local ByteArrayOutputStream = java_lazy("java.io.ByteArrayOutputStream")
 local InputStream = java_lazy("java.io.InputStream")

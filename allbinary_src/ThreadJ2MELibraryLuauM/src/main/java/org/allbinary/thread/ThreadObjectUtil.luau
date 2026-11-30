@@ -10,6 +10,9 @@ JR.loaded["org.allbinary.thread.ThreadObjectUtil"] = ThreadObjectUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Runnable = JR.java_lazy("java.lang.Runnable")
+local Thread = JR.java_lazy("java.lang.Thread")
+local Exception = JR.java_lazy("java.lang.Exception")
 local TsUtil = java_lazy("org.allbinary.TsUtil")
 local NullPriorityRunnable = java_lazy("org.allbinary.thread.NullPriorityRunnable")
 local PriorityRunnable = java_lazy("org.allbinary.thread.PriorityRunnable")
@@ -56,13 +59,13 @@ end
 
 
 function ThreadObjectUtil:notifyObject(anyType)
-        anyType:notify()
+        require("java.lang.Thread").signal(anyType)
 end
 
 
 -- throws Exception
 function ThreadObjectUtil:waitObject(anyType)
-        anyType:wait()
+        require("java.lang.Thread").waitOn(anyType)
 end
 
 

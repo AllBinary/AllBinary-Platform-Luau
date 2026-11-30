@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.layer.LevelLayersFinder"] = LevelLayersFinder
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Integer = JR.java_lazy("java.lang.Integer")
 local Enumeration = java_lazy("java.util.Enumeration")
 local Layer = java_lazy("org.allbinary.layer.Layer")
 local SmallIntegerSingletonFactory = java_lazy("org.allbinary.logic.math.SmallIntegerSingletonFactory")
@@ -81,7 +82,7 @@ function LevelLayersFinder:get(hashtable)
         while self.enumerationUtil:hasMoreElements(enumeration) do
             layerHashtableCanBeNull = hashtable:get(self.enumerationUtil:nextElement(enumeration))
             integerCanBeNull = layerHashtableCanBeNull:get(Layer.ID)
-            cachedIntegerCanBeNull = smallIntegerSingletonFactory:getAt(math.tointeger(integerCanBeNull // 1))
+            cachedIntegerCanBeNull = smallIntegerSingletonFactory:getAt(require("allbinary_java").number_value(integerCanBeNull, "intValue"))
             if not list:contains(cachedIntegerCanBeNull) then
                 list:add(cachedIntegerCanBeNull)
             end

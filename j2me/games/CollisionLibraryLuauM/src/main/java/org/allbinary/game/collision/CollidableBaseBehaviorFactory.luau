@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.collision.CollidableBaseBehaviorFactory"] = Collid
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local RuntimeException = JR.java_lazy("java.lang.RuntimeException")
 local CollidableBaseBehaviorFactoryInterface = require("org.allbinary.game.collision.CollidableBaseBehaviorFactoryInterface")
 local CollidableBaseBehavior = java_lazy("org.allbinary.game.collision.CollidableBaseBehavior")
 

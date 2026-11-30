@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.ag.ai.DiveAndDirectionalTrackingAIFactory"] = Dive
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local ArtificialIntelligenceInterface = java_lazy("org.allbinary.ai.ArtificialIntelligenceInterface")
 local BasicRandomAIFactory = java_lazy("org.allbinary.game.ag.ai.tactical.BasicRandomAIFactory")
 local ArtificialIntelligenceInterfaceFactoryInterface = java_lazy("org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterface")

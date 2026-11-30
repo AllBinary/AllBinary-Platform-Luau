@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.logic.io.file.FileWrapperUtil"] = FileWrapperUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local File = java_lazy("java.io.File")
 local PreLogUtil = java_lazy("org.allbinary.logic.communication.log.PreLogUtil")
 local AbFile = java_lazy("org.allbinary.logic.io.file.AbFile")

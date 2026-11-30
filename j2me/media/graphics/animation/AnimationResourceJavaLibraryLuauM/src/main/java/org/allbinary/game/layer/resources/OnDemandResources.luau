@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.layer.resources.OnDemandResources"] = OnDemandReso
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local BaseResourceAnimationInterfaceFactoryInterfaceFactory = java_lazy("org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory")
 local ImageCache = java_lazy("org.allbinary.image.ImageCache")
 local LogUtil = java_lazy("org.allbinary.logic.communication.log.LogUtil")

@@ -1,0 +1,235 @@
+--!nonstrict
+local JR = require(("../../../../../allbinary_java"))
+local require, math, io, collectgarbage, string = JR.require, JR.math, JR.io, JR.collectgarbage, JR.string
+-- 
+-- AllBinary Open License Version 1 
+-- Copyright (c) 2006 AllBinary 
+--  
+-- By agreeing to this license you and any business entity you represent are 
+-- legally bound to the AllBinary Open License Version 1 legal agreement. 
+--  
+-- You may obtain the AllBinary Open License Version 1 legal agreement from 
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+--  
+-- Created By: Travis Berthelot 
+--   
+-- Generated Code Do Not Modify
+-- package org.allbinary.game.input.form
+
+local TechRTSFormInput = {}
+JR.loaded["org.allbinary.game.input.form.TechRTSFormInput"] = TechRTSFormInput
+
+require("java.lang.String")
+local java_lazy, java_real = JR.java_lazy, JR.java_real
+
+local Exception = JR.java_lazy("java.lang.Exception")
+local RTSGameStrings = java_lazy("org.allbinary.game.layer.RTSGameStrings")
+local RTSInterface = java_lazy("org.allbinary.game.layer.RTSInterface")
+local RTSPlayerLayerInterface = java_lazy("org.allbinary.game.layer.RTSPlayerLayerInterface")
+local TechnologyRTSInterfaceImageItem = java_lazy("org.allbinary.game.layer.TechnologyRTSInterfaceImageItem")
+local Capital = java_lazy("org.allbinary.game.layer.capital.Capital")
+local TechEventHandler = java_lazy("org.allbinary.game.rts.technology.event.TechEventHandler")
+local ABCustomItem = java_lazy("org.allbinary.graphics.form.item.ABCustomItem")
+local BuildingSound = java_lazy("org.allbinary.media.audio.BuildingSound")
+local CommonStrings = java_lazy("org.allbinary.string.CommonStrings")
+local BooleanFactory = java_lazy("org.allbinary.logic.java.bool.BooleanFactory")
+local Group = java_lazy("org.allbinary.game.identification.Group")
+local AllBinaryGameLayerManager = java_lazy("org.allbinary.game.layer.AllBinaryGameLayerManager")
+local GameNotificationEvent = java_lazy("org.allbinary.game.layer.hud.event.GameNotificationEvent")
+local GameNotificationEventHandler = java_lazy("org.allbinary.game.layer.hud.event.GameNotificationEventHandler")
+local CollidableDestroyableDamageableLayer = java_lazy("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
+local BasicColorFactory = java_lazy("org.allbinary.graphics.color.BasicColorFactory")
+local AllBinaryLayerManager = java_lazy("org.allbinary.layer.AllBinaryLayerManager")
+local AllBinaryEventObject = java_lazy("org.allbinary.logic.util.event.AllBinaryEventObject")
+local SmallIntegerSingletonFactory = java_lazy("org.allbinary.logic.math.SmallIntegerSingletonFactory")
+local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")
+local ErrorSound = java_lazy("org.allbinary.media.audio.ErrorSound")
+local BasicGeographicMap = java_lazy("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
+local GeographicMapCompositeInterface = java_lazy("org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface")
+local RTSFormInput = require("org.allbinary.game.input.form.RTSFormInput")
+
+-- Sub interfaces: the interface tables a class implements (java_interfaces) and the interfaces they extend
+local function java_is_interface(interface, name, depth)
+    interface = java_real(interface)
+    if type(interface) ~= "table" or depth > 32 then return false end
+    if rawget(interface, "className") == name then return true end
+    local interfaces = rawget(interface, "java_interfaces")
+    if interfaces ~= nil then
+        for _, each in pairs(interfaces()) do if java_is_interface(each, name, depth + 1) then return true end end
+    end
+    local parent = getmetatable(interface)
+    return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
+end
+
+local function java_class_matches(class, name)
+    while type(class) == "table" do
+        class = java_real(class)
+        if rawget(class, "className") == name then return true end
+        local implements = rawget(class, "java_implements")
+        if implements ~= nil and string.find(implements, " " .. name .. " ", 1, true) then return true end
+        local interfaces = rawget(class, "java_interfaces")
+        if interfaces ~= nil then
+            for _, each in pairs(interfaces()) do if java_is_interface(each, name, 0) then return true end end
+        end
+        local parent = getmetatable(class)
+        if parent ~= nil then class = parent.__index
+        else
+            local index = rawget(class, "__index")
+            if index ~= class then class = index else class = nil end
+        end
+    end
+    return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
+end
+
+local function java_super_init(base, self, ...)
+    local init = rawget(base, "_jinit")
+    if init ~= nil then return init(self, ...) end
+    if base.new ~= nil then
+        local object = base.new(...)
+        if type(object) == "table" then
+            for key, value in pairs(object) do if rawget(self, key) == nil then self[key] = value end end
+        end
+    end
+end
+
+local function java_overload(class, name, count, test)
+    local parent = getmetatable(class)
+    local base = parent and parent.__index
+    if type(base) ~= "table" or base == class then return end
+    local override = rawget(class, name)
+    local mangled = name .. "_j" .. count
+    -- an inherited overload with the same count and other parameter types (Control.drawBackground(hDC, rect, pixel, tx, ty)
+    -- and Canvas.drawBackground(gc, x, y, width, height)) is called when the arguments do not match the override
+    local typed = function(self, ...)
+        if test == nil or test(...) then return override(self, ...) end
+        local inherited = base[mangled]
+        if inherited == nil then local plain = base[name] if plain ~= nil and plain ~= base[name .. "__jdispatcher"] then inherited = plain end end
+        if inherited == nil or inherited == override then return override(self, ...) end
+        return inherited(self, ...)
+    end
+    class[mangled] = typed
+    -- the inherited method is looked up at the call: the base class can still be loading (require cycle)
+    local dispatcher = function(self, ...)
+        if select("#", ...) == count then return typed(self, ...) end
+        local inherited = base[name]
+        if inherited == nil then return override(self, ...) end
+        return inherited(self, ...)
+    end
+    class[name] = dispatcher
+    class[name .. "__jdispatcher"] = dispatcher
+end
+
+local function java_super(class, name, count)
+    local mangled = name .. "_j" .. count
+    local current = class
+    while type(current) == "table" do
+        local method = rawget(current, mangled)
+        if method ~= nil then return method end
+        method = rawget(current, name)
+        if method ~= nil and method ~= rawget(current, name .. "__jdispatcher") then return method end
+        local parent = getmetatable(current)
+        local index = parent and parent.__index
+        if index == current then index = nil end
+        current = index
+    end
+    return class[name]
+end
+
+local function java_idiv(a, b)
+    local q = a / b
+    if q < 0 then return math.ceil(q) end
+    return math.floor(q)
+end
+
+local function java_int(value)
+    -- a char (1 character string) whose type the converter did not know: (byte) name.charAt(i)
+    if type(value) == "string" then
+        local ok, code = pcall(utf8.codepoint, value)
+        if ok and code ~= nil then return code end
+        return string.byte(value) or 0
+    end
+    if value < 0 then return math.tointeger(math.ceil(value)) end
+    return math.tointeger(math.floor(value))
+end
+
+-- class table TechRTSFormInput is declared before the requires
+TechRTSFormInput.__index = TechRTSFormInput
+TechRTSFormInput.className = "TechRTSFormInput"
+TechRTSFormInput.javaClassName = "org.allbinary.game.input.form.TechRTSFormInput"
+setmetatable(TechRTSFormInput, {__index = RTSFormInput})
+
+function TechRTSFormInput:_init_fields()
+    self.EVENT = AllBinaryEventObject.new(self)
+    if self.noMoneyGameNotificationEvent == nil then self.noMoneyGameNotificationEvent = nil end
+end
+
+
+function TechRTSFormInput._jinit(self, groupInterface)
+    java_super_init(RTSFormInput, self, groupInterface)
+    TechRTSFormInput._init_fields(self)
+        -- super(...) made self above
+        local basicColorFactory = BasicColorFactory.getInstance()
+        self.noMoneyGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().NO_MONEY, SmallIntegerSingletonFactory.getInstance():getAt(2), basicColorFactory.WHITE, BooleanFactory.getInstance().FALSE)
+    return self
+end
+
+function TechRTSFormInput.new(...)
+    local self = setmetatable({}, TechRTSFormInput)
+    TechRTSFormInput._jinit(self, ...)
+    return self
+end
+
+
+-- throws Exception
+function TechRTSFormInput:setAllBinaryGameLayerManager(allBinaryGameLayerManager)
+        java_super(RTSFormInput, "setAllBinaryGameLayerManager", 1)(self, allBinaryGameLayerManager)
+        local geographicMapCompositeInterface = allBinaryGameLayerManager
+        local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
+        self.noMoneyGameNotificationEvent:setBasicColorP(geographicMapInterface:getForegroundBasicColor())
+end
+java_overload(TechRTSFormInput, "setAllBinaryGameLayerManager", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "AllBinaryGameLayerManager")) end)
+
+
+-- throws Exception
+function TechRTSFormInput:processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, itemIndex)
+        java_super(RTSFormInput, "process", 1)(self, layerManager)
+        local commonStrings = CommonStrings.getInstance()
+        local stringMaker = StringMaker.new()
+        local technologyRTSInterfaceImageItem = item
+        local rtsInterface = technologyRTSInterfaceImageItem:getRtsInterface()
+        self.logUtil:putF(tostring(stringMaker:append("isUpgradeable: "):appendboolean(rtsInterface:isUpgradeable())), self, commonStrings.PROCESS)
+        if rtsInterface:isUpgradeable() then
+            local cost = rtsInterface:getUpgradeCost()
+            local capital = rtsPlayerLayerInterface:getCapital()
+            stringMaker:delete(0, stringMaker:length())
+            self.logUtil:putF(tostring(stringMaker:appendint(cost):append("<="):appendint(java_int(capital:getTotalMoney()))), self, commonStrings.PROCESS)
+            if cost <= capital:getTotalMoney() then
+                rtsPlayerLayerInterface:add(BuildingSound.getInstance())
+                capital:removeMoney(cost)
+                rtsInterface:upgrade()
+                technologyRTSInterfaceImageItem:update()
+                TechEventHandler.getInstance():fireEvent(self.EVENT)
+            else
+                rtsPlayerLayerInterface:add(ErrorSound.getInstance())
+                if not rtsPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface() then
+                    GameNotificationEventHandler.getInstance():fireEvent(self.noMoneyGameNotificationEvent)
+                end
+            end
+        end
+end
+java_overload(TechRTSFormInput, "processGameSpecific", 5, function(java_a1, java_a2, java_a3, java_a4, java_a5) return true and (java_a1 == nil or java_is(java_a1, "CollidableDestroyableDamageableLayer")) and (java_a2 == nil or java_is(java_a2, "RTSPlayerLayerInterface")) and (java_a3 == nil or java_is(java_a3, "AllBinaryLayerManager")) and (java_a4 == nil or java_is(java_a4, "ABCustomItem")) and type(java_a5) == "number" end)
+
+return TechRTSFormInput
+

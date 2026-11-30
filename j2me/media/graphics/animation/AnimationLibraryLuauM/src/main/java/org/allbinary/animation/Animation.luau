@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.animation.Animation"] = Animation
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local GL = java_lazy("javax.microedition.khronos.opengles.GL")
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
 local BasicColor = java_lazy("org.allbinary.graphics.color.BasicColor")
@@ -107,7 +108,7 @@ end
 
 function Animation:setBasicColorP(basicColor)
         self.basicColor = basicColor
-        self.colorP = math.tointeger(self.basicColor // 1)
+        self.colorP = require("allbinary_java").number_value(self.basicColor, "intValue")
 end
 
 
@@ -122,7 +123,7 @@ end
 
 function Animation:changeBasicColor(basicColor)
         self.changeBasicColorP = basicColor
-        self.changeColorP = math.tointeger(self.changeBasicColorP // 1)
+        self.changeColorP = require("allbinary_java").number_value(self.changeBasicColorP, "intValue")
 end
 
 

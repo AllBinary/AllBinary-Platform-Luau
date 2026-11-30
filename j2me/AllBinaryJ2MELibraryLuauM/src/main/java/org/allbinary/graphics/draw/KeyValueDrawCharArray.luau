@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.graphics.draw.KeyValueDrawCharArray"] = KeyValueDrawCha
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
 local CharArrayFactory = java_lazy("org.allbinary.logic.java.character.CharArrayFactory")
 local MyFontProcessor = java_lazy("org.allbinary.graphics.font.MyFontProcessor")
@@ -55,7 +56,7 @@ KeyValueDrawCharArray.java_interfaces = function() return {UpdateMyFontInterface
 function KeyValueDrawCharArray:_init_fields()
     self.myFontProcessor = UpdateMyFontProcessor.new(self)
     if self.LABEL == nil then self.LABEL = nil end
-    if self.labelX == nil then self.labelX = nil end
+    if self.labelX == nil then self.labelX = 0 end
     if self.valueX == nil then self.valueX = 0 end
     self.value = CharArrayFactory.getInstance():getZeroCharArray()
     if self.len == nil then self.len = 0 end

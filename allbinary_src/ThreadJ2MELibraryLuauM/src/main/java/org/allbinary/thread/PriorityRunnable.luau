@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.thread.PriorityRunnable"] = PriorityRunnable
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Runnable = JR.java_lazy("java.lang.Runnable")
 local Runnable = require("java.lang.Runnable")
 
 local function java_idiv(a, b)

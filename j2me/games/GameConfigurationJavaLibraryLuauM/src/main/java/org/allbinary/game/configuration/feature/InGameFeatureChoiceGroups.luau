@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.configuration.feature.InGameFeatureChoiceGroups"] 
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local StdUtil = java_lazy("org.allbinary.logic.StdUtil")
 local ABHashtable = java_lazy("org.allbinary.util.ABHashtable")
 local BasicArrayList = java_lazy("org.allbinary.util.BasicArrayList")

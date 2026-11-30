@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.displayable.canvas.StartIntermissionPaintable"] = 
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local Font = java_lazy("javax.microedition.lcdui.Font")
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
 local Anchor = java_lazy("org.allbinary.graphics.Anchor")
@@ -66,9 +67,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -86,6 +85,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_super_init(base, self, ...)
@@ -156,13 +167,13 @@ function StartIntermissionPaintable:_init_fields()
     self.basicSetColorUtil = BasicColorSetUtil.getInstance()
     if self.gameCanvas == nil then self.gameCanvas = nil end
     if self.stringArray == nil then self.stringArray = nil end
-    if self.fontSize == nil then self.fontSize = nil end
+    if self.fontSize == nil then self.fontSize = 0 end
     if self.font == nil then self.font = nil end
     if self.lastWidth == nil then self.lastWidth = nil end
     self.updateMyFontProcessor = UpdateMyFontProcessor.new(self)
     self.myFontProcessor = self.updateMyFontProcessor
     self.basicColor = BasicColorFactory.getInstance().BLACK
-    if self.color == nil then self.color = nil end
+    if self.color == nil then self.color = 0 end
     self.lineYOffsetArray = NullUtil.getInstance().NULL_INT_ARRAY
     self.hasChanged = true
     self.anchor = Anchor.TOP_LEFT
@@ -179,7 +190,7 @@ function StartIntermissionPaintable._jinit(self, gameCanvas, stringArray, basicC
         self.stringArray = stringArray
         self.lastWidth = java_typed_array("I", java_new_array(0, (self.stringArray.n or #self.stringArray)))
         self:setBasicColorP(basicColor)
-        self.color = math.tointeger(basicColor // 1)
+        self.color = require("allbinary_java").number_value(basicColor, "intValue")
         self.fontSize = font:getSize()
         self.font = font
     return self

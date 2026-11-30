@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.logic.io.NullWriter"] = NullWriter
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local IOException = java_lazy("java.io.IOException")
 local Writer = java_lazy("java.io.Writer")
 
@@ -38,9 +39,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -58,6 +57,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_super_init(base, self, ...)
@@ -153,6 +164,8 @@ function NullWriter:write(...)
     local count = select("#", ...)
     if count == 1 then return self:write_j1(...) end
     if count == 3 then return self:write_j3(...) end
+    local parent = getmetatable(NullWriter).__index
+    if parent.write then return parent.write(self, ...) end
     error("No method write takes " .. count .. " arguments")
 end
 NullWriter.write__jdispatcher = NullWriter.write

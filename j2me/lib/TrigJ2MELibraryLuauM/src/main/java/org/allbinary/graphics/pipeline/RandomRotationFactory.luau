@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.graphics.pipeline.RandomRotationFactory"] = RandomRotat
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local MyRandomFactory = java_lazy("org.allbinary.game.rand.MyRandomFactory")
 local AngleFactory = java_lazy("org.allbinary.math.AngleFactory")
 local BasicArrayList = java_lazy("org.allbinary.util.BasicArrayList")

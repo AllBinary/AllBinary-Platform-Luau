@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.displayable.canvas.GameCanvasRunnableInterface"] =
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local CommandListener = java_lazy("javax.microedition.lcdui.CommandListener")
 local ItemStateListener = java_lazy("javax.microedition.lcdui.ItemStateListener")
 local GameStateCompositeInterface = require("org.allbinary.game.state.GameStateCompositeInterface")

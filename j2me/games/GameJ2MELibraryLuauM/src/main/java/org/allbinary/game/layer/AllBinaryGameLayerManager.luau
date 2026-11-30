@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.layer.AllBinaryGameLayerManager"] = AllBinaryGameL
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Integer = JR.java_lazy("java.lang.Integer")
 local GameInfo = java_lazy("org.allbinary.game.GameInfo")
 local NullPlayerGameInputComposite = java_lazy("org.allbinary.game.input.NullPlayerGameInputComposite")
 local PlayerGameInputCompositeInterface = java_lazy("org.allbinary.game.input.PlayerGameInputCompositeInterface")
@@ -61,9 +62,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -81,6 +80,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_super_init(base, self, ...)
@@ -166,8 +177,8 @@ function AllBinaryGameLayerManager._jinit(self, backgroundBasicColor, foreground
         self.backgroundBasicColor = backgroundBasicColor
         self.foregroundBasicColor = foregroundBasicColor
         local itemColorFactory = ItemColorFactory.getInstance()
-        itemColorFactory.INVERT_PAINT = math.tointeger(self.backgroundBasicColor // 1)
-        itemColorFactory.PAINT = math.tointeger(self.foregroundBasicColor // 1)
+        itemColorFactory.INVERT_PAINT = require("allbinary_java").number_value(self.backgroundBasicColor, "intValue")
+        itemColorFactory.PAINT = require("allbinary_java").number_value(self.foregroundBasicColor, "intValue")
         self.gameInfo = gameInfo
     return self
 end
@@ -198,7 +209,7 @@ java_overload(AllBinaryGameLayerManager, "getBackgroundBasicColor", 0)
 
 function AllBinaryGameLayerManager:setBackgroundBasicColor(backgroundBasicColor)
         self.backgroundBasicColor = backgroundBasicColor
-        ItemColorFactory.getInstance().INVERT_PAINT = math.tointeger(self.backgroundBasicColor // 1)
+        ItemColorFactory.getInstance().INVERT_PAINT = require("allbinary_java").number_value(self.backgroundBasicColor, "intValue")
 end
 java_overload(AllBinaryGameLayerManager, "setBackgroundBasicColor", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "BasicColor")) end)
 
@@ -211,7 +222,7 @@ java_overload(AllBinaryGameLayerManager, "getForegroundBasicColor", 0)
 
 function AllBinaryGameLayerManager:setForegroundBasicColor(foregroundBasicColor)
         self.foregroundBasicColor = foregroundBasicColor
-        ItemColorFactory.getInstance().PAINT = math.tointeger(self.foregroundBasicColor // 1)
+        ItemColorFactory.getInstance().PAINT = require("allbinary_java").number_value(self.foregroundBasicColor, "intValue")
 end
 java_overload(AllBinaryGameLayerManager, "setForegroundBasicColor", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "BasicColor")) end)
 

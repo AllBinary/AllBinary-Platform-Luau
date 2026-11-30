@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.logic.util.cache.NoCacheableFactory"] = NoCacheableFact
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local CacheableInterfaceFactoryInterface = require("org.allbinary.logic.util.cache.CacheableInterfaceFactoryInterface")
 local CacheableInterface = java_lazy("org.allbinary.logic.util.cache.CacheableInterface")
 

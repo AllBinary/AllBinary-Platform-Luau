@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.graphics.draw.CanvasDrawLineString"] = CanvasDrawLineSt
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local Font = java_lazy("javax.microedition.lcdui.Font")
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
 local MyFontProcessor = java_lazy("org.allbinary.graphics.font.MyFontProcessor")
@@ -56,8 +57,8 @@ CanvasDrawLineString.java_interfaces = function() return {UpdateMyFontInterface}
 function CanvasDrawLineString:_init_fields()
     self.drawStringUtil = DrawStringUtil.getInstance()
     self.myFontProcessor = UpdateMyFontProcessor.new(self)
-    if self.x == nil then self.x = nil end
-    if self.y == nil then self.y = nil end
+    if self.x == nil then self.x = 0 end
+    if self.y == nil then self.y = 0 end
     self.fontHeight = 0
 end
 

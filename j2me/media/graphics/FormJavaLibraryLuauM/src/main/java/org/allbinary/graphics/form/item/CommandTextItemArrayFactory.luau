@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.graphics.form.item.CommandTextItemArrayFactory"] = Comm
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Boolean = JR.java_lazy("java.lang.Boolean")
 local Command = java_lazy("javax.microedition.lcdui.Command")
 local ImageItem = java_lazy("javax.microedition.lcdui.ImageItem")
 local BasicColor = java_lazy("org.allbinary.graphics.color.BasicColor")

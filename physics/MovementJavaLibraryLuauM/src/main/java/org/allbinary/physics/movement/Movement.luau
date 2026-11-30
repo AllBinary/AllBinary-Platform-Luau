@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.physics.movement.Movement"] = Movement
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local AllBinaryGameLayer = java_lazy("org.allbinary.game.layer.AllBinaryGameLayer")
 local BasicDecimal = java_lazy("org.allbinary.logic.math.BasicDecimal")
 local MovementInterface = require("org.allbinary.physics.movement.MovementInterface")

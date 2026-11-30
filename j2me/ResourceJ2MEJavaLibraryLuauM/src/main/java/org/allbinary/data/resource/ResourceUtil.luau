@@ -22,6 +22,9 @@ JR.loaded["org.allbinary.data.resource.ResourceUtil"] = ResourceUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Integer = JR.java_lazy("java.lang.Integer")
+local Exception = JR.java_lazy("java.lang.Exception")
 local InputStream = java_lazy("java.io.InputStream")
 local LogUtil = java_lazy("org.allbinary.logic.communication.log.LogUtil")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")
@@ -93,7 +96,7 @@ end
 
 -- throws Exception
 function ResourceUtil:getResourceAsStream(resource)
-        local inputStream = getmetatable(resource):getResourceAsStream(resource)
+        local inputStream = require("java.lang.ClassLoader").classResource(getmetatable(resource), resource, true)
         if inputStream == nil then
             inputStream = self:getResourceAsStreamAtStart(resource, 2)
             if inputStream == nil then
@@ -102,36 +105,36 @@ function ResourceUtil:getResourceAsStream(resource)
                     local stringMaker = StringMaker.new()
                     local index = resource:lastIndexOf("/")
                     local resourcePath = string.sub(resource, (index + 1) + 1)
-                    inputStream = getmetatable(resource):getResourceAsStream(resourcePath)
+                    inputStream = require("java.lang.ClassLoader").classResource(getmetatable(resource), resourcePath, true)
                     if inputStream == nil then
                         resourcePath = string.sub(resource, (index) + 1)
-                        inputStream = getmetatable(resource):getResourceAsStream(resourcePath)
+                        inputStream = require("java.lang.ClassLoader").classResource(getmetatable(resource), resourcePath, true)
                         if inputStream == nil then
                             local RES = "res"
                             resourcePath = tostring(stringMaker:append(RES):append(string.sub(resource, (index) + 1)))
-                            inputStream = getmetatable(resource):getResourceAsStream(resourcePath)
+                            inputStream = require("java.lang.ClassLoader").classResource(getmetatable(resource), resourcePath, true)
                             if inputStream == nil then
                                 stringMaker:delete(0, stringMaker:length())
                                 resourcePath = tostring(stringMaker:append("/"):append(RES):append(string.sub(resource, (index) + 1)))
-                                inputStream = getmetatable(resource):getResourceAsStream(resourcePath)
+                                inputStream = require("java.lang.ClassLoader").classResource(getmetatable(resource), resourcePath, true)
                                 local COLON = CommonSeps.getInstance().COLON
                                 if inputStream == nil then
                                     stringMaker:delete(0, stringMaker:length())
                                     resourcePath = tostring(stringMaker:append(RES):append(COLON):append(string.sub(resource, (index) + 1)))
-                                    inputStream = getmetatable(resource):getResourceAsStream(resourcePath)
+                                    inputStream = require("java.lang.ClassLoader").classResource(getmetatable(resource), resourcePath, true)
                                     if inputStream == nil then
                                         stringMaker:delete(0, stringMaker:length())
                                         resourcePath = tostring(stringMaker:append(RES):append(COLON):append(string.sub(resource, (index + 1) + 1)))
-                                        inputStream = getmetatable(resource):getResourceAsStream(resourcePath)
+                                        inputStream = require("java.lang.ClassLoader").classResource(getmetatable(resource), resourcePath, true)
                                         if inputStream == nil then
                                             local RESOURCE_STRING = "resource"
                                             stringMaker:delete(0, stringMaker:length())
                                             resourcePath = tostring(stringMaker:append(RESOURCE_STRING):append(COLON):append(string.sub(resource, (index) + 1)))
-                                            inputStream = getmetatable(resource):getResourceAsStream(resourcePath)
+                                            inputStream = require("java.lang.ClassLoader").classResource(getmetatable(resource), resourcePath, true)
                                             if inputStream == nil then
                                                 stringMaker:delete(0, stringMaker:length())
                                                 resourcePath = tostring(stringMaker:append(RESOURCE_STRING):append(COLON):append(string.sub(resource, (index + 1) + 1)))
-                                                inputStream = getmetatable(resource):getResourceAsStream(resourcePath)
+                                                inputStream = require("java.lang.ClassLoader").classResource(getmetatable(resource), resourcePath, true)
                                                 if inputStream == nil then
                                                     stringMaker:delete(0, stringMaker:length())
                                                     error(require("java.lang.Exception").new(tostring(stringMaker:append("Unable to obtain: "):append(resource))), 0)
@@ -155,7 +158,7 @@ function ResourceUtil:getResourceAsStreamAtStart(resource, startIndex)
         local stringMaker = StringMaker.new()
         local index = ((string.find(resource, CommonSeps.getInstance().COLON, 1, true) or 0) - 1)
         local resourcePath = string.sub(resource, (index + startIndex) + 1)
-        local inputStream = getmetatable(resource):getResourceAsStream(resourcePath)
+        local inputStream = require("java.lang.ClassLoader").classResource(getmetatable(resource), resourcePath, true)
         if inputStream ~= nil then
             return inputStream
         end

@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.image.AnimationFactoryImageScaleUtil"] = AnimationFacto
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local Image = java_lazy("javax.microedition.lcdui.Image")
 local AnimationFactoryInitializationVisitor = java_lazy("org.allbinary.animation.image.AnimationFactoryInitializationVisitor")
 local BaseImageAnimationFactory = java_lazy("org.allbinary.animation.image.BaseImageAnimationFactory")

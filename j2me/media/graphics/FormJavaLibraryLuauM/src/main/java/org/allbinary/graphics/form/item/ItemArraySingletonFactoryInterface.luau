@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.graphics.form.item.ItemArraySingletonFactoryInterface"]
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local ABCustomItem = java_lazy("org.allbinary.graphics.form.item.ABCustomItem")
 
 local function java_idiv(a, b)

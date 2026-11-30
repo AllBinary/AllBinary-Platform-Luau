@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.android.input.motion.AnalogControllerHelper"] = AnalogC
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local CollidableDestroyableDamageableLayer = java_lazy("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
 local TimeDelayHelper = java_lazy("org.allbinary.time.TimeDelayHelper")
 local AnalogControllerConfigurationFactory = java_lazy("org.allbinary.android.input.motion.AnalogControllerConfigurationFactory")
@@ -49,7 +50,7 @@ AnalogControllerHelper.className = "AnalogControllerHelper"
 AnalogControllerHelper.javaClassName = "org.allbinary.android.input.motion.AnalogControllerHelper"
 
 function AnalogControllerHelper:_init_fields()
-    if self.reduceTimeFactor == nil then self.reduceTimeFactor = nil end
+    if self.reduceTimeFactor == nil then self.reduceTimeFactor = 0 end
     self.SCALE_VALUE = AnalogControllerConfigurationFactory.getInstance().SCALE_VALUE
     self.rightTimeElapsedHelper = TimeDelayHelper.new(0)
     self.leftTimeElapsedHelper = TimeDelayHelper.new(0)

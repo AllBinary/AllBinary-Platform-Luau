@@ -10,6 +10,7 @@ JR.loaded["java.lang.annotation.Annotation"] = Annotation
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Class = JR.java_lazy("java.lang.Class")
 
 local function java_idiv(a, b)
     local q = a / b

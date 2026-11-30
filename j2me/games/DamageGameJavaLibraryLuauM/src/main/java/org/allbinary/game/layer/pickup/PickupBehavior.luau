@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.layer.pickup.PickupBehavior"] = PickupBehavior
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local HealthInterfaceCompositeInterface = java_lazy("org.allbinary.game.health.HealthInterfaceCompositeInterface")
 local CollidableCompositeLayer = java_lazy("org.allbinary.game.layer.CollidableCompositeLayer")
 local CollidableDestroyableDamageableLayer = java_lazy("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
@@ -66,7 +67,7 @@ PickupBehavior.java_interfaces = function() return {PickupBehaviorInterface} end
 
 function PickupBehavior:_init_fields()
     self.logUtil = LogUtil.getInstance()
-    if self.countedIndex == nil then self.countedIndex = nil end
+    if self.countedIndex == nil then self.countedIndex = 0 end
     if self.ownerLayerInterface == nil then self.ownerLayerInterface = nil end
 end
 

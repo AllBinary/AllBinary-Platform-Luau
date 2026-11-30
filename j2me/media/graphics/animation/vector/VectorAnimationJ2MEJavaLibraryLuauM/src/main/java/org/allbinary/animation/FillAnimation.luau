@@ -28,9 +28,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -48,6 +46,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_super_init(base, self, ...)
@@ -129,8 +139,8 @@ setmetatable(FillAnimation, {__index = IndexedAnimation})
 
 function FillAnimation:_init_fields()
     if self.pixelBuffer == nil then self.pixelBuffer = nil end
-    if self.width == nil then self.width = nil end
-    if self.height == nil then self.height = nil end
+    if self.width == nil then self.width = 0 end
+    if self.height == nil then self.height = 0 end
 end
 
 
@@ -153,7 +163,7 @@ end
 
 function FillAnimation:setBasicColorP(basicColor)
         local changed = false
-        if self:getBasicColorP() == nil or math.tointeger(self:getBasicColorP() // 1) ~= math.tointeger(basicColor // 1) then
+        if self:getBasicColorP() == nil or require("allbinary_java").number_value(self:getBasicColorP(), "intValue") ~= require("allbinary_java").number_value(basicColor, "intValue") then
             changed = true
         end
         java_super(IndexedAnimation, "setBasicColorP", 1)(self, basicColor)
@@ -166,7 +176,7 @@ java_overload(FillAnimation, "setBasicColorP", 1, function(java_a1) return true 
 
 function FillAnimation:changeBasicColor(basicColor)
         local changed = false
-        if self:getChangeBasicColor() == nil or math.tointeger(self:getChangeBasicColor() // 1) ~= math.tointeger(basicColor // 1) then
+        if self:getChangeBasicColor() == nil or require("allbinary_java").number_value(self:getChangeBasicColor(), "intValue") ~= require("allbinary_java").number_value(basicColor, "intValue") then
             changed = true
         end
         java_super(IndexedAnimation, "changeBasicColor", 1)(self, basicColor)

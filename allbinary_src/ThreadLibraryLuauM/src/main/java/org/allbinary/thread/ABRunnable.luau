@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.thread.ABRunnable"] = ABRunnable
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Thread = JR.java_lazy("java.lang.Thread")
 local RunnableInterface = require("org.allbinary.thread.RunnableInterface")
 
 local function java_idiv(a, b)

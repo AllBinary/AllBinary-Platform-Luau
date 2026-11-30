@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.logic.java.bool.BooleanFactory"] = BooleanFactory
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Boolean = JR.java_lazy("java.lang.Boolean")
 
 local function java_idiv(a, b)
     local q = a / b

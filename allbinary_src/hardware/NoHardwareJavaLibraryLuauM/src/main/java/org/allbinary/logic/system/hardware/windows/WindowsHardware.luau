@@ -22,6 +22,9 @@ JR.loaded["org.allbinary.logic.system.hardware.windows.WindowsHardware"] = Windo
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
+local RuntimeException = JR.java_lazy("java.lang.RuntimeException")
 local StdUtil = java_lazy("org.allbinary.logic.StdUtil")
 local StringUtil = java_lazy("org.allbinary.logic.string.StringUtil")
 local HardwareInterface = java_lazy("org.allbinary.logic.system.hardware.HardwareInterface")

@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.logic.math.MathData"] = MathData
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local CommonPhoneStrings = java_lazy("org.allbinary.string.CommonPhoneStrings")
 local CommonSeps = java_lazy("org.allbinary.string.CommonSeps")
 

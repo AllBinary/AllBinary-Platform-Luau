@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.media.audio.PlayerQueue"] = PlayerQueue
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local PreLogUtil = java_lazy("org.allbinary.logic.communication.log.PreLogUtil")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")
 local StringUtil = java_lazy("org.allbinary.logic.string.StringUtil")
@@ -56,7 +58,7 @@ PlayerQueue.javaClassName = "org.allbinary.media.audio.PlayerQueue"
 function PlayerQueue:_init_fields()
     self.commonStrings = CommonStrings.getInstance()
     self.list = BasicArrayListD.new()
-    if self.max == nil then self.max = nil end
+    if self.max == nil then self.max = 0 end
 end
 
 

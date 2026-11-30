@@ -10,6 +10,7 @@ JR.loaded["org.allbinary.logic.math.permutations.IntPermutationVisitor"] = IntPe
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local System = JR.java_lazy("java.lang.System")
 local NullUtil = java_lazy("org.allbinary.logic.NullUtil")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")
 local Visitor = require("org.allbinary.logic.util.visitor.Visitor")
@@ -28,9 +29,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -48,6 +47,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_super_init(base, self, ...)
@@ -158,6 +169,8 @@ function IntPermutationVisitor:print(...)
     local count = select("#", ...)
     if count == 1 then return self:print_j1(...) end
     if count == 2 then return self:print_j2(...) end
+    local parent = getmetatable(IntPermutationVisitor).__index
+    if parent.print then return parent.print(self, ...) end
     error("No method print takes " .. count .. " arguments")
 end
 IntPermutationVisitor.print__jdispatcher = IntPermutationVisitor.print

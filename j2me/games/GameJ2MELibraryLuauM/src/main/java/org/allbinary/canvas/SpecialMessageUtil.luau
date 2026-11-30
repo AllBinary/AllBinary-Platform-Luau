@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.canvas.SpecialMessageUtil"] = SpecialMessageUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local Features = java_lazy("org.allbinary.game.configuration.feature.Features")
 local OpenGLFeatureFactory = java_lazy("org.allbinary.graphics.opengles.OpenGLFeatureFactory")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")

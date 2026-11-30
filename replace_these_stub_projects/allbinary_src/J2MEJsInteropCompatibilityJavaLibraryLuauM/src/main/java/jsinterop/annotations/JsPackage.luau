@@ -6,6 +6,7 @@ local require, math, io, collectgarbage, string = JR.require, JR.math, JR.io, JR
 
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 
 local function java_idiv(a, b)
     local q = a / b

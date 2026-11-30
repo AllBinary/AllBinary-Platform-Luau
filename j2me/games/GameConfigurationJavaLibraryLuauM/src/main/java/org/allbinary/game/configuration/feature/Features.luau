@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.configuration.feature.Features"] = Features
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local GameFeatureEvent = java_lazy("org.allbinary.game.configuration.event.GameFeatureEvent")
 local GameFeatureEventHandler = java_lazy("org.allbinary.game.configuration.event.GameFeatureEventHandler")
 local NullUtil = java_lazy("org.allbinary.logic.NullUtil")

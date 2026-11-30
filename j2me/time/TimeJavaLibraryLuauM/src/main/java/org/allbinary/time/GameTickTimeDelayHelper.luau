@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.time.GameTickTimeDelayHelper"] = GameTickTimeDelayHelpe
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Long = JR.java_lazy("java.lang.Long")
+local System = JR.java_lazy("java.lang.System")
 
 local function java_idiv(a, b)
     local q = a / b
@@ -47,8 +49,8 @@ GameTickTimeDelayHelper.javaClassName = "org.allbinary.time.GameTickTimeDelayHel
 
 function GameTickTimeDelayHelper:_init_fields()
     if self.timeDelta == nil then self.timeDelta = 0 end
-    if self.startTime == nil then self.startTime = nil end
-    if self.lastStartTime == nil then self.lastStartTime = nil end
+    if self.startTime == nil then self.startTime = 0 end
+    if self.lastStartTime == nil then self.lastStartTime = 0 end
 end
 
 
@@ -67,7 +69,7 @@ end
 
 
 function GameTickTimeDelayHelper:setStartTime()
-        self.startTime = math.floor(os.time() * 1000)
+        self.startTime = require("java.lang.System").currentTimeMillis()
         return self.startTime
 end
 
@@ -76,7 +78,7 @@ function GameTickTimeDelayHelper:loop()
         if self.lastStartTime == require("java.lang.Long").MIN_VALUE then
             self.timeDelta = 0
         else
-            self.timeDelta = math.floor(os.time() * 1000) - self.lastStartTime
+            self.timeDelta = require("java.lang.System").currentTimeMillis() - self.lastStartTime
         end
 end
 

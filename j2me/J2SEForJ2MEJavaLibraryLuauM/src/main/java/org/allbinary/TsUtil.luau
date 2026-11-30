@@ -22,6 +22,12 @@ JR.loaded["org.allbinary.TsUtil"] = TsUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Float = JR.java_lazy("java.lang.Float")
+local Double = JR.java_lazy("java.lang.Double")
+local System = JR.java_lazy("java.lang.System")
+local ClassLoader = JR.java_lazy("java.lang.ClassLoader")
+local InterruptedException = JR.java_lazy("java.lang.InterruptedException")
 local Displayable = java_lazy("javax.microedition.lcdui.Displayable")
 local Form = java_lazy("javax.microedition.lcdui.Form")
 local InvalidRecordIDException = java_lazy("javax.microedition.rms.InvalidRecordIDException")
@@ -103,14 +109,14 @@ end
 
 
 function TsUtil:hashCode(anyType)
-        return anyType:hashCode()
+        return require("allbinary_java").hash_code(anyType)
 end
 
 
 -- throws InterruptedException
 function TsUtil:waitFor(any, timeoutMillis)
         local anyType = any
-        anyType:wait(timeoutMillis)
+        require("java.lang.Thread").waitOn(anyType, timeoutMillis)
 end
 
 
@@ -137,17 +143,17 @@ end
 
 
 function TsUtil:equalsNotstring(anyType, object2)
-        return anyType:equals(object2)
+        return require("allbinary_java").equals(anyType, object2)
 end
 
 
 function TsUtil:getClassClassLoader(anyType)
-        return getmetatable(anyType):getClassLoader()
+        return require("java.lang.ClassLoader").getSystemClassLoader()
 end
 
 
 function TsUtil:toNumberFromChar(value)
-        return string.byte(value)
+        return require("allbinary_java").char_code(value)
 end
 
 

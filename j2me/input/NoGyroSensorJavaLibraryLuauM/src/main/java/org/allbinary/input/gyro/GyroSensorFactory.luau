@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.input.gyro.GyroSensorFactory"] = GyroSensorFactory
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local AllBinaryOrientationSensor = java_lazy("org.allbinary.input.gyro.AllBinaryOrientationSensor")
 local NoGyroSensor = java_lazy("org.allbinary.input.gyro.NoGyroSensor")
 

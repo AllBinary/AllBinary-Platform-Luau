@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.ag.ai.InputProbability"] = InputProbability
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Integer = JR.java_lazy("java.lang.Integer")
 local StdUtil = java_lazy("org.allbinary.logic.StdUtil")
 local SmallIntegerSingletonFactory = java_lazy("org.allbinary.logic.math.SmallIntegerSingletonFactory")
 local TimeDelayHelper = java_lazy("org.allbinary.time.TimeDelayHelper")
@@ -52,7 +53,7 @@ InputProbability.javaClassName = "org.allbinary.game.ag.ai.InputProbability"
 function InputProbability:_init_fields()
     if self.likelyhoodIntegerArray == nil then self.likelyhoodIntegerArray = nil end
     if self.repeatLikelyhoodIntegerArray == nil then self.repeatLikelyhoodIntegerArray = nil end
-    if self.max == nil then self.max = nil end
+    if self.max == nil then self.max = 0 end
     if self.timeDelayHelper == nil then self.timeDelayHelper = nil end
 end
 

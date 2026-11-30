@@ -22,6 +22,9 @@ JR.loaded["org.allbinary.game.score.HighScoreNamePersistanceSingleton"] = HighSc
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Integer = JR.java_lazy("java.lang.Integer")
+local Exception = JR.java_lazy("java.lang.Exception")
 local ByteArrayInputStream = java_lazy("java.io.ByteArrayInputStream")
 local ByteArrayOutputStream = java_lazy("java.io.ByteArrayOutputStream")
 local DataInputStream = java_lazy("java.io.DataInputStream")
@@ -103,7 +106,7 @@ function HighScoreNamePersistanceSingleton:deleteAll(abeClientInformation, gameI
         local size = self.nameBasicArrayList:size()
         for index = 0, size - 1 do
             local integer = self.nameBasicArrayList.objectArray[index + 1]
-            self:delete(abeClientInformation, gameInfo, math.tointeger(integer // 1))
+            self:delete(abeClientInformation, gameInfo, require("allbinary_java").number_value(integer, "intValue"))
         end
         self:clear()
 end

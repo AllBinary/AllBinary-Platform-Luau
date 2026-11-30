@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.ag.layer.pickup.life.LifeLayerFactory"] = LifeLaye
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local AllBinaryLayer = java_lazy("org.allbinary.layer.AllBinaryLayer")
 local AllBinaryLayerFactoryInterface = java_lazy("org.allbinary.layer.AllBinaryLayerFactoryInterface")
 local LifeLayer = java_lazy("org.allbinary.game.ag.layer.pickup.life.LifeLayer")

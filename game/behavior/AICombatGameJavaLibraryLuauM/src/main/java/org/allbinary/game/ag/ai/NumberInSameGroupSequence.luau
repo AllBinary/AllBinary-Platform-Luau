@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.ag.ai.NumberInSameGroupSequence"] = NumberInSameGr
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Integer = JR.java_lazy("java.lang.Integer")
 local SmallIntegerSingletonFactory = java_lazy("org.allbinary.logic.math.SmallIntegerSingletonFactory")
 
 local function java_new_array(default, size, ...)

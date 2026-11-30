@@ -10,6 +10,7 @@ JR.loaded["javax.microedition.khronos.opengles.GL10"] = GL10
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local Buffer = java_lazy("java.nio.Buffer")
 local FloatBuffer = java_lazy("java.nio.FloatBuffer")
 local IntBuffer = java_lazy("java.nio.IntBuffer")
@@ -28,9 +29,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -48,6 +47,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_idiv(a, b)
@@ -173,6 +184,8 @@ function GL10:glDeleteTextures(...)
     local count = select("#", ...)
     if count == 3 then return self:glDeleteTextures_j3(...) end
     if count == 2 then return self:glDeleteTextures_j2(...) end
+    local parent = getmetatable(GL10).__index
+    if parent.glDeleteTextures then return parent.glDeleteTextures(self, ...) end
     error("No method glDeleteTextures takes " .. count .. " arguments")
 end
 GL10.glDeleteTextures__jdispatcher = GL10.glDeleteTextures
@@ -250,6 +263,8 @@ function GL10:glFogfv(...)
     local count = select("#", ...)
     if count == 3 then return self:glFogfv_j3(...) end
     if count == 2 then return self:glFogfv_j2(...) end
+    local parent = getmetatable(GL10).__index
+    if parent.glFogfv then return parent.glFogfv(self, ...) end
     error("No method glFogfv takes " .. count .. " arguments")
 end
 GL10.glFogfv__jdispatcher = GL10.glFogfv
@@ -277,6 +292,8 @@ function GL10:glGenTextures(...)
     local count = select("#", ...)
     if count == 3 then return self:glGenTextures_j3(...) end
     if count == 2 then return self:glGenTextures_j2(...) end
+    local parent = getmetatable(GL10).__index
+    if parent.glGenTextures then return parent.glGenTextures(self, ...) end
     error("No method glGenTextures takes " .. count .. " arguments")
 end
 GL10.glGenTextures__jdispatcher = GL10.glGenTextures
@@ -299,6 +316,8 @@ function GL10:glGetIntegerv(...)
     local count = select("#", ...)
     if count == 3 then return self:glGetIntegerv_j3(...) end
     if count == 2 then return self:glGetIntegerv_j2(...) end
+    local parent = getmetatable(GL10).__index
+    if parent.glGetIntegerv then return parent.glGetIntegerv(self, ...) end
     error("No method glGetIntegerv takes " .. count .. " arguments")
 end
 GL10.glGetIntegerv__jdispatcher = GL10.glGetIntegerv
@@ -331,6 +350,8 @@ function GL10:glLightModelfv(...)
     local count = select("#", ...)
     if count == 3 then return self:glLightModelfv_j3(...) end
     if count == 2 then return self:glLightModelfv_j2(...) end
+    local parent = getmetatable(GL10).__index
+    if parent.glLightModelfv then return parent.glLightModelfv(self, ...) end
     error("No method glLightModelfv takes " .. count .. " arguments")
 end
 GL10.glLightModelfv__jdispatcher = GL10.glLightModelfv
@@ -353,6 +374,8 @@ function GL10:glLightfv(...)
     local count = select("#", ...)
     if count == 4 then return self:glLightfv_j4(...) end
     if count == 3 then return self:glLightfv_j3(...) end
+    local parent = getmetatable(GL10).__index
+    if parent.glLightfv then return parent.glLightfv(self, ...) end
     error("No method glLightfv takes " .. count .. " arguments")
 end
 GL10.glLightfv__jdispatcher = GL10.glLightfv
@@ -380,6 +403,8 @@ function GL10:glLoadMatrixf(...)
     local count = select("#", ...)
     if count == 2 then return self:glLoadMatrixf_j2(...) end
     if count == 1 then return self:glLoadMatrixf_j1(...) end
+    local parent = getmetatable(GL10).__index
+    if parent.glLoadMatrixf then return parent.glLoadMatrixf(self, ...) end
     error("No method glLoadMatrixf takes " .. count .. " arguments")
 end
 GL10.glLoadMatrixf__jdispatcher = GL10.glLoadMatrixf
@@ -407,6 +432,8 @@ function GL10:glMaterialfv(...)
     local count = select("#", ...)
     if count == 4 then return self:glMaterialfv_j4(...) end
     if count == 3 then return self:glMaterialfv_j3(...) end
+    local parent = getmetatable(GL10).__index
+    if parent.glMaterialfv then return parent.glMaterialfv(self, ...) end
     error("No method glMaterialfv takes " .. count .. " arguments")
 end
 GL10.glMaterialfv__jdispatcher = GL10.glMaterialfv
@@ -429,6 +456,8 @@ function GL10:glMultMatrixf(...)
     local count = select("#", ...)
     if count == 2 then return self:glMultMatrixf_j2(...) end
     if count == 1 then return self:glMultMatrixf_j1(...) end
+    local parent = getmetatable(GL10).__index
+    if parent.glMultMatrixf then return parent.glMultMatrixf(self, ...) end
     error("No method glMultMatrixf takes " .. count .. " arguments")
 end
 GL10.glMultMatrixf__jdispatcher = GL10.glMultMatrixf
@@ -556,6 +585,8 @@ function GL10:glTexEnvfv(...)
     local count = select("#", ...)
     if count == 4 then return self:glTexEnvfv_j4(...) end
     if count == 3 then return self:glTexEnvfv_j3(...) end
+    local parent = getmetatable(GL10).__index
+    if parent.glTexEnvfv then return parent.glTexEnvfv(self, ...) end
     error("No method glTexEnvfv takes " .. count .. " arguments")
 end
 GL10.glTexEnvfv__jdispatcher = GL10.glTexEnvfv

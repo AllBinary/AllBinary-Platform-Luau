@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.score.displayable.HighScoreUtil"] = HighScoreUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local Command = java_lazy("javax.microedition.lcdui.Command")
 local CommandListener = java_lazy("javax.microedition.lcdui.CommandListener")
 local GameInfo = java_lazy("org.allbinary.game.GameInfo")

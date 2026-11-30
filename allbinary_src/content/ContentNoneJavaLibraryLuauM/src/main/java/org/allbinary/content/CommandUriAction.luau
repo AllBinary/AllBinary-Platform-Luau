@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.content.CommandUriAction"] = CommandUriAction
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local Command = java_lazy("javax.microedition.lcdui.Command")
 local LogUtil = java_lazy("org.allbinary.logic.communication.log.LogUtil")
 

@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.logic.system.hardware.components.ComponentFactory"] = C
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Class = JR.java_lazy("java.lang.Class")
 local CommonStrings = java_lazy("org.allbinary.string.CommonStrings")
 local Component = java_lazy("org.allbinary.logic.system.hardware.components.Component")
 

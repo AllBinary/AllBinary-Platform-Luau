@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.media.audio.PlayerStateUtil"] = PlayerStateUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local Player = java_lazy("javax.microedition.media.Player")
 local CommonStrings = java_lazy("org.allbinary.string.CommonStrings")
 

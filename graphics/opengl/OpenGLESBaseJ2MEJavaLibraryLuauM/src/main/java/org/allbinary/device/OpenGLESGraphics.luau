@@ -10,6 +10,8 @@ JR.loaded["org.allbinary.device.OpenGLESGraphics"] = OpenGLESGraphics
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
+local RuntimeException = JR.java_lazy("java.lang.RuntimeException")
 local GL = java_lazy("javax.microedition.khronos.opengles.GL")
 local GL10 = java_lazy("javax.microedition.khronos.opengles.GL10")
 local Font = java_lazy("javax.microedition.lcdui.Font")

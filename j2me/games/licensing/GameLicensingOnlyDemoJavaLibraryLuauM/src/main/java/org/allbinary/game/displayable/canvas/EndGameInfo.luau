@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.displayable.canvas.EndGameInfo"] = EndGameInfo
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local GameInfo = java_lazy("org.allbinary.game.GameInfo")
 local MyCanvas = java_lazy("org.allbinary.graphics.displayable.MyCanvas")
 local StringUtil = java_lazy("org.allbinary.logic.string.StringUtil")

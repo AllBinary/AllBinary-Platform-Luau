@@ -22,6 +22,9 @@ JR.loaded["org.allbinary.layer.LayerInterfaceFactory"] = LayerInterfaceFactory
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Integer = JR.java_lazy("java.lang.Integer")
+local Exception = JR.java_lazy("java.lang.Exception")
 local LogUtil = java_lazy("org.allbinary.logic.communication.log.LogUtil")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")
 local StringUtil = java_lazy("org.allbinary.logic.string.StringUtil")
@@ -87,7 +90,7 @@ function LayerInterfaceFactory:getNexInstance(hashtable, x, y, z)
         local commonStrings = CommonStrings.getInstance()
         self.logUtil:putF(tostring(StringMaker.new():append(self.HASHTABLE_LABEL):append(StringUtil.getInstance():toString(hashtable))), self, commonStrings.GET_INSTANCE)
         local typeInteger = hashtable:get(Layer.ID)
-        local layerInterfaceFactoryInterface = self.list.objectArray[math.tointeger(typeInteger // 1) - 1 + 1]
+        local layerInterfaceFactoryInterface = self.list.objectArray[require("allbinary_java").number_value(typeInteger, "intValue") - 1 + 1]
         return layerInterfaceFactoryInterface:getNextInstance(hashtable, x, y, z)
 end
 

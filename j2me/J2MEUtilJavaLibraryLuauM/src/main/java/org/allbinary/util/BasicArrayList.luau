@@ -10,6 +10,9 @@ JR.loaded["org.allbinary.util.BasicArrayList"] = BasicArrayList
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local System = JR.java_lazy("java.lang.System")
+local IndexOutOfBoundsException = JR.java_lazy("java.lang.IndexOutOfBoundsException")
 local JsType = java_lazy("jsinterop.annotations.JsType")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")
 local CommonLabels = java_lazy("org.allbinary.string.CommonLabels")
@@ -132,7 +135,7 @@ function BasicArrayList:remove(anyType)
             end
         else
             for index = 0, self.currentIndex - 1 do
-                if anyType == self.objectArray[index + 1] or anyType:equals(self.objectArray[index + 1]) then
+                if anyType == self.objectArray[index + 1] or require("allbinary_java").equals(anyType, self.objectArray[index + 1]) then
                     local numMoved = self.currentIndex - index - 1
                     if numMoved > 0 then
                         table.move(self.objectArray, (index + 1) + 1, (index + 1) + (numMoved), (index) + 1, self.objectArray)
@@ -213,7 +216,7 @@ function BasicArrayList:indexOf(anyType)
             end
         else
             for i = 0, self.currentIndex - 1 do
-                if anyType:equals(self.objectArray[i + 1]) then
+                if require("allbinary_java").equals(anyType, self.objectArray[i + 1]) then
                     return i
                 end
             end
@@ -231,7 +234,7 @@ function BasicArrayList:lastIndexOf(anyType)
             end
         else
             for i = self.currentIndex - 1, 0, -1 do
-                if anyType:equals(self.objectArray[i + 1]) then
+                if require("allbinary_java").equals(anyType, self.objectArray[i + 1]) then
                     return i
                 end
             end

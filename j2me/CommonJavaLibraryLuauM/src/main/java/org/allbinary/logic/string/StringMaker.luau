@@ -10,6 +10,11 @@ JR.loaded["org.allbinary.logic.string.StringMaker"] = StringMaker
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Integer = JR.java_lazy("java.lang.Integer")
+local Long = JR.java_lazy("java.lang.Long")
+local Float = JR.java_lazy("java.lang.Float")
+local System = JR.java_lazy("java.lang.System")
 local JsType = java_lazy("jsinterop.annotations.JsType")
 local JsMethod = java_lazy("jsinterop.annotations.JsMethod")
 local JsConstructor = java_lazy("jsinterop.annotations.JsConstructor")
@@ -70,6 +75,7 @@ end
 
 
 function StringMaker:append(string_)
+        if string_ == nil then string_ = "null" end
         local stringLength = #string_
         self:ensureCapacity(self.currentLength + stringLength)
         local _ = (function(text, first, last, destination, offset) for index = first, last - 1 do destination[offset + index - first + 1] = string.sub(text, index + 1, index + 1) end end)(string_, 0, stringLength, self.charArray, self.currentLength)

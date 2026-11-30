@@ -22,6 +22,9 @@ JR.loaded["org.allbinary.logic.io.path.AbPath"] = AbPath
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
+local RuntimeException = JR.java_lazy("java.lang.RuntimeException")
 local FilePathData = java_lazy("org.allbinary.logic.io.file.FilePathData")
 local FilePathUtil = java_lazy("org.allbinary.logic.io.file.FilePathUtil")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")

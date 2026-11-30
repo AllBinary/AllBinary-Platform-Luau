@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.animation.IndependentVectorExplosionRotationAnimationFa
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local BasicColor = java_lazy("org.allbinary.graphics.color.BasicColor")
 local NullUtil = java_lazy("org.allbinary.logic.NullUtil")
 local VectorInfo = java_lazy("org.allbinary.vector.VectorInfo")

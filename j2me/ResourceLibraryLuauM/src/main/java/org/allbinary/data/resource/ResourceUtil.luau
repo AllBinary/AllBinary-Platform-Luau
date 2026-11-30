@@ -22,6 +22,11 @@ JR.loaded["org.allbinary.data.resource.ResourceUtil"] = ResourceUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Integer = JR.java_lazy("java.lang.Integer")
+local Thread = JR.java_lazy("java.lang.Thread")
+local ClassLoader = JR.java_lazy("java.lang.ClassLoader")
+local Exception = JR.java_lazy("java.lang.Exception")
 local InputStream = java_lazy("java.io.InputStream")
 local NullUtil = java_lazy("org.allbinary.logic.NullUtil")
 local LogUtil = java_lazy("org.allbinary.logic.communication.log.LogUtil")
@@ -116,7 +121,7 @@ function ResourceUtil:getResourceAsStreamAtStart(resource, startIndex)
         local commonSeps = CommonSeps.getInstance()
         local index = ((string.find(resource, commonSeps.COLON, 1, true) or 0) - 1)
         local resourcePath = string.sub(resource, (index + startIndex) + 1)
-        local inputStream = getmetatable(resource):getResourceAsStream(resourcePath)
+        local inputStream = require("java.lang.ClassLoader").classResource(getmetatable(resource), resourcePath, true)
         if inputStream ~= nil then
             return inputStream
         end

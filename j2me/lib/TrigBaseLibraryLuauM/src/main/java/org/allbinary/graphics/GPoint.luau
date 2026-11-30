@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.graphics.GPoint"] = GPoint
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
 local JsType = java_lazy("jsinterop.annotations.JsType")
 local JsMethod = java_lazy("jsinterop.annotations.JsMethod")
 local JsConstructor = java_lazy("jsinterop.annotations.JsConstructor")
@@ -52,9 +53,9 @@ GPoint.className = "GPoint"
 GPoint.javaClassName = "org.allbinary.graphics.GPoint"
 
 function GPoint:_init_fields()
-    if self.x == nil then self.x = nil end
-    if self.y == nil then self.y = nil end
-    if self.z == nil then self.z = nil end
+    if self.x == nil then self.x = 0 end
+    if self.y == nil then self.y = 0 end
+    if self.z == nil then self.z = 0 end
 end
 
 

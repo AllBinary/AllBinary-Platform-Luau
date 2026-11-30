@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.image.PaintableToImageUtil"] = PaintableToImageUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
 local Image = java_lazy("javax.microedition.lcdui.Image")
 local PaintableInterface = java_lazy("org.allbinary.graphics.paint.PaintableInterface")

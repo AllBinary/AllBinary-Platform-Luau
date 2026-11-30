@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.logic.system.loader.WebappClassLoaderInfo"] = WebappCla
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local ClassLoader = JR.java_lazy("java.lang.ClassLoader")
 local NullUtil = java_lazy("org.allbinary.logic.NullUtil")
 
 local function java_idiv(a, b)

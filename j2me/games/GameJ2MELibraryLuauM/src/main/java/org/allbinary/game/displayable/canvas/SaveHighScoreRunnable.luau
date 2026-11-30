@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.displayable.canvas.SaveHighScoreRunnable"] = SaveH
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Runnable = JR.java_lazy("java.lang.Runnable")
+local Exception = JR.java_lazy("java.lang.Exception")
 local HighScoreTextBox = java_lazy("org.allbinary.game.score.displayable.HighScoreTextBox")
 local ProgressCanvas = java_lazy("org.allbinary.graphics.canvas.transition.progress.ProgressCanvas")
 local ProgressCanvasFactory = java_lazy("org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory")
@@ -55,7 +57,7 @@ SaveHighScoreRunnable.java_interfaces = function() return {Runnable} end
 
 function SaveHighScoreRunnable:_init_fields()
     self.progressCanvas = ProgressCanvasFactory.getInstance()
-    if self.isLast == nil then self.isLast = nil end
+    if self.isLast == nil then self.isLast = false end
     if self.textBox == nil then self.textBox = nil end
 end
 

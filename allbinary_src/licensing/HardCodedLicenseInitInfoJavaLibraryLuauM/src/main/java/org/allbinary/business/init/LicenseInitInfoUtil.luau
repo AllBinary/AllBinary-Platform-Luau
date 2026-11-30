@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.business.init.LicenseInitInfoUtil"] = LicenseInitInfoUt
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local LicenseInitInfo = java_lazy("org.allbinary.business.init.LicenseInitInfo")
 
 local function java_idiv(a, b)

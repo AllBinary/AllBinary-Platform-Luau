@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.input.motion.button.TouchButton"] = TouchButton
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
 local Animation = java_lazy("org.allbinary.animation.Animation")
 local AnimationInterface = java_lazy("org.allbinary.animation.AnimationInterface")
@@ -50,9 +52,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -70,6 +70,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_super_init(base, self, ...)
@@ -139,8 +151,8 @@ function TouchButton:_init_fields()
     if self.touchButtonInput == nil then self.touchButtonInput = nil end
     if self.animationInterface == nil then self.animationInterface = nil end
     if self.rawRectangle == nil then self.rawRectangle = nil end
-    if self.xBorder == nil then self.xBorder = nil end
-    if self.yBorder == nil then self.yBorder = nil end
+    if self.xBorder == nil then self.xBorder = 0 end
+    if self.yBorder == nil then self.yBorder = 0 end
     self.rectangle = RectangleFactory.SINGLETON
     if self.cellPosition == nil then self.cellPosition = nil end
     if self.animationX == nil then self.animationX = 0 end

@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFac
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local FeatureResourceAnimationInterfaceFactoryInterface = java_lazy("org.allbinary.animation.resource.FeatureResourceAnimationInterfaceFactoryInterface")
 local GameConfigurationCentral = java_lazy("org.allbinary.game.configuration.GameConfigurationCentral")
 local FeaturedResourceFactory = require("org.allbinary.game.resource.FeaturedResourceFactory")
@@ -64,9 +66,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -84,6 +84,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_super_init(base, self, ...)
@@ -176,7 +188,7 @@ java_overload(FeaturedAnimationInterfaceFactoryInterfaceFactory, "getRectangle",
 function FeaturedAnimationInterfaceFactoryInterfaceFactory:getRectangleXY(resource, x, y)
         local pointFactory = PointFactory.getInstance()
         local list = self:getList()
-        local scale = math.tointeger(GameConfigurationCentral.getInstance().SCALE:getValue() // 1)
+        local scale = require("allbinary_java").number_value(GameConfigurationCentral.getInstance().SCALE:getValue(), "intValue")
         local size = self:getList():size()
         for index = 0, size - 1 do
             local featureInterface = list.objectArray[index + 1]

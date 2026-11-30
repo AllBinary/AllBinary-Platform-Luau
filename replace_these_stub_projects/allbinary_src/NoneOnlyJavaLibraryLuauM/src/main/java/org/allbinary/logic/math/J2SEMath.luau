@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.logic.math.J2SEMath"] = J2SEMath
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Math = JR.java_lazy("java.lang.Math")
 
 local function java_idiv(a, b)
     local q = a / b

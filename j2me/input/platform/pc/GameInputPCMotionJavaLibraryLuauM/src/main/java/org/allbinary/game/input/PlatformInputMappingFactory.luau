@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.input.PlatformInputMappingFactory"] = PlatformInpu
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local PersistentInputMapping = java_lazy("org.allbinary.game.input.mapping.PersistentInputMapping")
 local LogUtil = java_lazy("org.allbinary.logic.communication.log.LogUtil")
 local CommonStrings = java_lazy("org.allbinary.string.CommonStrings")

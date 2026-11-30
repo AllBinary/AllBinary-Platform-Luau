@@ -22,6 +22,9 @@ JR.loaded["org.allbinary.logic.java.exception.ExceptionUtil"] = ExceptionUtil
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Throwable = JR.java_lazy("java.lang.Throwable")
+local Exception = JR.java_lazy("java.lang.Exception")
 local ByteArrayOutputStream = java_lazy("java.io.ByteArrayOutputStream")
 local PrintStream = java_lazy("java.io.PrintStream")
 

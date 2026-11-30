@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterface
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Integer = JR.java_lazy("java.lang.Integer")
 local ABHashtable = java_lazy("org.allbinary.util.ABHashtable")
 local BasicArrayList = java_lazy("org.allbinary.util.BasicArrayList")
 local BasicArrayListD = java_lazy("org.allbinary.util.BasicArrayListD")
@@ -77,7 +78,7 @@ end
 
 function ArtificialIntelligenceInterfaceFactoryInterfaceFactory:getInstanceFromCollection(hashtable)
         local typeInteger = hashtable:get(BasicAI.ID)
-        local type = math.tointeger(typeInteger // 1)
+        local type = require("allbinary_java").number_value(typeInteger, "intValue")
         local artificialIntelligenceInterfaceFactoryInterface = self.list.objectArray[type - 1 + 1]
         return artificialIntelligenceInterfaceFactoryInterface
 end

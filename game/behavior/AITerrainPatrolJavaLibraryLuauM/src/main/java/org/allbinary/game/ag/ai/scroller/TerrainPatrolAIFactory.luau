@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.ag.ai.scroller.TerrainPatrolAIFactory"] = TerrainP
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local ArtificialIntelligenceInterface = java_lazy("org.allbinary.ai.ArtificialIntelligenceInterface")
 local ArtificialIntelligenceInterfaceFactoryInterface = java_lazy("org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterface")
 local GameInput = java_lazy("org.allbinary.game.input.GameInput")

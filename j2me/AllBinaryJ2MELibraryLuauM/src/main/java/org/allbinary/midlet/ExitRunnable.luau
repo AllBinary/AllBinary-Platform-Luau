@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.midlet.ExitRunnable"] = ExitRunnable
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Runnable = JR.java_lazy("java.lang.Runnable")
+local Exception = JR.java_lazy("java.lang.Exception")
 local NullCanvas = java_lazy("javax.microedition.lcdui.NullCanvas")
 local Processor = java_lazy("org.allbinary.canvas.Processor")
 local LogUtil = java_lazy("org.allbinary.logic.communication.log.LogUtil")
@@ -58,7 +60,7 @@ function ExitRunnable:_init_fields()
     self.commonStrings = CommonStrings.getInstance()
     if self.midlet == nil then self.midlet = nil end
     if self.processor == nil then self.processor = nil end
-    if self.isProgress == nil then self.isProgress = nil end
+    if self.isProgress == nil then self.isProgress = false end
 end
 
 

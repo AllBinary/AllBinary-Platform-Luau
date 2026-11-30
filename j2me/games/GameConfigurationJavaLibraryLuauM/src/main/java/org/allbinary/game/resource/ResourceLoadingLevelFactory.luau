@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.resource.ResourceLoadingLevelFactory"] = ResourceL
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Integer = JR.java_lazy("java.lang.Integer")
 local ResourceLoadingLevel = java_lazy("org.allbinary.game.resource.ResourceLoadingLevel")
 
 local function java_idiv(a, b)

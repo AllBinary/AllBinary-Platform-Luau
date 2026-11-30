@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.input.GameInputProcessor"] = GameInputProcessor
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Integer = JR.java_lazy("java.lang.Integer")
+local Exception = JR.java_lazy("java.lang.Exception")
 local GameKeyEvent = java_lazy("org.allbinary.game.input.event.GameKeyEvent")
 local AllBinaryLayerManager = java_lazy("org.allbinary.layer.AllBinaryLayerManager")
 

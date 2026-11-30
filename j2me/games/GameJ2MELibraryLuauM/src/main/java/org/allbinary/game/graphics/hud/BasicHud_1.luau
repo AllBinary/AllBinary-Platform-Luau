@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.graphics.hud.BasicHud_1"] = BasicHud_1
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
 local Anchor = java_lazy("org.allbinary.graphics.Anchor")
 local GPoint = java_lazy("org.allbinary.graphics.GPoint")
@@ -83,7 +85,7 @@ function BasicHud_1:_init_fields()
     if self.x == nil then self.x = 0 end
     if self.y == nil then self.y = 0 end
     self.basicColor = BasicColorFactory.getInstance().BLACK
-    if self.color == nil then self.color = nil end
+    if self.color == nil then self.color = 0 end
     if self.updateMaxWidth == nil then self.updateMaxWidth = 0 end
     if self.updateMaxHeight == nil then self.updateMaxHeight = 0 end
     if self.offsetY == nil then self.offsetY = 0 end
@@ -97,7 +99,7 @@ function BasicHud_1._jinit(self, location, direction, bufferZone, basicColor)
         self:setBufferZone(bufferZone)
         self:onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent)
         self:setBasicColorP(basicColor)
-        self.color = math.tointeger(basicColor // 1)
+        self.color = require("allbinary_java").number_value(basicColor, "intValue")
     return self
 end
 

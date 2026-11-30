@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.input.gyro.SensorGameUpdateProcessor"] = SensorGameUpda
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local NoCompleteMotionGestureInputEventListener = java_lazy("org.allbinary.game.input.motion.action.NoCompleteMotionGestureInputEventListener")
 local AllBinarySensor = java_lazy("org.allbinary.input.AllBinarySensor")
 local NoAllBinarySensor = java_lazy("org.allbinary.input.NoAllBinarySensor")

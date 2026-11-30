@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.logic.system.hardware.HardwareFactory"] = HardwareFacto
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local OperatingSystemInterface = java_lazy("org.allbinary.logic.system.os.OperatingSystemInterface")
 local HardwareInterface = java_lazy("org.allbinary.logic.system.hardware.HardwareInterface")
 local NoHardware = java_lazy("org.allbinary.logic.system.hardware.NoHardware")
@@ -39,9 +40,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -59,6 +58,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_idiv(a, b)
@@ -91,6 +102,7 @@ end
 function HardwareFactory.getInstance()
         return HardwareFactory.instance_f
 end
+HardwareFactory.getInstance__static = HardwareFactory.getInstance
 
 
 function HardwareFactory._jinit(self)
@@ -116,6 +128,14 @@ function HardwareFactory:getInstance(os)
             error(e, 0)
         end
         if try_ok and try_error == "__jreturn" then return try_value end
+end
+HardwareFactory.getInstance__instance = HardwareFactory.getInstance
+function HardwareFactory.getInstance(...)
+                
+    if select("#", ...) == 0 then return HardwareFactory.getInstance__static() end
+                
+    return HardwareFactory.getInstance__instance(...)
+                
 end
 
 HardwareFactory.instance_f = HardwareFactory.new()

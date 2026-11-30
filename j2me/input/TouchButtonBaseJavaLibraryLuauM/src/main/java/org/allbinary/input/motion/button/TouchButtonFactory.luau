@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.input.motion.button.TouchButtonFactory"] = TouchButtonF
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local BasicArrayList = java_lazy("org.allbinary.util.BasicArrayList")
 local BasicArrayListUtil = java_lazy("org.allbinary.util.BasicArrayListUtil")
 

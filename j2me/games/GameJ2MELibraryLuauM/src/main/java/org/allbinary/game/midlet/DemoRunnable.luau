@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.game.midlet.DemoRunnable"] = DemoRunnable
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Runnable = JR.java_lazy("java.lang.Runnable")
+local Exception = JR.java_lazy("java.lang.Exception")
 local ProgressCanvasFactory = java_lazy("org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory")
 local MyCommandsFactory = java_lazy("org.allbinary.graphics.displayable.command.MyCommandsFactory")
 local LogUtil = java_lazy("org.allbinary.logic.communication.log.LogUtil")

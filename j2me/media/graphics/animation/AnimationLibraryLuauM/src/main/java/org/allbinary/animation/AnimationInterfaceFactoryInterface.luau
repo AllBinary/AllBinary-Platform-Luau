@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.animation.AnimationInterfaceFactoryInterface"] = Animat
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local ScaleProperties = java_lazy("org.allbinary.media.ScaleProperties")
 local BasicAnimationInterfaceFactoryInterface = require("org.allbinary.animation.BasicAnimationInterfaceFactoryInterface")
 local Animation = java_lazy("org.allbinary.animation.Animation")

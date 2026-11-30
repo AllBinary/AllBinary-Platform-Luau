@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.logic.util.cache.CacheInterface"] = CacheInterface
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local JsType = java_lazy("jsinterop.annotations.JsType")
 local JsMethod = java_lazy("jsinterop.annotations.JsMethod")
 local CacheableInterface = java_lazy("org.allbinary.logic.util.cache.CacheableInterface")

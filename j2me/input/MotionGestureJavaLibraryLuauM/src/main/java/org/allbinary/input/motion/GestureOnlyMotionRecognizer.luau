@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.input.motion.GestureOnlyMotionRecognizer"] = GestureOnl
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local CustomGPoint = java_lazy("org.allbinary.graphics.CustomGPoint")
 local GPointCircularPool = java_lazy("org.allbinary.graphics.GPointCircularPool")
 local MotionGestureRecognizer = java_lazy("org.allbinary.input.motion.gesture.MotionGestureRecognizer")
@@ -40,9 +41,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -60,6 +59,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_super_init(base, self, ...)
@@ -125,7 +136,7 @@ setmetatable(GestureOnlyMotionRecognizer, {__index = MotionRecognizer})
 
 function GestureOnlyMotionRecognizer:_init_fields()
     if self.motionGestureRecognizer == nil then self.motionGestureRecognizer = nil end
-    if self.id == nil then self.id = nil end
+    if self.id == nil then self.id = 0 end
 end
 
 

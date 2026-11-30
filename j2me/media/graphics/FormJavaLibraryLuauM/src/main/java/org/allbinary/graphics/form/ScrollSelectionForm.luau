@@ -22,6 +22,8 @@ JR.loaded["org.allbinary.graphics.form.ScrollSelectionForm"] = ScrollSelectionFo
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local String = JR.java_lazy("java.lang.String")
+local Exception = JR.java_lazy("java.lang.Exception")
 local Canvas = java_lazy("javax.microedition.lcdui.Canvas")
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
 local GPoint = java_lazy("org.allbinary.graphics.GPoint")
@@ -91,9 +93,7 @@ local function java_is_interface(interface, name, depth)
     return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
 end
 
-local function java_is(object, name)
-    if type(object) ~= "table" then return false end
-    local class = getmetatable(object)
+local function java_class_matches(class, name)
     while type(class) == "table" do
         class = java_real(class)
         if rawget(class, "className") == name then return true end
@@ -111,6 +111,18 @@ local function java_is(object, name)
         end
     end
     return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
 end
 
 local function java_super_init(base, self, ...)
@@ -192,13 +204,13 @@ setmetatable(ScrollSelectionForm, {__index = PaintableForm})
 
 function ScrollSelectionForm:_init_fields()
     self.rectangleCollisionUtil = RectangleCollisionUtil.getInstance()
-    if self.border == nil then self.border = nil end
-    if self.halfBorder == nil then self.halfBorder = nil end
+    if self.border == nil then self.border = 0 end
+    if self.halfBorder == nil then self.halfBorder = 0 end
     if self.buttonBasicColor == nil then self.buttonBasicColor = nil end
     self.scrollSelectionFormFormTypeItemIndexPaintable = ItemIndexPaintable.getInstance()
     self.formTypeItemIndexDx = ItemIndexDx.getInstance()
     self.paintable = ItemPaintableFactory.getInstance()
-    if self.adjustedExtraBorder == nil then self.adjustedExtraBorder = nil end
+    if self.adjustedExtraBorder == nil then self.adjustedExtraBorder = 0 end
 end
 
 
@@ -463,7 +475,7 @@ function ScrollSelectionForm:paintItem(graphics, index, item, x, y)
         item:paintXY(graphics, x, y)
         local width = item:getMinimumWidth()
         local height = item:getMinimumHeight()
-        graphics:setColor(math.tointeger(self:getButtonBasicColor() // 1))
+        graphics:setColor(require("allbinary_java").number_value(self:getButtonBasicColor(), "intValue"))
         local adjustedBorder = 3
         graphics:drawRect(x - self.halfBorder - adjustedBorder, y - self.halfBorder - adjustedBorder, width + self.border + self.adjustedExtraBorder, height + self.border + self.adjustedExtraBorder)
         return self.scrollSelectionFormFormTypeItemIndexPaintable:paint(graphics, index, item, x, y)
@@ -473,7 +485,7 @@ java_overload(ScrollSelectionForm, "paintItem", 5, function(java_a1, java_a2, ja
 
 -- throws Exception
 function ScrollSelectionForm:paintUnselectedItem(graphics, index, item, x, y)
-        graphics:setColor(math.tointeger(self:getButtonBasicColor() // 1))
+        graphics:setColor(require("allbinary_java").number_value(self:getButtonBasicColor(), "intValue"))
         item:paintUnselected(graphics, x, y)
         return self.scrollSelectionFormFormTypeItemIndexPaintable:paint(graphics, index, item, x, y)
 end

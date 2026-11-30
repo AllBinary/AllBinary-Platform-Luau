@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.input.event.VirtualKeyboardEventListenerInterface"] = V
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Exception = JR.java_lazy("java.lang.Exception")
 local EventListenerInterface = require("org.allbinary.logic.util.event.EventListenerInterface")
 local VirtualKeyboardEvent = java_lazy("org.allbinary.input.event.VirtualKeyboardEvent")
 
