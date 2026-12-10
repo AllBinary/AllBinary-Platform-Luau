@@ -79,17 +79,17 @@ end
 function EmulatorCustomRenderer:onSurfaceCreated(gl, eglConfig)
         self.logUtil:putF(self.commonStrings.START, self, self.renderStrings.ON_SURFACE_CREATED)
         local initEmulatorFactory = InitEmulatorFactory.getInstance()
-        if not initEmulatorFactory:isInitEmulator() then
+        if not (initEmulatorFactory:isInitEmulator()) then
             local try_ok, try_error, try_value = pcall(function()
                 local WAIT_FOR_EMULATOR = "Waiting on Emulator Initialization"
-                while not initEmulatorFactory:isInitEmulator() do
+                while not (initEmulatorFactory:isInitEmulator()) do
                     PreLogUtil.put(WAIT_FOR_EMULATOR, self, self.renderStrings.ON_SURFACE_CREATED)
                     require("java.lang.Thread").sleep(180)
                 end
             end)
             if not try_ok then
                 local e = try_error
-                if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
                 self.logUtil:put(self.commonStrings.EXCEPTION, self, self.renderStrings.ON_SURFACE_CREATED, e)
             end
         end

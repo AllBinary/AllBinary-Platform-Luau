@@ -138,7 +138,7 @@ function PlayerComposite:prefetch()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, "prefetch", e)
         end
 end
@@ -150,7 +150,7 @@ function PlayerComposite:realize()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, "realize", e)
         end
 end
@@ -172,7 +172,7 @@ function PlayerComposite:setMediaTime(now)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, "setMediaTime", e)
             return -1
         end
@@ -188,7 +188,7 @@ function PlayerComposite:start()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.START_METHOD_NAME, e)
         end
 end
@@ -200,7 +200,7 @@ function PlayerComposite:stop()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, "stop", e)
         end
 end

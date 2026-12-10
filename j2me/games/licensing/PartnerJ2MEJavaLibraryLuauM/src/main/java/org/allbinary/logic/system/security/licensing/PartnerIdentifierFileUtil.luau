@@ -33,8 +33,10 @@ local CommonStrings = java_lazy("org.allbinary.string.CommonStrings")
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -103,7 +105,7 @@ function PartnerIdentifierFileUtil:get()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             local commonStrings = CommonStrings.getInstance()
             self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.GET, e)
             return StringUtil.getInstance().NULL_STRING

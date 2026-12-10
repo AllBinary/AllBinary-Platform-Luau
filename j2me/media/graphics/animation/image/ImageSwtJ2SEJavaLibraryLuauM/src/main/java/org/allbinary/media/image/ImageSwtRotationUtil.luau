@@ -35,8 +35,10 @@ local ImageUtil = java_lazy("org.allbinary.media.image.ImageUtil")
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -97,7 +99,7 @@ end
 
 
 function ImageSwtRotationUtil:getRotatedImage(bufferedImage, totalAngle)
-        if not self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) then
+        if not (self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) then
             self.logUtil:putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
             return bufferedImage
         end
@@ -106,7 +108,7 @@ end
 
 
 function ImageSwtRotationUtil:getRotatedImage2(bufferedImage, newBufferedImage, gc, angle)
-        if not self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) then
+        if not (self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) then
             self.logUtil:putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
             return bufferedImage
         end

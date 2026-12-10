@@ -102,7 +102,7 @@ end
 
 function CountedLayerInterfaceFactoryPart:updateMeasurement(graphics)
         local font = graphics:getFont()
-        self:setXOffset(font:charsWidth(self.totalString, 0, self.primitiveLongUtil:getCurrentTotalDigits()) + (JR.arshift(font:getSize(), 1)))
+        self:setXOffset(JR.add(font:charsWidth(self.totalString, 0, self.primitiveLongUtil:getCurrentTotalDigits()), (JR.arshift(font:getSize(), 1))))
         self.myFontProcessor = MyFontProcessor.getInstance()
 end
 

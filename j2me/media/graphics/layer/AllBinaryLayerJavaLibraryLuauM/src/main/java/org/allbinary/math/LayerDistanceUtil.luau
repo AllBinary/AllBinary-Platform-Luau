@@ -68,16 +68,16 @@ end
 
 
 function LayerDistanceUtil:getDistance(layerInterface, layerInterface2)
-        local dx = (layerInterface:getXP() + layerInterface:getHalfWidth()) - (layerInterface2:getXP() + layerInterface2:getHalfWidth())
-        local dy = (layerInterface:getYP() + layerInterface:getHalfHeight()) - (layerInterface2:getYP() + layerInterface2:getHalfHeight())
+        local dx = (JR.add(layerInterface:getXP(), layerInterface:getHalfWidth())) - (JR.add(layerInterface2:getXP(), layerInterface2:getHalfWidth()))
+        local dy = (JR.add(layerInterface:getYP(), layerInterface:getHalfHeight())) - (JR.add(layerInterface2:getYP(), layerInterface2:getHalfHeight()))
         return java_int(self.mathUtil:sqrt((dx * dx) + (dy * dy)))
 end
 
 
 function LayerDistanceUtil:getDistance3D(layerInterface, layerInterface2)
-        local dx = (layerInterface:getXP() + layerInterface:getHalfWidth()) - (layerInterface2:getXP() + layerInterface2:getHalfWidth())
-        local dy = (layerInterface:getYP() + layerInterface:getHalfHeight()) - (layerInterface2:getYP() + layerInterface2:getHalfHeight())
-        local dz = (layerInterface:getZP() + layerInterface:getHalfDepth()) - (layerInterface2:getZP() + layerInterface2:getHalfDepth())
+        local dx = (JR.add(layerInterface:getXP(), layerInterface:getHalfWidth())) - (JR.add(layerInterface2:getXP(), layerInterface2:getHalfWidth()))
+        local dy = (JR.add(layerInterface:getYP(), layerInterface:getHalfHeight())) - (JR.add(layerInterface2:getYP(), layerInterface2:getHalfHeight()))
+        local dz = (JR.add(layerInterface:getZP(), layerInterface:getHalfDepth())) - (JR.add(layerInterface2:getZP(), layerInterface2:getHalfDepth()))
         return java_int(self.mathUtil:sqrt((dx * dx) + (dy * dy) + (dz * dz)))
 end
 

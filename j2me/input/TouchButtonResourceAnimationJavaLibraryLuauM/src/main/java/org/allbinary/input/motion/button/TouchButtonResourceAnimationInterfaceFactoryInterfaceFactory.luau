@@ -97,6 +97,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -291,7 +293,7 @@ java_overload(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, "isL
 
 
 function TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory:isFeature()
-        if not Features.getInstance():isDefault(OpenGLFeatureFactory.getInstance().OPENGL) then
+        if not (Features.getInstance():isDefault(OpenGLFeatureFactory.getInstance().OPENGL)) then
             return true
         else
             return false

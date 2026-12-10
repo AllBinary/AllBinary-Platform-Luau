@@ -87,7 +87,7 @@ function SaveHighScoreRunnable:run()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             local commonStrings = CommonStrings.getInstance()
             logUtil:put(commonStrings.EXCEPTION, self, "run", e)
             self.progressCanvas:end_()

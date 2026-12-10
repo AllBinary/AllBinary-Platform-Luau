@@ -81,6 +81,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -172,7 +174,7 @@ end
 -- throws Exception
 function StraightMultiProjectileWeaponPart:processScore(allbinaryLayerManager, angle, otherAngle, weaponProperties, scoreableInterface)
         local sourceLayerInterface = self:getOwnerLayerInterface()
-        local reducedWidth = (sourceLayerInterface:getWidth() * 8 / 10)
+        local reducedWidth = (java_idiv(sourceLayerInterface:getWidth() * 8, 10))
         local halfWidth = (JR.arshift(reducedWidth, 1))
         local x = self.relativeRelationship:getX()
         local y = self.relativeRelationship:getY()

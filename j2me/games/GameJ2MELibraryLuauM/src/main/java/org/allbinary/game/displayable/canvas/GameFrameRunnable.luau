@@ -77,6 +77,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -165,13 +167,13 @@ function GameFrameRunnable:run()
             allBinaryGameCanvas:getLoopTimeHelperP():setStartTime(self.gameTickTimeDelayHelper:setStartTime())
             self.gameTickDisplayInfoSingleton:update()
             allBinaryGameCanvas:processGame()
-            if not allBinaryGameCanvas:isRunning() or allBinaryGameCanvas:isPaused() then
+            if not (allBinaryGameCanvas:isRunning()) or allBinaryGameCanvas:isPaused() then
                 allBinaryGameCanvas:notifyDonePainting()
             end
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             local commonStrings = CommonStrings.getInstance()
             self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
         end

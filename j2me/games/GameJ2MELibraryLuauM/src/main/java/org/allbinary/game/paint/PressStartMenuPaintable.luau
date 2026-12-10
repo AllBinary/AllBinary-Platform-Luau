@@ -82,6 +82,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -182,7 +184,7 @@ end
 function PressStartMenuPaintable:updateMeasurement(graphics)
         local font = graphics:getFont()
         self.beginWidth = (JR.arshift(graphics:getFont():stringWidth(self.startString), 1))
-        self.line = (4 * MyFontProcessor.defaultCharWidth(font)) + (JR.arshift(font:getHeight(), 1))
+        self.line = JR.add((4 * MyFontProcessor.defaultCharWidth(font)), (JR.arshift(font:getHeight(), 1)))
         self.myFontProcessor = MyFontProcessor.getInstance()
 end
 java_overload(PressStartMenuPaintable, "updateMeasurement", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "Graphics")) end)

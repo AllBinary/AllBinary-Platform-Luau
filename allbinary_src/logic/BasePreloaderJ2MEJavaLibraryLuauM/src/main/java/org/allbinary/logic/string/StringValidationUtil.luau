@@ -83,7 +83,7 @@ function StringValidationUtil:isNumber(value)
         local numberOfDecimalPoints = 0
         for index = 0, #value - 1 do
             local digit = string.sub(value, (index) + 1, (index) + 1)
-            if not self:isNumberFromChar(digit) and digit ~= "." then
+            if not (self:isNumberFromChar(digit)) and digit ~= "." then
                 return false
             end
             if digit == "." then
@@ -117,7 +117,7 @@ function StringValidationUtil:isValidRequiredNumber(value, min, max)
         if self:isEmpty(value) or #value < min or #value > max then
             return false
         end
-        if not self:isNumber(value) then
+        if not (self:isNumber(value)) then
             return false
         end
         return true
@@ -139,7 +139,7 @@ function StringValidationUtil:isValidNotRequiredNumber(value, min, max)
             if self.tsUtil:compareTo(value, self.stringUtil.NULL_STRING) == 0 or #value < min or #value > max then
                 return false
             end
-            if not self:isNumber(value) then
+            if not (self:isNumber(value)) then
                 return false
             end
         end

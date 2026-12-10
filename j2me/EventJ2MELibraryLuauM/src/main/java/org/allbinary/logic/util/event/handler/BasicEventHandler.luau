@@ -109,14 +109,14 @@ end
 
 
 function BasicEventHandler:addListenerSingleThreaded(eventListenerInterface)
-        if not self.eventListenerInterfaceList:contains(eventListenerInterface) then
+        if not (self.eventListenerInterfaceList:contains(eventListenerInterface)) then
             self.eventListenerInterfaceList:add(eventListenerInterface)
         end
 end
 
 
 function BasicEventHandler:addListenerInterface(eventListenerInterface)
-        if not self.eventListenerInterfaceList:contains(eventListenerInterface) then
+        if not (self.eventListenerInterfaceList:contains(eventListenerInterface)) then
             self.eventListenerInterfaceList:add(eventListenerInterface)
         end
 end
@@ -143,7 +143,7 @@ function BasicEventHandler:fireEvent(eventObject)
             end)
             if not try_ok then
                 local e = try_error
-                if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
                 self.logUtil:put(self.commonStrings.EXCEPTION, self, self.eventStrings.FIRE_EVENT, e)
             end
             index = index + 1
@@ -176,7 +176,7 @@ function BasicEventHandler:toString()
             end)
             if not try_ok then
                 local e = try_error
-                if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
                 self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.TOSTRING, e)
             end
             index = index + 1

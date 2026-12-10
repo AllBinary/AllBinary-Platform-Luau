@@ -78,6 +78,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -203,7 +205,7 @@ end
 function LevelHudWidget:updateMeasurement(graphics)
         local font = graphics:getFont()
         self.updateMaxWidth = font:getSize() * 4
-        self.offset = font:charsWidth(self.levelString, 0, (self.levelString.n or #self.levelString)) + font:getSize()
+        self.offset = JR.add(font:charsWidth(self.levelString, 0, (self.levelString.n or #self.levelString)), font:getSize())
         java_super(BasicHud, "updateMeasurement", 1)(self, graphics)
 end
 java_overload(LevelHudWidget, "updateMeasurement", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "Graphics")) end)

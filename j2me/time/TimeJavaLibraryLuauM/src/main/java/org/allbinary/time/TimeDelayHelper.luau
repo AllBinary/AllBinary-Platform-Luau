@@ -169,7 +169,7 @@ end
 
 function TimeDelayHelper:resume()
         if self.elapsedTimeAtPause ~= require("java.lang.Long").MIN_VALUE then
-            self.startTime = require("java.lang.System").currentTimeMillis() + self.elapsedTimeAtPause
+            self.startTime = JR.add(require("java.lang.System").currentTimeMillis(), self.elapsedTimeAtPause)
             self.elapsedTimeAtPause = require("java.lang.Long").MIN_VALUE
             self:setStartTimeTNT()
             return true

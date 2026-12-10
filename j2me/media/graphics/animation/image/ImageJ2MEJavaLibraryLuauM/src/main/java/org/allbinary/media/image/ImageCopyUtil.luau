@@ -104,7 +104,7 @@ end
 
 -- throws Exception
 function ImageCopyUtil:createImage(originalImage)
-        if not self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) then
+        if not (self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) then
             self.logUtil:put(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR, require("java.lang.Exception").new())
             return originalImage
         end
@@ -120,7 +120,7 @@ end
 
 -- throws Exception
 function ImageCopyUtil:createImageScale(originalImage, canvasScale, resize)
-        if not self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) then
+        if not (self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) then
             self.logUtil:put(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR, require("java.lang.Exception").new())
             return originalImage
         end
@@ -136,8 +136,8 @@ function ImageCopyUtil:createImageScale(originalImage, canvasScale, resize)
         end
         local image = self.imageCreationUtil:createImageWH(newWidth, newHeight)
         if image:isMutable() then
-            local halfWidthDelta = (newWidth - originalImage:getWidth()) / 2
-            local halfHeightDelta = (newHeight - originalImage:getHeight()) / 2
+            local halfWidthDelta = java_idiv((newWidth - originalImage:getWidth()), 2)
+            local halfHeightDelta = java_idiv((newHeight - originalImage:getHeight()), 2)
             local graphics = image:getGraphics()
             graphics:drawImage(originalImage, halfWidthDelta, halfHeightDelta, self.anchor)
             return image

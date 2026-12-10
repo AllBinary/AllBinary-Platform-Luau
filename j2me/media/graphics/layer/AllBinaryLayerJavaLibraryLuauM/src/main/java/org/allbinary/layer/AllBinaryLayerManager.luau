@@ -32,8 +32,10 @@ local LayerProcessor = java_lazy("org.allbinary.layer.LayerProcessor")
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -90,6 +92,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -211,7 +215,7 @@ java_overload(AllBinaryLayerManager, "log", 0)
 
 -- throws Exception
 function AllBinaryLayerManager:append(layerInterface)
-        if not self:contains(layerInterface) then
+        if not (self:contains(layerInterface)) then
             self:appendProcessors(layerInterface)
             java_super(LayerManager, "append", 1)(self, layerInterface)
         end
@@ -221,7 +225,7 @@ java_overload(AllBinaryLayerManager, "append", 1, function(java_a1) return true 
 
 -- throws Exception
 function AllBinaryLayerManager:appendAt(layerInterface, index)
-        if not self:contains(layerInterface) then
+        if not (self:contains(layerInterface)) then
             self:appendProcessors(layerInterface)
             java_super(LayerManager, "appendAt", 2)(self, layerInterface, index)
         end

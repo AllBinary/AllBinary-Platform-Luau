@@ -35,8 +35,10 @@ local NullUtil = java_lazy("org.allbinary.logic.NullUtil")
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -53,7 +55,7 @@ local function java_instanceof(object, class)
     while metatable do
         if metatable == class then return true end
         local parent = getmetatable(metatable)
-        metatable = parent and parent.__index
+        metatable = parent and java_real(parent.__index)
     end
     return false
 end

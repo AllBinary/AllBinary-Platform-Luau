@@ -73,8 +73,8 @@ function GameKeyFactory:_init_fields()
     self.GAME_C = GameKey.new(Canvas.GAME_C, "Game C")
     self.GAME_D = GameKey.new(Canvas.GAME_D, "Game D")
     self.FIRE = GameKey.new(Canvas.FIRE, CommonPhoneStrings.getInstance().FIRE)
-    self.LEVEL_DOWN = GameKey.new(Canvas.KEY_NUM9 + 1, "Cheat Level Up")
-    self.LEVEL_UP = GameKey.new(Canvas.KEY_NUM9 + 2, "Cheat Level Down")
+    self.LEVEL_DOWN = GameKey.new(JR.add(Canvas.KEY_NUM9, 1), "Cheat Level Up")
+    self.LEVEL_UP = GameKey.new(JR.add(Canvas.KEY_NUM9, 2), "Cheat Level Down")
 end
 
 function GameKeyFactory._jinit(self)

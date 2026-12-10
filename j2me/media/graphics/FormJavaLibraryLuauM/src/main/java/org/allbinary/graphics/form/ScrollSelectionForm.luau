@@ -68,8 +68,10 @@ end
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -126,6 +128,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -227,7 +231,7 @@ function ScrollSelectionForm.createForm(title, items, formPaintableFactory, bord
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             local commonStrings = CommonStrings.getInstance()
             local logUtil = LogUtil.getInstance()
             logUtil:put(commonStrings.EXCEPTION, logUtil, commonStrings.EXCEPTION, e)
@@ -461,7 +465,7 @@ java_overload(ScrollSelectionForm, "processInputKey", 1, function(java_a1) retur
 
 
 function ScrollSelectionForm:isInForm(point)
-        if self.rectangleCollisionUtil:isInside(self.x, self.y - self.halfBorder, self.rectangle:getMaxX() + self.border, self.rectangle:getMaxY() + self.border, point:getX(), point:getY()) then
+        if self.rectangleCollisionUtil:isInside(self.x, self.y - self.halfBorder, JR.add(self.rectangle:getMaxX(), self.border), JR.add(self.rectangle:getMaxY(), self.border), point:getX(), point:getY()) then
             self.logUtil:putF(tostring(StringMaker.new():append(StringUtil.getInstance():toString(point)):append(ScrollSelectionForm.INSIDE_FORM)), self, ScrollSelectionForm.IS_IN_FORM)
             return true
         end

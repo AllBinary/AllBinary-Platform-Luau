@@ -75,6 +75,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -144,7 +146,7 @@ function LimitCommandsVisitor._jinit(self)
     java_super_init(Visitor, self)
     LimitCommandsVisitor._init_fields(self)
         local displayInfo = DisplayInfoSingleton.getInstance()
-        self.isNotSmallDisplay = (displayInfo:isPortrait() and displayInfo:getLastHeight() > ScreenInfo.getInstance().SMALL_WIDTH) or (not displayInfo:isPortrait() and displayInfo:getLastHeight() > ScreenInfo.getInstance().SMALL_HEIGHT)
+        self.isNotSmallDisplay = (displayInfo:isPortrait() and displayInfo:getLastHeight() > ScreenInfo.getInstance().SMALL_WIDTH) or (not (displayInfo:isPortrait()) and displayInfo:getLastHeight() > ScreenInfo.getInstance().SMALL_HEIGHT)
     return self
 end
 

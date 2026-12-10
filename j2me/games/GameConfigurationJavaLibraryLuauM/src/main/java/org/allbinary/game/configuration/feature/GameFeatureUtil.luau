@@ -40,8 +40,10 @@ local GameFeatureChoiceGroups = java_lazy("org.allbinary.game.configuration.feat
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -152,9 +154,9 @@ function GameFeatureUtil:updateMultiple(choiceGroup)
             self.logUtil:putF(tostring(stringBuffer), self, METHOD_NAME)
             local selectedChoiceLabel = choiceGroup:getString(index)
             local gameFeature = Feature.getInstance(selectedChoiceLabel)
-            if not isSelected and features:isFeature(gameFeature) then
+            if not (isSelected) and features:isFeature(gameFeature) then
                 features:remove(gameFeature)
-            elseif isSelected and not features:isFeature(gameFeature) then
+            elseif isSelected and not (features:isFeature(gameFeature)) then
                 features:add(gameFeature)
             end
         end

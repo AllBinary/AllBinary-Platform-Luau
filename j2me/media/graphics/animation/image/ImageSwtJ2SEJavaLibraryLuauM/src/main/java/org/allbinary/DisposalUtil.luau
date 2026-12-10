@@ -82,7 +82,7 @@ end
 
 
 function DisposalUtil:disposeResource(resource)
-        if not resource:isDisposed() then
+        if not (resource:isDisposed()) then
             print(self.commonStrings.CLOSE)
             resource:dispose()
         end

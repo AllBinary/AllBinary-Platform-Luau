@@ -77,6 +77,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -139,7 +141,7 @@ setmetatable(AllBinarySpriteRotationAnimation, {__index = HackRotationSpriteInde
 
 
 function AllBinarySpriteRotationAnimation._jinit(self, sprite, image, animationBehavior)
-    java_super_init(HackRotationSpriteIndexedAnimation, self, sprite, image, AngleInfo.getInstance(java_int((AngleFactory.getInstance().TOTAL_ANGLE / sprite:getRawFrameCount()))), animationBehavior)
+    java_super_init(HackRotationSpriteIndexedAnimation, self, sprite, image, AngleInfo.getInstance((JR.band(java_int((AngleFactory.getInstance().TOTAL_ANGLE / sprite:getRawFrameCount())) + 0x8000, 0xFFFF) - 0x8000)), animationBehavior)
         -- super(...) made self above
         self.angleInfo:adjustAngle(self.sprite:getFrame())
     return self

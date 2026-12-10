@@ -89,6 +89,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -238,7 +240,7 @@ java_overload(MyCanvas, "isCommand", 1, function(java_a1) return true and (java_
 
 
 function MyCanvas:addCommand(command)
-        if not self.commandStack:contains(command) then
+        if not (self.commandStack:contains(command)) then
             self.commandStack:push(command)
             java_super(Canvas, "addCommand", 1)(self, command)
         end

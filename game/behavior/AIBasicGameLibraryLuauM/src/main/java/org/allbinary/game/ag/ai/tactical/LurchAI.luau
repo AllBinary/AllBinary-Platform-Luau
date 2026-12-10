@@ -76,6 +76,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -185,7 +187,7 @@ function LurchAI:processAI(allBinaryLayerManager)
             self:reverse()
             self:drop()
         end
-        if ownerLayerInterface:getX2() + self.currentSpeed > DisplayInfoSingleton.getInstance():getLastWidth() then
+        if JR.add(ownerLayerInterface:getX2(), self.currentSpeed) > DisplayInfoSingleton.getInstance():getLastWidth() then
             self:reverse()
             self:accelerate()
             self:drop()
@@ -226,10 +228,10 @@ java_overload(LurchAI, "accelerate", 0)
 function LurchAI:drop()
         local ownerLayerInterface = self:getOwnerLayerInterface()
         local y = ownerLayerInterface:getYP()
-        if ownerLayerInterface:getY2() + ownerLayerInterface:getHeight() > DisplayInfoSingleton.getInstance():getLastHeight() then
+        if JR.add(ownerLayerInterface:getY2(), ownerLayerInterface:getHeight()) > DisplayInfoSingleton.getInstance():getLastHeight() then
             y = 0
         else
-            y = y + (ownerLayerInterface:getHeight() + 1)
+            y = y + (JR.add(ownerLayerInterface:getHeight(), 1))
         end
         ownerLayerInterface:setPosition(ownerLayerInterface:getXP(), y, ownerLayerInterface:getZP())
 end

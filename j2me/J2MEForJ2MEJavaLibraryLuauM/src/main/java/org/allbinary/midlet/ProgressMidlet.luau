@@ -79,6 +79,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -174,14 +176,14 @@ function ProgressMidlet:exitProgress(isProgress)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, "exit", e)
             local try_ok, try_error, try_value = pcall(function()
                 processor:process()
             end)
             if not try_ok then
                 local e2 = try_error
-                if type(e2) ~= "table" then e2 = require("java.lang.RuntimeException").new(tostring(e2)) end
+                if JR.valueType(e2) ~= "table" then e2 = require("java.lang.RuntimeException").new(tostring(e2)) end
                 self.logUtil:put(self.commonStrings.EXCEPTION, self, "exit", e)
             end
         end

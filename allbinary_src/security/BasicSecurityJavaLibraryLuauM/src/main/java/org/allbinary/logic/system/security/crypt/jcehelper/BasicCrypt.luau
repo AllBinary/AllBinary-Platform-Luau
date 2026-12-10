@@ -69,7 +69,7 @@ function BasicCrypt._jinit(self, keyAsString)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             local commonStrings = CommonStrings.getInstance()
             PreLogUtil.putOE(commonStrings.EXCEPTION, self, "AbCrypt(alg,key)", e)
         end
@@ -90,7 +90,7 @@ function BasicCrypt:encrypt(array)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             PreLogUtil.putOE("Encrypt Failed", self, "encrypt", e)
             return NullUtil.getInstance().NULL_BYTE_ARRAY
         end
@@ -104,7 +104,7 @@ function BasicCrypt:decrypt(array)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             PreLogUtil.putOE("decrypt Failed", self, "decrypt", e)
             return NullUtil.getInstance().NULL_BYTE_ARRAY
         end

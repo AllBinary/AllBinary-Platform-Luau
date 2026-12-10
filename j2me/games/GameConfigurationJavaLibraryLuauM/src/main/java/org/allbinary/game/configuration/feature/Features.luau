@@ -98,7 +98,7 @@ end
 -- throws Exception
 function Features:addDefault(gameFeature)
         self:add(gameFeature)
-        if not self.defaultList:contains(gameFeature) then
+        if not (self.defaultList:contains(gameFeature)) then
             self.defaultList:add(gameFeature)
         end
 end
@@ -106,7 +106,7 @@ end
 
 -- throws Exception
 function Features:add(gameFeature)
-        if not self.list:contains(gameFeature) then
+        if not (self.list:contains(gameFeature)) then
             self.logUtil:putF(tostring(StringMaker.new():append(CommonLabels.getInstance().START_LABEL):append(tostring(gameFeature))), self, self.commonStrings.ADD)
             self.list:add(gameFeature)
             GameFeatureEventHandler.getInstance():fireEvent(GameFeatureEvent.new(gameFeature, tostring(gameFeature)))
@@ -160,7 +160,7 @@ function Features:init()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
         end
 end

@@ -72,6 +72,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -148,7 +150,7 @@ end
 
 function OverScanColorFillPaintable:paint(graphics)
         graphics:setColor(self.colorP)
-        graphics:fillRect(-graphics:getClipX(), -graphics:getClipY(), self.displayInfoSingleton:getLastWidth() + (graphics:getClipX() * 2), self.displayInfoSingleton:getLastHeight() + (graphics:getClipY() * 2))
+        graphics:fillRect(-graphics:getClipX(), -graphics:getClipY(), JR.add(self.displayInfoSingleton:getLastWidth(), (graphics:getClipX() * 2)), JR.add(self.displayInfoSingleton:getLastHeight(), (graphics:getClipY() * 2)))
 end
 java_overload(OverScanColorFillPaintable, "paint", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "Graphics")) end)
 

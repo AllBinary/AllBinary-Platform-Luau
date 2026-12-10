@@ -80,6 +80,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -174,7 +176,7 @@ function BasicRandomAI:processAI(allBinaryLayerManager)
             if self:getLastKey() ~= -1 and require("allbinary_java").number_value(repeatLikelyhoodIntegerArray[self:getLastKey() + 1], "intValue") >= self.i_random then
                 repeat_ = true
             end
-            if not repeat_ then
+            if not (repeat_) then
                 local likelyhoodIntegerArray = self.inputProbability:getLikelyhoodIntegerArray()
                 self.i_random = self.myRandomFactory:getAbsoluteNextInt(self.inputProbability:getMax())
                 local size = (self.keyArray.n or #self.keyArray)

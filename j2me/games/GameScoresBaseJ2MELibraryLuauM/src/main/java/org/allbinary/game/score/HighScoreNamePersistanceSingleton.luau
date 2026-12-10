@@ -127,7 +127,7 @@ function HighScoreNamePersistanceSingleton:delete(abeClientInformation, gameInfo
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             error(e, 0)
         end
         do -- finally
@@ -170,7 +170,7 @@ function HighScoreNamePersistanceSingleton:load(abeClientInformation, gameInfo)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self:save(abeClientInformation, gameInfo, self.name_f)
             self.logUtil:putF(tostring(StringMaker.new():append(self.commonStrings.EXCEPTION_LABEL):append(ExceptionUtil.getInstance():getStackTrace(e))), self, self.commonStrings.LOAD)
         end
@@ -183,7 +183,7 @@ function HighScoreNamePersistanceSingleton:load(abeClientInformation, gameInfo)
             end)
             if not try_ok then
                 local e = try_error
-                if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
                 self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.LOAD, e)
             end
         end
@@ -205,7 +205,7 @@ function HighScoreNamePersistanceSingleton:save(abeClientInformation, gameInfo, 
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.SAVE, e)
         end
         do -- finally
@@ -217,7 +217,7 @@ function HighScoreNamePersistanceSingleton:save(abeClientInformation, gameInfo, 
             end)
             if not try_ok then
                 local e = try_error
-                if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
                 self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.SAVE, e)
             end
         end

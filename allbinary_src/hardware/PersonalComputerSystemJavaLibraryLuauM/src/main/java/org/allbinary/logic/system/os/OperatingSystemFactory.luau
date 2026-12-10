@@ -108,7 +108,7 @@ function OperatingSystemFactory:getOperatingSystemInstance()
             local osName = systemProperties:getName()
             local osArch = systemProperties:getArch()
             local osVersion = systemProperties:getVersion()
-            if not self.hasDetected then
+            if not (self.hasDetected) then
                 self.logUtil:putF("osName: " .. osName, self, self.commonStrings.GET_INSTANCE)
                 self.hasDetected = true
                 if ((string.find(osName, operatingSystems.LINUX, 1, true) or 0) - 1) >= 0 then
@@ -137,7 +137,7 @@ function OperatingSystemFactory:getOperatingSystemInstance()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().FACTORYERROR) then
                 self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.GET_INSTANCE, e)
             end

@@ -67,7 +67,7 @@ function WeakCrypt._jinit(self, key)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             local commonStrings = CommonStrings.getInstance()
             PreLogUtil.putOE(commonStrings.EXCEPTION, self, "SuperCrypt(key)", e)
         end
@@ -88,7 +88,7 @@ function WeakCrypt:encrypt(value)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             PreLogUtil.putOE("Encrypt Failed", self, "encrypt", e)
             return StringUtil.getInstance().EMPTY_STRING
         end
@@ -103,7 +103,7 @@ function WeakCrypt:decrypt(value)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             PreLogUtil.putOE("decrypt Failed", self, "decrypt", e)
             return StringUtil.getInstance().EMPTY_STRING
         end

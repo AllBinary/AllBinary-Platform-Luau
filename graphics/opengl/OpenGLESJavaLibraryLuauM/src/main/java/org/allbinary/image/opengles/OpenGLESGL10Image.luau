@@ -40,8 +40,10 @@ local OpenGLESImageProperties = java_lazy("org.allbinary.image.opengles.OpenGLES
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -98,6 +100,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -199,15 +203,15 @@ function OpenGLESGL10Image:_init_fields()
             self.regionRectangleFloatArray[10] = self.regionRectangleFloatArray[4]
             self.regionRectangleFloatArray[11] = self.regionRectangleFloatArray[8]
             self.regionTextureRectangleFloatArray[1] = x_src / imageWidth
-            self.regionTextureRectangleFloatArray[2] = (y_src + height) / imageHeight
-            self.regionTextureRectangleFloatArray[3] = (x_src + width) / imageWidth
+            self.regionTextureRectangleFloatArray[2] = (JR.add(y_src, height)) / imageHeight
+            self.regionTextureRectangleFloatArray[3] = (JR.add(x_src, width)) / imageWidth
             self.regionTextureRectangleFloatArray[4] = self.regionTextureRectangleFloatArray[2]
             self.regionTextureRectangleFloatArray[5] = self.regionTextureRectangleFloatArray[1]
             self.regionTextureRectangleFloatArray[6] = y_src / imageHeight
             self.regionTextureRectangleFloatArray[7] = self.regionTextureRectangleFloatArray[3]
             self.regionTextureRectangleFloatArray[8] = self.regionTextureRectangleFloatArray[6]
-            local u_center = (self.regionTextureRectangleFloatArray[1] + self.regionTextureRectangleFloatArray[3]) / 2.0
-            local v_center = (self.regionTextureRectangleFloatArray[6] + self.regionTextureRectangleFloatArray[2]) / 2.0
+            local u_center = (JR.add(self.regionTextureRectangleFloatArray[1], self.regionTextureRectangleFloatArray[3])) / 2.0
+            local v_center = (JR.add(self.regionTextureRectangleFloatArray[6], self.regionTextureRectangleFloatArray[2])) / 2.0
             self.glUtil:rotateUVs(self.regionTextureRectangleFloatArray, (-self.openGLESImageProperties.angle + 0.0), u_center, v_center)
             gl:glPushMatrix()
             local imageProcessor = java_outer_self.imageProcessor

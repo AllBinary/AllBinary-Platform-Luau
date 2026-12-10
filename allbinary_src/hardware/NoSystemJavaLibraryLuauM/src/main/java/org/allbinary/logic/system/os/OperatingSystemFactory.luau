@@ -85,7 +85,7 @@ function OperatingSystemFactory:getOperatingSystemInstance()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
         end
         return self.genericOperatingSystem

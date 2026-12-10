@@ -89,7 +89,7 @@ end
 
 function HudTimer:update()
         local lastLowerTime = self.hundredthTime
-        local currentTime = ((self.modifier + self.gameTickTimeDelayHelper.startTime) - self.startTime)
+        local currentTime = ((JR.add(self.modifier, self.gameTickTimeDelayHelper.startTime)) - self.startTime)
         if currentTime < 0 then
             currentTime = 0
         end

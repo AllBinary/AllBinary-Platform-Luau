@@ -93,6 +93,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -198,7 +200,7 @@ function BasicPopupMenuPaintable:updateMeasurement(graphics)
         self.drawStringUtil:updateMeasurement(graphics, self.label)
         local BORDER = 0
         if J2MEUtil.isHTML() or isOpenGL then
-            BORDER = MyFontProcessor.defaultCharWidth(font) / 2
+            BORDER = java_idiv(MyFontProcessor.defaultCharWidth(font), 2)
         elseif AndroidUtil.isAndroid() or J2MEUtil.isJ2SE() or SWTUtil.isSWT then
             BORDER = MyFontProcessor.defaultCharWidth(font)
         else
@@ -207,11 +209,11 @@ function BasicPopupMenuPaintable:updateMeasurement(graphics)
         self.BORDER = BORDER
         self.heightOffset = self.rectangle:getHeight() - (font:getHeight() * BasicPopupMenuPaintable.NAME:length())
         if OpenGLFeatureUtil.getInstance():isAnyThreed() then
-            self.heightOffset = self.heightOffset - (font:getHeight() + 2)
+            self.heightOffset = self.heightOffset - (JR.add(font:getHeight(), 2))
             if AndroidUtil.isAndroid() then
                 self.heightOffset = font:getHeight()
             else
-                self.heightOffset = self.heightOffset - (font:getHeight() + 2)
+                self.heightOffset = self.heightOffset - (JR.add(font:getHeight(), 2))
             end
         end
         self.offset = (JR.arshift(self.heightOffset, 1)) + ((function() if SWTJOGLProcessor.getInstance():isJOGL() then return 4 else return 0 end end)())

@@ -37,8 +37,10 @@ local StringUtil = java_lazy("org.allbinary.logic.string.StringUtil")
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -114,7 +116,7 @@ function DrawVerticalStringUtil:updateMeasurement(graphics, string_)
         for index = size - 1, 0, -1 do
             aChar = string.sub(string_, (index) + 1, (index) + 1)
             if openGLFeatureUtil:isAnyThreed() then
-                offsetXArray[index + 1] = font:charWidth(aChar) / 2
+                offsetXArray[index + 1] = java_idiv(font:charWidth(aChar), 2)
             end
         end
         self.offsetXArray = offsetXArray
@@ -138,7 +140,7 @@ function DrawVerticalStringUtil:drawCenterString(graphics, string_, offset, leng
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             PreLogUtil.put(tostring(StringMaker.new():append("Exception: stringLength: "):appendint(#string_):append(" offset: "):appendint(offset):append(" currentLength: "):appendint(length)), self, "drawCenterString")
         end
 end

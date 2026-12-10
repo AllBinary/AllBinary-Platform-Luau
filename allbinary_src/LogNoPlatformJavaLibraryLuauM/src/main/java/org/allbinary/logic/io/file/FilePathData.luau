@@ -61,7 +61,7 @@ end
 function FilePathData._jinit(self)
     FilePathData._init_fields(self)
         if File.separatorChar == "\\" then
-            self.PATH_START = File.separator + File.separator
+            self.PATH_START = JR.add(File.separator, File.separator)
         end
     return self
 end

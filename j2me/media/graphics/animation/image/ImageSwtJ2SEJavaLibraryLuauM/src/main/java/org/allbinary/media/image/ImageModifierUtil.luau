@@ -40,8 +40,10 @@ local SwtOpenGLESImageBridge = java_lazy("org.allbinary.media.image.SwtOpenGLESI
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -121,14 +123,14 @@ function ImageModifierUtil:setColor(unusedOriginalImage, image, imageIndex, basi
             local index3 = 0
             for index = 0, width - 1 do
                 for index2 = 0, height - 1 do
-                    index3 = (index2 * imageData.bytesPerLine) + (index * 4)
+                    index3 = JR.add((index2 * imageData.bytesPerLine), (index * 4))
                     rx = JR.lshift((JR.band(imageData.data[index3 + 1], 0xFF)), 16)
                     gx = JR.lshift((JR.band(imageData.data[index3 + 1 + 1], 0xFF)), 8)
                     bx = (JR.band(imageData.data[index3 + 2 + 1], 0xFF))
                     if rx ~= 0 or gx ~= 0 or bx ~= 0 then
-                        imageData.data[index3 + 1] = r
-                        imageData.data[index3 + 1 + 1] = g
-                        imageData.data[index3 + 2 + 1] = b
+                        imageData.data[index3 + 1] = (JR.band(java_int(r) + 0x80, 0xFF) - 0x80)
+                        imageData.data[index3 + 1 + 1] = (JR.band(java_int(g) + 0x80, 0xFF) - 0x80)
+                        imageData.data[index3 + 2 + 1] = (JR.band(java_int(b) + 0x80, 0xFF) - 0x80)
                     end
                 end
             end
@@ -172,9 +174,9 @@ function ImageModifierUtil:changeColor(unusedOriginalImage, image, imageIndex, b
                 rx = java_int(rx * r)
                 gx = java_int(gx * g)
                 bx = java_int(bx * b)
-                imageData.data[index + 1] = rx
-                imageData.data[index + 1 + 1] = gx
-                imageData.data[index + 2 + 1] = bx
+                imageData.data[index + 1] = (JR.band(java_int(rx) + 0x80, 0xFF) - 0x80)
+                imageData.data[index + 1 + 1] = (JR.band(java_int(gx) + 0x80, 0xFF) - 0x80)
+                imageData.data[index + 2 + 1] = (JR.band(java_int(bx) + 0x80, 0xFF) - 0x80)
             end
         end
 end
@@ -194,7 +196,7 @@ end
 
 
 function ImageModifierUtil:setAlphaSWT(image, alphaInt)
-        local alpha = alphaInt
+        local alpha = (JR.band(java_int(alphaInt) + 0x80, 0xFF) - 0x80)
         local newBufferedImage = nil
         if image:isMutable() then
             local swtImage = image
@@ -221,7 +223,7 @@ function ImageModifierUtil:getImageArray(originalImageArray)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             local commonStrings = CommonStrings.getInstance()
             PreLogUtil.putOE(commonStrings.EXCEPTION, self, "getImageArray", e)
             return originalImageArray

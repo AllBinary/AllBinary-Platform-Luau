@@ -90,14 +90,14 @@ function ExitRunnable:run()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
             local try_ok, try_error, try_value = pcall(function()
                 self.processor:process()
             end)
             if not try_ok then
                 local e2 = try_error
-                if type(e2) ~= "table" then e2 = require("java.lang.RuntimeException").new(tostring(e2)) end
+                if JR.valueType(e2) ~= "table" then e2 = require("java.lang.RuntimeException").new(tostring(e2)) end
                 self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
             end
         end

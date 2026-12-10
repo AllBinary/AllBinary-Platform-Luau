@@ -46,8 +46,10 @@ local OpenGLFeatureFactory = java_lazy("org.allbinary.graphics.opengles.OpenGLFe
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -64,7 +66,7 @@ local function java_instanceof(object, class)
     while metatable do
         if metatable == class then return true end
         local parent = getmetatable(metatable)
-        metatable = parent and parent.__index
+        metatable = parent and java_real(parent.__index)
     end
     return false
 end
@@ -175,7 +177,7 @@ function OpenGLCapabilities:initCapabilities(gl)
             end)
             if not try_ok then
                 local e = try_error
-                if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
                 local commonStrings = CommonStrings.getInstance()
                 self.logUtil:put(commonStrings.EXCEPTION, self, METHOD_NAME, e)
             end
@@ -258,7 +260,7 @@ function OpenGLCapabilities:initCapabilities(gl)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             local commonStrings = CommonStrings.getInstance()
             self.logUtil:put(commonStrings.EXCEPTION, self, METHOD_NAME, e)
         end
@@ -370,7 +372,7 @@ function OpenGLCapabilities:toString()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             local commonStrings = CommonStrings.getInstance()
             PreLogUtil.putOE(commonStrings.EXCEPTION, self, commonStrings.TOSTRING, e)
         end

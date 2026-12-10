@@ -42,7 +42,7 @@ local function java_instanceof(object, class)
     while metatable do
         if metatable == class then return true end
         local parent = getmetatable(metatable)
-        metatable = parent and parent.__index
+        metatable = parent and java_real(parent.__index)
     end
     return false
 end
@@ -100,7 +100,7 @@ function GameFeatureItemCommandListener:commandAction(command, item)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             local commonStrings = CommonStrings.getInstance()
             self.logUtil:put(commonStrings.EXCEPTION, self, MidletStrings.getInstance().COMMAND_ACTION, e)
         end

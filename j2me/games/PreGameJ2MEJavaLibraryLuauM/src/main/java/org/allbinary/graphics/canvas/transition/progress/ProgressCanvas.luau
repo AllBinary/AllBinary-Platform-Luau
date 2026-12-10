@@ -97,6 +97,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -213,7 +215,7 @@ end
 
 function ProgressCanvas:updateMeasurement(graphics)
         local font = graphics:getFont()
-        self.gauge:setHeight(font:getHeight() + 2)
+        self.gauge:setHeight(JR.add(font:getHeight(), 2))
         self.myFontProcessor = MyFontProcessor.getInstance()
 end
 java_overload(ProgressCanvas, "updateMeasurement", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "Graphics")) end)
@@ -317,7 +319,7 @@ java_overload(ProgressCanvas, "endIfPaintedSinceStart", 0)
 
 function ProgressCanvas:addEarlyPortion(value, text, index)
         self:setText(tostring(StringMaker.new():append(text):append(tostring(SmallIntegerSingletonFactory.getInstance():getAt(index)))))
-        self.gauge:setValue(self.gauge:getValue() + self:getMaxValue() / (value + 0.0))
+        self.gauge:setValue(JR.add(self.gauge:getValue(), self:getMaxValue() / (value + 0.0)))
 end
 java_overload(ProgressCanvas, "addEarlyPortion", 3, function(java_a1, java_a2, java_a3) return true and type(java_a1) == "number" and (java_a2 == nil or type(java_a2) == "string") and type(java_a3) == "number" end)
 
@@ -325,7 +327,7 @@ java_overload(ProgressCanvas, "addEarlyPortion", 3, function(java_a1, java_a2, j
 function ProgressCanvas:addPortion(value, text, index)
         self:setText(tostring(StringMaker.new():append(text):append(tostring(SmallIntegerSingletonFactory.getInstance():getAt(index)))))
         PreLogUtil.put(self.text, self, self.ADD_PORTION)
-        self.gauge:setValue(self.gauge:getValue() + self:getMaxValue() / (value + 0.0))
+        self.gauge:setValue(JR.add(self.gauge:getValue(), self:getMaxValue() / (value + 0.0)))
 end
 java_overload(ProgressCanvas, "addPortion", 3, function(java_a1, java_a2, java_a3) return true and type(java_a1) == "number" and (java_a2 == nil or type(java_a2) == "string") and type(java_a3) == "number" end)
 
@@ -335,7 +337,7 @@ function ProgressCanvas:addNormalPortion(value, text)
             PreLogUtil.put(text, self, self.ADD_PORTION)
         end
         self:setText(text)
-        self.gauge:setValue(self.gauge:getValue() + self:getMaxValue() / (value + 0.0))
+        self.gauge:setValue(JR.add(self.gauge:getValue(), self:getMaxValue() / (value + 0.0)))
 end
 java_overload(ProgressCanvas, "addNormalPortion", 2, function(java_a1, java_a2) return true and type(java_a1) == "number" and (java_a2 == nil or type(java_a2) == "string") end)
 

@@ -134,14 +134,14 @@ end
 
 function OpenGLUtil:onSurfaceCreated_j1(gl)
         local try_ok, try_error, try_value = pcall(function()
-            if not self.created then
+            if not (self.created) then
                 self.created = true
                 PreLogUtil.put(tostring(CommonLabels.getInstance().START_LABEL) .. tostring(OpenGLCapabilities.getInstance()), self, self.renderStrings.ON_SURFACE_CREATED)
             end
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.renderStrings.ON_SURFACE_CREATED, e)
         end
 end
@@ -154,7 +154,7 @@ function OpenGLUtil:onSurfaceCreated_j2(gl, loadTextures)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.renderStrings.ON_SURFACE_CREATED, e)
         end
 end
@@ -169,7 +169,7 @@ OpenGLUtil.onSurfaceCreated__jdispatcher = OpenGLUtil.onSurfaceCreated
 
 -- throws Exception
 function OpenGLUtil:onSurfaceChanged(gl, graphics)
-        if not self.surfaceCreatedAndInitialized then
+        if not (self.surfaceCreatedAndInitialized) then
             graphics:init()
             self.surfaceCreatedAndInitialized = true
         end
@@ -203,7 +203,7 @@ end
 
 function OpenGLUtil:addRunnable(runnable)
         do -- synchronized (self.lockObject)
-            if not self.runnableList:contains(runnable) then
+            if not (self.runnableList:contains(runnable)) then
                 self.runnableList:add(runnable)
                 self.displayInfoSingleton:add(self.canvasStrings.SCALED_IMAGES)
             end

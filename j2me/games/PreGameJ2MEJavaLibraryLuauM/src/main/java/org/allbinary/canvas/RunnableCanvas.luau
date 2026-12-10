@@ -90,6 +90,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -227,7 +229,7 @@ java_overload(RunnableCanvas, "setThread", 1, function(java_a1) return true and 
 
 function RunnableCanvas:setRunning(running)
         self.running = running
-        if not self.running then
+        if not (self.running) then
             self.thread = NullThread.NULL_THREAD
             do -- synchronized (self)
                 self.threadObjectUtil:notifyObject(self)
@@ -296,7 +298,7 @@ function RunnableCanvas:showNotify()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, "showNotify", e)
         end
 end
@@ -316,7 +318,7 @@ java_overload(RunnableCanvas, "stopWaiting", 0)
 
 -- throws Exception
 function RunnableCanvas:waitOnNotify(wait)
-        if not self.notified then
+        if not (self.notified) then
             if wait > 0 then
                 self.threadObjectUtil:waitObjectFor(self, wait)
             else
@@ -353,13 +355,13 @@ function RunnableCanvas:processLoopSleep()
         self.runnableCanvasRefreshHelper:process()
         if self:isPaused() then
             local stringMaker = StringMaker.new()
-            if self:isRunning() and not self:isSingleThread() then
+            if self:isRunning() and not (self:isSingleThread()) then
                 stringMaker:delete(0, stringMaker:length())
                 local currentTimeMillis = self.systemWrapper:currentTimeMillis()
                 self.logUtil:putF(tostring(stringMaker:append(self.START_PAUSE):appendlong(currentTimeMillis):append(self.PAUSE_SLEEP):appendlong(self.pauseWait)), self, self.PROCESS_LOOP_SLEEP)
-                while self:isPaused() and self:isRunning() and not self:isSingleThread() do
+                while self:isPaused() and self:isRunning() and not (self:isSingleThread()) do
                     self:processSleep()
-                    if not self:isPausable() then
+                    if not (self:isPausable()) then
                         stringMaker:delete(0, stringMaker:length())
                         self.logUtil:putF(tostring(stringMaker:append(self.END_PAUSE):appendlong(currentTimeMillis)), self, self.PROCESS_LOOP_SLEEP)
                         return

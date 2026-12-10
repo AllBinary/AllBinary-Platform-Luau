@@ -41,8 +41,10 @@ local ItemPaintableFactory = java_lazy("org.allbinary.graphics.form.ItemPaintabl
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -99,6 +101,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -242,9 +246,9 @@ function CommandCurrentSelectionForm:addAt(index, item)
         local width = item:getMinimumWidth()
         local height = item:getMinimumHeight()
         local adjustedBorder = 3
-        local offset = -self.halfBorder + adjustedBorder
-        local rectWidth = width + self.border - adjustedBorder
-        local rectHeight = height + self.border - adjustedBorder
+        local offset = -JR.add(self.halfBorder, adjustedBorder)
+        local rectWidth = JR.add(width, self.border) - adjustedBorder
+        local rectHeight = JR.add(height, self.border) - adjustedBorder
         if J2MEUtil.isJ2ME() or J2MEUtil.isHTML() then
             self.selectedAnimationArray[index + 1] = RectangleAdjustedAnimation.new(rectWidth, rectHeight, offset, offset, selectedButtonColor)
         else
@@ -279,9 +283,9 @@ function CommandCurrentSelectionForm:updateAt(index, item)
         local width = item:getMinimumWidth()
         local height = item:getMinimumHeight()
         local adjustedBorder = 3
-        local offset = -self.halfBorder + adjustedBorder
-        local rectWidth = width + self.border - adjustedBorder
-        local rectHeight = height + self.border - adjustedBorder
+        local offset = -JR.add(self.halfBorder, adjustedBorder)
+        local rectWidth = JR.add(width, self.border) - adjustedBorder
+        local rectHeight = JR.add(height, self.border) - adjustedBorder
         if J2MEUtil.isJ2ME() or J2MEUtil.isHTML() then
             local rectangleAdjustedAnimation = self.selectedAnimationArray[index + 1]
             rectangleAdjustedAnimation:setWidth(rectWidth)

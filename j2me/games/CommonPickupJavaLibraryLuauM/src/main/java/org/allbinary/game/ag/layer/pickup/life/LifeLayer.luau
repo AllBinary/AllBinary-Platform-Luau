@@ -78,6 +78,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -160,7 +162,7 @@ java_overload(LifeLayer, "paint", 1, function(java_a1) return true and (java_a1 
 
 
 function LifeLayer:visit(lifeInterface)
-        lifeInterface:add(1)
+        lifeInterface:add((JR.band(java_int(1) + 0x8000, 0xFFFF) - 0x8000))
 end
 java_overload(LifeLayer, "visit", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "Life")) end)
 

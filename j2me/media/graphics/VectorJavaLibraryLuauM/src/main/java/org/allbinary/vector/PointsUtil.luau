@@ -25,8 +25,10 @@ local java_lazy, java_real = JR.java_lazy, JR.java_real
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -126,8 +128,8 @@ function PointsUtil:adjustXY(points, x, y)
             newPoints[index + 1] = java_new_array(0, size2, 2)
             for index2 = 0, size2 - 1 do
                 if points[index + 1][index2 + 1][1] ~= 1000 then
-                    newPoints[index + 1][index2 + 1][1] = points[index + 1][index2 + 1][1] + x
-                    newPoints[index + 1][index2 + 1][2] = points[index + 1][index2 + 1][2] + y
+                    newPoints[index + 1][index2 + 1][1] = JR.add(points[index + 1][index2 + 1][1], x)
+                    newPoints[index + 1][index2 + 1][2] = JR.add(points[index + 1][index2 + 1][2], y)
                 else
                     newPoints[index + 1][index2 + 1][1] = 1000
                     newPoints[index + 1][index2 + 1][2] = 1000
@@ -147,8 +149,8 @@ function PointsUtil:adjust_j3(points, x, y)
         local newPoints = java_new_array(0, (points.n or #points), 2)
         for index2 = 0, (points.n or #points) - 1 do
             if points[index2 + 1][1] ~= 1000 then
-                newPoints[index2 + 1][1] = points[index2 + 1][1] + x
-                newPoints[index2 + 1][2] = points[index2 + 1][2] + y
+                newPoints[index2 + 1][1] = JR.add(points[index2 + 1][1], x)
+                newPoints[index2 + 1][2] = JR.add(points[index2 + 1][2], y)
             else
                 newPoints[index2 + 1][1] = 1000
                 newPoints[index2 + 1][2] = 1000

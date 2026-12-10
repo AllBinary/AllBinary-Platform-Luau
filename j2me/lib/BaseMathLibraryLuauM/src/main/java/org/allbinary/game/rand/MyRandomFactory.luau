@@ -49,8 +49,10 @@ end
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -114,7 +116,7 @@ end
 
 
 function MyRandomFactory:getNextInt(range)
-        local div = (require("java.lang.Integer").MAX_VALUE / range) + 1
+        local div = JR.add((java_idiv(require("java.lang.Integer").MAX_VALUE, range)), 1)
         return java_int((self.rand:nextInt() / div))
 end
 
@@ -212,7 +214,7 @@ function MyRandomFactory.main(args)
                     found = true
                 end
             end
-            if not found then
+            if not (found) then
                 error(require("java.lang.RuntimeException").new(), 0)
             end
         end

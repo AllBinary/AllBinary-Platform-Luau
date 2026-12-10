@@ -80,6 +80,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -275,7 +277,7 @@ java_overload(TitleAnimation, "paintFrameXY", 4, function(java_a1, java_a2, java
 function TitleAnimation:paintXY(graphics, ax, ay)
         local x = 0
         if self.widthP ~= require("java.lang.Integer").MIN_VALUE then
-            x = ((self.displayInfoSingleton:getLastWidth() - self.widthP) / 2)
+            x = (java_idiv((self.displayInfoSingleton:getLastWidth() - self.widthP), 2))
         end
         local deltaX = 0
         local deltaY = 0

@@ -77,13 +77,13 @@ end
 
 function PlayerQueue:add(sound)
         local try_ok, try_error, try_value = pcall(function()
-            if not self.list:contains(sound) then
+            if not (self.list:contains(sound)) then
                 self.list:add(sound)
             end
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             PreLogUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD)
         end
 end
@@ -107,7 +107,7 @@ function PlayerQueue:process()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             local resource = StringUtil.getInstance().EMPTY_STRING
             if sound ~= nil then
                 resource = sound:getResource()

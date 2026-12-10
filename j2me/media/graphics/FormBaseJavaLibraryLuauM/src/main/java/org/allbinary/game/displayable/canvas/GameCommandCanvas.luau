@@ -140,6 +140,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -242,7 +244,7 @@ function GameCommandCanvas._jinit(self, cmdListener, name, backgroundBasicColor,
             end)
             if not try_ok then
                 local e = try_error
-                if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
                 error(require("java.lang.RuntimeException").new(), 0)
             end
         end
@@ -267,7 +269,7 @@ function GameCommandCanvas:updateMeasurement(graphics)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.canvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
         end
         self.myFontProcessor = MyFontProcessor.getInstance()
@@ -320,7 +322,7 @@ java_overload(GameCommandCanvas, "createForm", 0)
 
 function GameCommandCanvas:createRectangle(size)
         local height = size * self.fontHeight
-        local startY = (self.displayInfo:getLastHeight() * 2 / 3) - height
+        local startY = (java_idiv(self.displayInfo:getLastHeight() * 2, 3)) - height
         local pointFactory = PointFactory.getInstance()
         local rectangle = Rectangle.new(pointFactory:createXY(30, startY), self.displayInfo:getLastWidth() - 30, startY)
         return rectangle
@@ -412,7 +414,7 @@ function GameCommandCanvas:addGameKeyEvent(keyCode, deviceId, repeated)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put("Key Event Error", self, self.gameInputStrings.ADD_KEY_EVENT, e)
         end
 end
@@ -432,7 +434,7 @@ function GameCommandCanvas:removeGameKeyEvent(keyCode, deviceId, repeated)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put("Key Event Error", self, self.gameInputStrings.REMOVE_KEY_EVENT, e)
         end
 end

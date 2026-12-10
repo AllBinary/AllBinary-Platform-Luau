@@ -82,7 +82,7 @@ end
 
 function AngleInfo:adjustAngle(frame)
         local newAngle = self.angleIncrementInfo:getAngleIncrement() * frame - 90
-        self:setAngle(java_int(self.frameUtil:adjustAngleToFrameAngle(newAngle)))
+        self:setAngle((JR.band(java_int(self.frameUtil:adjustAngleToFrameAngle(newAngle)) + 0x8000, 0xFFFF) - 0x8000))
 end
 
 

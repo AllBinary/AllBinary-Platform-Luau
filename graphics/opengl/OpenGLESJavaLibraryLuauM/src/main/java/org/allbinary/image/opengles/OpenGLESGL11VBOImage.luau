@@ -37,8 +37,10 @@ local OpenGLESImage = require("org.allbinary.image.opengles.OpenGLESImage")
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -95,6 +97,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -261,7 +265,7 @@ function OpenGLESGL11VBOImage:draw(gl, x, y, z)
         self.regionRectangleFloatArray[1] = (x + 0.0)
         self.regionRectangleFloatArray[8] = ((DisplayInfoSingleton.getInstance():getLastHeight() - y) + 0.0)
         self.regionRectangleFloatArray[2] = self.regionRectangleFloatArray[8] - self:getHeight()
-        self.regionRectangleFloatArray[4] = ((x + self:getWidth()) + 0.0)
+        self.regionRectangleFloatArray[4] = ((JR.add(x, self:getWidth())) + 0.0)
         self.regionRectangleFloatArray[5] = self.regionRectangleFloatArray[2]
         self.regionRectangleFloatArray[7] = (x + 0.0)
         self.regionRectangleFloatArray[10] = self.regionRectangleFloatArray[4]

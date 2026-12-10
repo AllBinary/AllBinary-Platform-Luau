@@ -103,7 +103,7 @@ function PickupBehavior:doPickup(pickupProcessorInterface)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             local commonStrings = CommonStrings.getInstance()
             self.logUtil:put(commonStrings.EXCEPTION, self, "doPickup", e)
         end
@@ -129,7 +129,7 @@ function PickupBehavior:doPickupLayer(pickupLayerInterface)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             local commonStrings = CommonStrings.getInstance()
             PreLogUtil.putOE(commonStrings.EXCEPTION, self, "doPickup", e)
         end
@@ -137,7 +137,7 @@ end
 
 
 function PickupBehavior:add(countedPickedUpLayerInterfaceFactoryInterface)
-        local partIndex = countedPickedUpLayerInterfaceFactoryInterface:getId() + self.countedIndex
+        local partIndex = JR.add(countedPickedUpLayerInterfaceFactoryInterface:getId(), self.countedIndex)
         self:addAt(countedPickedUpLayerInterfaceFactoryInterface, partIndex)
 end
 
@@ -145,7 +145,7 @@ end
 function PickupBehavior:addAt(countedPickedUpLayerInterfaceFactoryInterface, partIndex)
         local collidableDestroyableDamageableLayer = self.ownerLayerInterface
         local countedLayerInterfaceFactory = collidableDestroyableDamageableLayer:getPartInterfaceArray()[partIndex + 1]
-        countedLayerInterfaceFactory:setTotal(countedLayerInterfaceFactory:getTotal() + countedPickedUpLayerInterfaceFactoryInterface:getTotal())
+        countedLayerInterfaceFactory:setTotal(JR.add(countedLayerInterfaceFactory:getTotal(), countedPickedUpLayerInterfaceFactoryInterface:getTotal()))
 end
 
 

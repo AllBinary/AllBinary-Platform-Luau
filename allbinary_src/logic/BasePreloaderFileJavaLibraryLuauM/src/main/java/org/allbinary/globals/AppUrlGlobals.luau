@@ -73,6 +73,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -163,7 +165,7 @@ java_overload(AppUrlGlobals, "getWebappPath", 0)
 
 function AppUrlGlobals:setWebappPath(path)
         self.path = path
-        if not ("\\" == "" or string.sub(self.path, -#"\\") == "\\") or ("/" == "" or string.sub(self.path, -#"/") == "/") then
+        if not (("\\" == "" or string.sub(self.path, -#"\\") == "\\") or ("/" == "" or string.sub(self.path, -#"/") == "/")) then
             self.path = self.path .. "\\"
         end
 end

@@ -79,6 +79,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -175,7 +177,7 @@ end
 
 
 function HealthIncludingLifeBar:onHealthChange()
-        self.animationInterface:onHealthChange(((self.healthInterface:getHealth() + (self.healthInterface:getMaxHealth() * self.life:get())) * self.allbinaryLayer:getWidth()) / (self.healthInterface:getMaxHealth() + (self.healthInterface:getMaxHealth() * self.life:getStartLives())))
+        self.animationInterface:onHealthChange(((JR.add(self.healthInterface:getHealth(), (self.healthInterface:getMaxHealth() * self.life:get()))) * self.allbinaryLayer:getWidth()) / (JR.add(self.healthInterface:getMaxHealth(), (self.healthInterface:getMaxHealth() * self.life:getStartLives()))))
 end
 java_overload(HealthIncludingLifeBar, "onHealthChange", 0)
 

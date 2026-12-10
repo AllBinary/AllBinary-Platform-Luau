@@ -89,7 +89,7 @@ function AbPath.createAbPath()
         end)
         if not try_ok then
             local ex = try_error
-            if type(ex) ~= "table" then ex = require("java.lang.RuntimeException").new(tostring(ex)) end
+            if JR.valueType(ex) ~= "table" then ex = require("java.lang.RuntimeException").new(tostring(ex)) end
             error(require("java.lang.RuntimeException").new(), 0)
         end
         if try_ok and try_error == "__jreturn" then return try_value end
@@ -99,13 +99,13 @@ end
 function AbPath._jinit(self, aPath, name)
     AbPath._init_fields(self)
         local stringValidationUtil = StringValidationUtil.getInstance()
-        if not stringValidationUtil:isEmpty(aPath) then
+        if not (stringValidationUtil:isEmpty(aPath)) then
             self.schema = self:getSchema(aPath)
             self.nameP = name
             self.path = self.abPathUtil:adjustEnd(self.abPathUtil:adjust(self:getPathFromPath(aPath)))
         else
             self:init()
-            if not stringValidationUtil:isEmpty(name) then
+            if not (stringValidationUtil:isEmpty(name)) then
                 self.nameP = name
             end
         end
@@ -146,7 +146,7 @@ end
 function AbPath:getPathFromPath(aPath)
         local filePathData = FilePathData.getInstance()
         local tempPath = aPath
-        if not self:hasSchema() then
+        if not (self:hasSchema()) then
             tempPath = self.abPathUtil:adjustStart(tempPath)
         else
             local beginIndex = ((string.find(tempPath, self.commonSeps.COLON, 1, true) or 0) - 1)

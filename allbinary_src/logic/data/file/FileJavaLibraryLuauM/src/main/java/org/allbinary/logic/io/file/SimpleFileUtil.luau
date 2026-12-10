@@ -119,7 +119,7 @@ function SimpleFileUtil:loadFileAsListReturnLine(inputStream, max, byteArray1, i
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.streamUtil:close(inputStream)
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
         end

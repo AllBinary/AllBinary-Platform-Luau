@@ -97,7 +97,7 @@ function DefaultGameInitializationListener:onGameInitialized(gameInitializedEven
         local commonStrings = CommonStrings.getInstance()
         local try_ok, try_error, try_value = pcall(function()
             self.logUtil:putF(commonStrings.START, self, ON_GAME_INITIALIZED)
-            while not self.swtJOGLProcessor:isHolderCreated() do
+            while not (self.swtJOGLProcessor:isHolderCreated()) do
                 self.logUtil:putF(commonStrings.UPDATE, self, ON_GAME_INITIALIZED)
                 require("java.lang.Thread").sleep(20)
             end
@@ -110,7 +110,7 @@ function DefaultGameInitializationListener:onGameInitialized(gameInitializedEven
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(commonStrings.EXCEPTION, self, ON_GAME_INITIALIZED, e)
         end
 end

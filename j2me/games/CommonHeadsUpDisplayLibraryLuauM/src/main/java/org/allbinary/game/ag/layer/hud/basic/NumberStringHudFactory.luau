@@ -95,7 +95,7 @@ function NumberStringHudFactory:createHud()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             local logUtil = LogUtil.getInstance()
             local commonStrings = CommonStrings.getInstance()
             logUtil:put(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)

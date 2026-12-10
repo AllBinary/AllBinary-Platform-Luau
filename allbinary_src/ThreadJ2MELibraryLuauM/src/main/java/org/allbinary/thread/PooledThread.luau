@@ -81,6 +81,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -177,7 +179,7 @@ function PooledThread:run()
             end)
             if not try_ok then
                 local ex = try_error
-                if type(ex) ~= "table" then ex = require("java.lang.RuntimeException").new(tostring(ex)) end
+                if JR.valueType(ex) ~= "table" then ex = require("java.lang.RuntimeException").new(tostring(ex)) end
                 local logUtil = LogUtil.getInstance()
                 logUtil:putF(self.INTERRUPT_EXCEPTION, self, self.commonStrings.RUN)
                 break
@@ -192,7 +194,7 @@ function PooledThread:run()
             end)
             if not try_ok then
                 local e = try_error
-                if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
                 local logUtil = LogUtil.getInstance()
                 logUtil:put(tostring(StringMaker.new():append(self.commonStrings.EXCEPTION_LABEL):append(StringUtil.getInstance():toString(task2))), self, self.commonStrings.RUN, e)
             end

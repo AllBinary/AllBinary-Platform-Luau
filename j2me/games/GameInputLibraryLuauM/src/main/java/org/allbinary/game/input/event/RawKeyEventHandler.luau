@@ -94,14 +94,14 @@ end
 
 
 function RawKeyEventHandler:addListenerSingleThreaded(eventListenerInterface)
-        if not self.eventListenerInterfaceList:contains(eventListenerInterface) then
+        if not (self.eventListenerInterfaceList:contains(eventListenerInterface)) then
             self.eventListenerInterfaceList:add(eventListenerInterface)
         end
 end
 
 
 function RawKeyEventHandler:addListener(eventListenerInterface)
-        if not self.eventListenerInterfaceList:contains(eventListenerInterface) then
+        if not (self.eventListenerInterfaceList:contains(eventListenerInterface)) then
             self.eventListenerInterfaceList:add(eventListenerInterface)
         end
 end
@@ -128,7 +128,7 @@ function RawKeyEventHandler:fireEvent(keyCode, deviceId, repeated)
             end)
             if not try_ok then
                 local e = try_error
-                if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
                 local commonStrings = CommonStrings.getInstance()
                 self.logUtil:put(commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
             end
@@ -162,7 +162,7 @@ function RawKeyEventHandler:toString()
             end)
             if not try_ok then
                 local e = try_error
-                if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
                 local commonStrings = CommonStrings.getInstance()
                 self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.TOSTRING, e)
             end

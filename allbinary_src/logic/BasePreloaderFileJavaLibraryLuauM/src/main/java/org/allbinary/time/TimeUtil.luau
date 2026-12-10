@@ -83,12 +83,12 @@ end
 
 
 function TimeUtil:setExpirationCalendar(calendar, yearsString, monthsString, daysString, hoursString, minutesString, secondsString)
-        local year = calendar:get(Calendar.YEAR) + require("allbinary_java").number_value(yearsString, "intValue")
-        local month = calendar:get(Calendar.MONTH) + require("allbinary_java").number_value(monthsString, "intValue")
-        local day = calendar:get(Calendar.DAY_OF_MONTH) + require("allbinary_java").number_value(daysString, "intValue")
-        local hour = calendar:get(Calendar.HOUR) + require("allbinary_java").number_value(hoursString, "intValue")
-        local minute = calendar:get(Calendar.MINUTE) + require("allbinary_java").number_value(minutesString, "intValue")
-        local second = calendar:get(Calendar.SECOND) + require("allbinary_java").number_value(secondsString, "intValue")
+        local year = JR.add(calendar:get(Calendar.YEAR), require("allbinary_java").number_value(yearsString, "intValue"))
+        local month = JR.add(calendar:get(Calendar.MONTH), require("allbinary_java").number_value(monthsString, "intValue"))
+        local day = JR.add(calendar:get(Calendar.DAY_OF_MONTH), require("allbinary_java").number_value(daysString, "intValue"))
+        local hour = JR.add(calendar:get(Calendar.HOUR), require("allbinary_java").number_value(hoursString, "intValue"))
+        local minute = JR.add(calendar:get(Calendar.MINUTE), require("allbinary_java").number_value(minutesString, "intValue"))
+        local second = JR.add(calendar:get(Calendar.SECOND), require("allbinary_java").number_value(secondsString, "intValue"))
         calendar:set(year, month, day, hour, minute, second)
 end
 

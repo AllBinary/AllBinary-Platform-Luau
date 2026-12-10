@@ -87,6 +87,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -207,7 +209,7 @@ function HealthBarAnimation:getY()
         if self.location == basicHudFactory.TOPLEFT then
             return self.allbinaryLayer:getViewPosition():getY() - 4
         elseif self.location == basicHudFactory.BOTTOMLEFT then
-            return self.allbinaryLayer:getViewPosition():getY2() + 4
+            return JR.add(self.allbinaryLayer:getViewPosition():getY2(), 4)
         end
         return -1
 end

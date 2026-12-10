@@ -87,7 +87,7 @@ function MyFormUtil:updateMeasurement(graphics)
         local width = MyFontProcessor.defaultStringWidth(font, TOTAL_CHAR_WIDTH)
         local pointFactory = PointFactory.getInstance()
         if displayInfo:getLastHeight() < 320 then
-            self.popupMenuRectangle = Rectangle.new(pointFactory:createXY(0, 25), width, (font:getHeight() * 4) + 2)
+            self.popupMenuRectangle = Rectangle.new(pointFactory:createXY(0, 25), width, JR.add((font:getHeight() * 4), 2))
         else
             self.popupMenuRectangle = Rectangle.new(pointFactory:createXY(0, displayInfo:getLastHalfHeight() - 70), width, (font:getHeight() * 5))
         end

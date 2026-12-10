@@ -118,7 +118,7 @@ function CompleteMotionGestureInputToGameMotionGestureInput:init()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.INIT, e)
         end
 end

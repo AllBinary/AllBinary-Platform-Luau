@@ -76,6 +76,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -168,7 +170,7 @@ function AllMotionRecognizer:processStartMotionEvent(x, y, deviceId, modifiers)
         if self.touchButtonRecognizer:pressTouchButtonInput(x, y, deviceId) then
             self.touchButtonProcessing = true
         end
-        if not self.touchButtonProcessing then
+        if not (self.touchButtonProcessing) then
             local point = AllMotionRecognizer.pointCircularPool:getNextInstance()
             point:setX(x)
             point:setY(y)
@@ -182,7 +184,7 @@ java_overload(AllMotionRecognizer, "processStartMotionEvent", 4, function(java_a
 function AllMotionRecognizer:processEndMotionEvent(x, y, deviceId, modifiers)
         if self.touchButtonRecognizer:releaseTouchButtonInput(x, y, deviceId) then
         end
-        if not self.touchButtonProcessing then
+        if not (self.touchButtonProcessing) then
             local point = AllMotionRecognizer.pointCircularPool:getNextInstance()
             point:setX(x)
             point:setY(y)
@@ -200,7 +202,7 @@ function AllMotionRecognizer:processDraggedMotionEvent(x, y, deviceId, modifiers
         if self.touchButtonProcessing then
             self.touchButtonRecognizer:pressTouchButtonInput(x, y, deviceId)
         end
-        if not self.touchButtonProcessing then
+        if not (self.touchButtonProcessing) then
             local point = AllMotionRecognizer.pointCircularPool:getNextInstance()
             point:setX(x)
             point:setY(y)

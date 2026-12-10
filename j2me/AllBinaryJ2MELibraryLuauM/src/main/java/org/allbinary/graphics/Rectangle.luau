@@ -83,12 +83,12 @@ end
 
 
 function Rectangle:getMaxX()
-        return self.point:getX() + self.width
+        return JR.add(self.point:getX(), self.width)
 end
 
 
 function Rectangle:getMaxY()
-        return self.point:getY() + self.height
+        return JR.add(self.point:getY(), self.height)
 end
 
 

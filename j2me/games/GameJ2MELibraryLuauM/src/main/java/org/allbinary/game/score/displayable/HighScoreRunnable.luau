@@ -77,6 +77,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -162,8 +164,8 @@ function HighScoreRunnable:run()
         local highScoresCanvas = self.highScoresCanvas
         local try_ok, try_error, try_value = pcall(function()
             local isHTML = J2MEUtil.isHTML()
-            if not isHTML then
-                while not highScoresCanvas.hasPainted do
+            if not (isHTML) then
+                while not (highScoresCanvas.hasPainted) do
                 end
                 highScoresCanvas.hasPainted = false
             end
@@ -172,8 +174,8 @@ function HighScoreRunnable:run()
             local currentTimeMillis = systemWrapper:currentTimeMillis()
             logUtil:putF(tostring(stringMaker:append("HighScoresCanvas - Request repaint to be sure: "):appendlong(currentTimeMillis)), self, commonStrings.RUN)
             highScoresCanvas.repaintBehavior:onChangeRepaint(highScoresCanvas)
-            if not isHTML then
-                while not highScoresCanvas.hasPainted do
+            if not (isHTML) then
+                while not (highScoresCanvas.hasPainted) do
                 end
             end
             stringMaker:delete(0, stringMaker:length())
@@ -182,7 +184,7 @@ function HighScoreRunnable:run()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             logUtil:put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
         end
 end

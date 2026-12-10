@@ -77,6 +77,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -163,19 +165,19 @@ function StopAtEdgeAI:processAI(allBinaryLayerManager)
         local width = ownerLayerInterface:getWidth()
         local height = ownerLayerInterface:getHeight()
         local displayInfo = DisplayInfoSingleton.getInstance()
-        if x2 + velocityProperties:getVelocityXBasicDecimalP():getScaled() > displayInfo:getLastWidth() then
+        if JR.add(x2, velocityProperties:getVelocityXBasicDecimalP():getScaled()) > displayInfo:getLastWidth() then
             ownerLayerInterface:setPosition(displayInfo:getLastWidth() - width, y, ownerLayerInterface:getZP())
             velocityProperties:getVelocityYBasicDecimalP():setint(0)
         end
-        if y2 + velocityProperties:getVelocityYBasicDecimalP():getScaled() > displayInfo:getLastHeight() then
+        if JR.add(y2, velocityProperties:getVelocityYBasicDecimalP():getScaled()) > displayInfo:getLastHeight() then
             ownerLayerInterface:setPosition(x, displayInfo:getLastHeight() - height, ownerLayerInterface:getZP())
             velocityProperties:getVelocityXBasicDecimalP():setint(0)
         end
-        if x + velocityProperties:getVelocityXBasicDecimalP():getScaled() < 0 then
+        if JR.add(x, velocityProperties:getVelocityXBasicDecimalP():getScaled()) < 0 then
             ownerLayerInterface:setPosition(0, y, ownerLayerInterface:getZP())
             velocityProperties:getVelocityYBasicDecimalP():setint(0)
         end
-        if y + velocityProperties:getVelocityYBasicDecimalP():getScaled() < 0 then
+        if JR.add(y, velocityProperties:getVelocityYBasicDecimalP():getScaled()) < 0 then
             ownerLayerInterface:setPosition(x, 0, ownerLayerInterface:getZP())
             velocityProperties:getVelocityXBasicDecimalP():setint(0)
         end

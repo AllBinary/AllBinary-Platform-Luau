@@ -86,6 +86,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -259,7 +261,7 @@ java_overload(GroupLayerManagerListener, "isIdInList", 2, function(java_a1, java
 function GroupLayerManagerListener:areAllOtherGroupsLessThan(excludeGroupList, maxSize)
         local size = self.list:size()
         for index = size - 1, 0, -1 do
-            if not self:isIdInList(index, excludeGroupList) then
+            if not (self:isIdInList(index, excludeGroupList)) then
                 local groupSize = self:getGroupSizeById(index)
                 if groupSize >= maxSize then
                     return false
@@ -298,7 +300,7 @@ function GroupLayerManagerListener:onCreateLayerManagerEvent(layerManagerEvent)
             if groupList == nil then
                 self.logUtil:putF(tostring(StringMaker.new():append("id: "):appendint(id)), self, "onCreateLayerManagerEvent")
             end
-            if not groupList:contains(layerInterface) then
+            if not (groupList:contains(layerInterface)) then
                 groupList:add(layerInterface)
             else
             end

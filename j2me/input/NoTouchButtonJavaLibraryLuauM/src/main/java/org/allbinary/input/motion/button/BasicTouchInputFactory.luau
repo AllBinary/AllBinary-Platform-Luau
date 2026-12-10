@@ -90,7 +90,7 @@ end
 
 
 function BasicTouchInputFactory:init(inputToGameKeyMapping)
-        if not self.initialized then
+        if not (self.initialized) then
             self.initialized = true
             self.list:add(self.UP)
             self.list:add(self.LEFT)

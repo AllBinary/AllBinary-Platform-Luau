@@ -106,7 +106,7 @@ end
 
 
 function BasicDecimal:add(bigDecimal)
-        self.units = self.units + bigDecimal:getUnscaled()
+        self.units = JR.add(self.units, bigDecimal:getUnscaled())
         self:updateScaled()
 end
 
@@ -160,7 +160,7 @@ end
 
 
 function BasicDecimal:divide(bigDecimal)
-        self.units = self.units / bigDecimal:getUnscaled()
+        self.units = java_idiv(self.units, bigDecimal:getUnscaled())
         self:updateScaled()
 end
 

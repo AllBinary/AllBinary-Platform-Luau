@@ -71,6 +71,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -174,19 +176,19 @@ java_overload(ViewPosition, "getZ", 0)
 
 
 function ViewPosition:getX2()
-        return self:getX() + self.allbinaryLayer:getWidth()
+        return JR.add(self:getX(), self.allbinaryLayer:getWidth())
 end
 java_overload(ViewPosition, "getX2", 0)
 
 
 function ViewPosition:getY2()
-        return self:getY() + self.allbinaryLayer:getHeight()
+        return JR.add(self:getY(), self.allbinaryLayer:getHeight())
 end
 java_overload(ViewPosition, "getY2", 0)
 
 
 function ViewPosition:getZ2()
-        return java_int((self:getZ() + self.allbinaryLayer:getDepth()))
+        return java_int((JR.add(self:getZ(), self.allbinaryLayer:getDepth())))
 end
 java_overload(ViewPosition, "getZ2", 0)
 

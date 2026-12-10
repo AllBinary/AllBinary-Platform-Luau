@@ -177,6 +177,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -340,7 +342,7 @@ function StartCanvas:onDisplayChangeEvent(displayChangeEvent)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.canvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
         end
 end
@@ -358,7 +360,7 @@ function StartCanvas:getCustomCommands()
             local inApplicationPurchaseFactory = InApplicationPurchaseFactory.getInstance()
             if inApplicationPurchaseFactory:isEnabled() then
                 local list = LockableFeatureFactory.getInstance():getList()
-                if list:size() > 0 and not inApplicationPurchaseFactory:isPurchased(list:get(0)) then
+                if list:size() > 0 and not (inApplicationPurchaseFactory:isPurchased(list:get(0))) then
                     commandList:add(gameCommandsFactory.BUY_COMMAND)
                 end
             end
@@ -367,7 +369,7 @@ function StartCanvas:getCustomCommands()
                 local isOverScan = OperatingSystemFactory.getInstance():getOperatingSystemInstance():isOverScan()
                 if SWTUtil.isSWT then
                     commandList:add(GameInputMappingCanvas.DISPLAY)
-                elseif not isOverScan then
+                elseif not (isOverScan) then
                     commandList:add(gameCommandsFactory.DISPLAY_OPTIONS)
                     commandList:add(gameCommandsFactory.DISPLAY_LOAD_FORM)
                     commandList:add(GameInputMappingCanvas.DISPLAY)
@@ -375,7 +377,7 @@ function StartCanvas:getCustomCommands()
             end)
             if not try_ok then
                 local e = try_error
-                if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             end
             commandList:add(gameCommandsFactory.DISPLAY_ABOUT)
             local commandArray = commandList:toArray()
@@ -495,7 +497,7 @@ function StartCanvas:addGameKeyEvent(keyCode, repeated)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put("Key Event Error", self, self.gameInputStrings.ADD_KEY_EVENT, e)
         end
 end
@@ -514,7 +516,7 @@ function StartCanvas:removeGameKeyEvent(keyCode, repeated)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put("Key Event Error", self, self.gameInputStrings.REMOVE_KEY_EVENT, e)
         end
 end
@@ -609,7 +611,7 @@ function StartCanvas:demoStateChange()
         if newState > 2 then
             newState = 0
         elseif newState == 2 then
-            if not self.highScoresHelper:isAnyHighScores() then
+            if not (self.highScoresHelper:isAnyHighScores()) then
                 newState = 0
             else
                 local highScores = self.highScoresHelper:getNextHighScores()
@@ -746,7 +748,7 @@ function StartCanvas:run()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
         end
         self.logUtil:putF(self.commonStrings.END_RUNNABLE, self, self.commonStrings.RUN)
@@ -757,7 +759,7 @@ java_overload(StartCanvas, "run", 0)
 function StartCanvas:setRunning(running)
         java_super(RunnableCanvas, "setRunning", 1)(self, running)
         local try_ok, try_error, try_value = pcall(function()
-            if (self.features:isDefault(self.openGLFeatureFactory.OPENGL) or J2MEUtil.isHTML()) and not running then
+            if (self.features:isDefault(self.openGLFeatureFactory.OPENGL) or J2MEUtil.isHTML()) and not (running) then
                 local currentDisplayableFactory = CurrentDisplayableFactory.getInstance()
                 currentDisplayableFactory:clearRunnable()
                 self:end_()
@@ -765,7 +767,7 @@ function StartCanvas:setRunning(running)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.SET_RUNNING, e)
         end
 end

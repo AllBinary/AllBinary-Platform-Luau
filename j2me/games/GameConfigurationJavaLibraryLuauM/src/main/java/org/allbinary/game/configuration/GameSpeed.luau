@@ -58,7 +58,7 @@ end
 
 function GameSpeed:getSpeed()
         local speedGameConfiguration = GameConfigurationCentral.getInstance().SPEED
-        return (require("allbinary_java").number_value(speedGameConfiguration:getMaxValue(), "intValue") - require("allbinary_java").number_value(speedGameConfiguration:getValue(), "intValue") + 1)
+        return (JR.add(require("allbinary_java").number_value(speedGameConfiguration:getMaxValue(), "intValue") - require("allbinary_java").number_value(speedGameConfiguration:getValue(), "intValue"), 1))
 end
 
 

@@ -77,6 +77,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -155,7 +157,7 @@ setmetatable(VectorRotationAnimation, {__index = VectorBaseRotationAnimation})
 
 
 function VectorRotationAnimation._jinit(self, currentPoints, basicColor, animationBehavior)
-    java_super_init(VectorBaseRotationAnimation, self, AngleInfo.getInstance(java_int((AngleFactory.getInstance().TOTAL_ANGLE / (currentPoints.n or #currentPoints)))), currentPoints, basicColor, animationBehavior)
+    java_super_init(VectorBaseRotationAnimation, self, AngleInfo.getInstance((JR.band(java_int((AngleFactory.getInstance().TOTAL_ANGLE / (currentPoints.n or #currentPoints))) + 0x8000, 0xFFFF) - 0x8000)), currentPoints, basicColor, animationBehavior)
         -- super(...) made self above
         self.angleInfo:adjustAngle(self:getFrame())
     return self

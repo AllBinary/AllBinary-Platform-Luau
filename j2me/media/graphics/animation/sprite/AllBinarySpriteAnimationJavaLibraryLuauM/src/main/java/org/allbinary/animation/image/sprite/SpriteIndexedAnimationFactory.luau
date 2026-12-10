@@ -83,6 +83,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -190,7 +192,7 @@ function SpriteIndexedAnimationFactory:initHWH()
         self.animationFactoryInitializationVisitor.dx = -JR.arshift(self.animationFactoryInitializationVisitor.width, 2)
         self.animationFactoryInitializationVisitor.dy = -JR.arshift(self.animationFactoryInitializationVisitor.height, 2)
         if AndroidUtil.isAndroid() then
-            self.animationFactoryInitializationVisitor.dx = self.animationFactoryInitializationVisitor.dx + (3)
+            self.animationFactoryInitializationVisitor.dx = JR.add(self.animationFactoryInitializationVisitor.dx, (3))
         end
 end
 java_overload(SpriteIndexedAnimationFactory, "initHWH", 0)

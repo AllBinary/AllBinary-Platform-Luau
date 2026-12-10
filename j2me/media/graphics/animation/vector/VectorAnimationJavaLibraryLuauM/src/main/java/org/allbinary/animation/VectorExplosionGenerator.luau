@@ -48,8 +48,10 @@ end
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -198,14 +200,14 @@ function VectorExplosionGenerator:getInstanceStartFrame(points, howMuch, type, s
                 pointsBasicArrayList:add(pointBasicArrayList)
                 frameIndex = frameIndex + 1
             end
-            if not startFrame then
+            if not (startFrame) then
                 pointsBasicArrayList:removeAt(0)
             end
             do return "__jreturn", pointsBasicArrayList end
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             error(e, 0)
         end
         if try_ok and try_error == "__jreturn" then return try_value end

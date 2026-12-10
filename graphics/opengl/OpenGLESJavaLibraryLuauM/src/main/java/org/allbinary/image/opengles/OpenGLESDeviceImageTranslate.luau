@@ -72,6 +72,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -151,7 +153,7 @@ end
 
 
 function OpenGLESDeviceImageTranslate:translate(gl, openGLESImage, x, y)
-        openGLESImage.imageProcessor:translate(gl, self.translateX + (openGLESImage.openGLESImageProperties.scaleX * x), self.translateY + (openGLESImage.openGLESImageProperties.scaleY * y))
+        openGLESImage.imageProcessor:translate(gl, JR.add(self.translateX, (openGLESImage.openGLESImageProperties.scaleX * x)), JR.add(self.translateY, (openGLESImage.openGLESImageProperties.scaleY * y)))
 end
 java_overload(OpenGLESDeviceImageTranslate, "translate", 4, function(java_a1, java_a2, java_a3, java_a4) return true and (java_a1 == nil or java_is(java_a1, "GL10")) and (java_a2 == nil or java_is(java_a2, "OpenGLESImage")) and type(java_a3) == "number" and type(java_a4) == "number" end)
 

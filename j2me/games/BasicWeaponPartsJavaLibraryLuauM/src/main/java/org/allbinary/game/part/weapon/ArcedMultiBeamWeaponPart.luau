@@ -80,6 +80,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -165,8 +167,8 @@ end
 
 -- throws Exception
 function ArcedMultiBeamWeaponPart:processScore(allbinaryLayerManager, angle, otherAngle, weaponProperties, scoreableInterface)
-        local increment = (java_idiv((self.total - 1), self.TOTAL_ANGLE))
-        local minAngle = (angle - (JR.arshift((increment * self.total), 1)))
+        local increment = (JR.band(java_int((java_idiv((self.total - 1), self.TOTAL_ANGLE))) + 0x8000, 0xFFFF) - 0x8000)
+        local minAngle = (JR.band(java_int((angle - (JR.arshift((increment * self.total), 1)))) + 0x8000, 0xFFFF) - 0x8000)
         local next = 0
         local weaponLayer = nil
         for index = 0, self.total - 1 do

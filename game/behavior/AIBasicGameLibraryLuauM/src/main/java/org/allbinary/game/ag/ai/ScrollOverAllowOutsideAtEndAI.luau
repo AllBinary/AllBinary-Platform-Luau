@@ -75,6 +75,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -164,10 +166,10 @@ function ScrollOverAllowOutsideAtEndAI:processAI(allBinaryLayerManager)
             ownerLayerInterface:setPosition(x, -height, ownerLayerInterface:getZP())
         end
         if x < -width then
-            ownerLayerInterface:setPosition(displayInfo:getLastWidth() + width, y, ownerLayerInterface:getZP())
+            ownerLayerInterface:setPosition(JR.add(displayInfo:getLastWidth(), width), y, ownerLayerInterface:getZP())
         end
         if y < -height then
-            ownerLayerInterface:setPosition(x, displayInfo:getLastHeight() + height, ownerLayerInterface:getZP())
+            ownerLayerInterface:setPosition(x, JR.add(displayInfo:getLastHeight(), height), ownerLayerInterface:getZP())
         end
 end
 java_overload(ScrollOverAllowOutsideAtEndAI, "processAI", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "AllBinaryLayerManager")) end)

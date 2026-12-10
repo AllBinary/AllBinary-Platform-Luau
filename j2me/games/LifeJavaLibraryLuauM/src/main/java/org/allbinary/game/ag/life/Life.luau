@@ -72,11 +72,11 @@ end
 
 function Life.createLife()
         local try_ok, try_error, try_value = pcall(function()
-            do return "__jreturn", Life.new(0, 0) end
+            do return "__jreturn", Life.new((JR.band(java_int(0) + 0x8000, 0xFFFF) - 0x8000), (JR.band(java_int(0) + 0x8000, 0xFFFF) - 0x8000)) end
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             error(require("java.lang.RuntimeException").new(), 0)
         end
         if try_ok and try_error == "__jreturn" then return try_value end
@@ -117,9 +117,9 @@ end
 
 
 function Life:add(lives)
-        if not self:reachedLimit() then
+        if not (self:reachedLimit()) then
             if self.lives + lives <= self:getMaxlives() then
-                self.lives = (self.lives + lives)
+                self.lives = (JR.band(java_int((self.lives + lives)) + 0x8000, 0xFFFF) - 0x8000)
             else
                 self.lives = self:getMaxlives()
             end
@@ -151,9 +151,9 @@ end
 
 
 function Life:deaths(lives)
-        if not self:reachedLimit() then
+        if not (self:reachedLimit()) then
             if self.lives - lives >= 0 then
-                self.lives = (self.lives - lives)
+                self.lives = (JR.band(java_int((self.lives - lives)) + 0x8000, 0xFFFF) - 0x8000)
             else
                 self.lives = 0
             end

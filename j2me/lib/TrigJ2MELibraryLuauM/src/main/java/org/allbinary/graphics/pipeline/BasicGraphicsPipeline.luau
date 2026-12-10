@@ -89,7 +89,7 @@ function BasicGraphicsPipeline:translate(x, y)
         for index = 0, size - 1 do
             secondPoint = self.pointBasicArrayList.objectArray[index + 1]
             if secondPoint:getX() ~= 1000 then
-                newBasicArrayList:add(pointFactory:createXY(secondPoint:getX() + x, secondPoint:getY() + y))
+                newBasicArrayList:add(pointFactory:createXY(JR.add(secondPoint:getX(), x), JR.add(secondPoint:getY(), y)))
             else
                 newBasicArrayList:add(secondPoint)
             end
@@ -123,7 +123,7 @@ function BasicGraphicsPipeline:rotate(angle)
                 cos = self.noDecimalTrigTable:cos(angle)
                 y = secondPoint:getY() * sin
                 secondX = (secondPoint:getX() * cos) - y
-                secondY = (secondPoint:getX() * sin) + (secondPoint:getY() * cos)
+                secondY = JR.add((secondPoint:getX() * sin), (secondPoint:getY() * cos))
                 point = pointFactory:createXY(java_idiv(secondX, 10000), java_idiv(secondY, 10000))
                 newBasicArrayList:add(point)
             else
@@ -150,7 +150,7 @@ function BasicGraphicsPipeline:mirror(width)
                 if secondPoint:getX() > halfWidth then
                     newX = halfWidth - (secondPoint:getX() - halfWidth)
                 else
-                    newX = halfWidth + (halfWidth - secondPoint:getX())
+                    newX = JR.add(halfWidth, (halfWidth - secondPoint:getX()))
                 end
                 point = pointFactory:createXY(newX, secondPoint:getY())
                 newBasicArrayList:add(point)

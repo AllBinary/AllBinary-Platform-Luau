@@ -114,7 +114,7 @@ end
 function BaseGameStatistics:getRefreshRate()
         local elapsed = self.timeDelayHelper:getElapsed(self.gameTickTimeDelayHelper.startTime)
         if elapsed > 1 then
-            local time = (java_idiv(self.totalRefreshes, (JR.arshift(elapsed, self.DEFAULT_SCALE_FACTOR))))
+            local time = (JR.band(java_int((java_idiv(self.totalRefreshes, (JR.arshift(elapsed, self.DEFAULT_SCALE_FACTOR))))) + 0x8000, 0xFFFF) - 0x8000)
             return time
         else
             return 0

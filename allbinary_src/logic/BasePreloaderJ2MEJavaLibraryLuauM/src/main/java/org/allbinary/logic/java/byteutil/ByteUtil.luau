@@ -25,8 +25,10 @@ local java_lazy, java_real = JR.java_lazy, JR.java_real
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -83,7 +85,7 @@ function ByteUtil:xor(array, mask)
         local currentByte = 0
         while index < size do
             currentByte = array[index + 1]
-            bytes[index + 1] = (JR.bxor(currentByte, mask))
+            bytes[index + 1] = (JR.band(java_int((JR.bxor(currentByte, mask))) + 0x80, 0xFF) - 0x80)
             index = index + 1
         end
         return bytes
@@ -95,7 +97,7 @@ function ByteUtil:not_(array)
         local size = (array.n or #array)
         local index = 0
         while index < size do
-            bytes[index + 1] = JR.bnot(array[index + 1])
+            bytes[index + 1] = (JR.band(java_int(JR.bnot(array[index + 1])) + 0x80, 0xFF) - 0x80)
             index = index + 1
         end
         return bytes
@@ -126,7 +128,7 @@ function ByteUtil:xorByte(array, index)
             mask = 64
         end
         if index == 7 then
-            mask = -127
+            mask = (JR.band(java_int(-127) + 0x80, 0xFF) - 0x80)
         end
         return self:xor(array, mask)
 end

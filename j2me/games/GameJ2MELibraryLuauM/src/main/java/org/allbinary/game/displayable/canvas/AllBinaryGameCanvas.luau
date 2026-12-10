@@ -204,7 +204,7 @@ local function java_instanceof(object, class)
     while metatable do
         if metatable == class then return true end
         local parent = getmetatable(metatable)
-        metatable = parent and parent.__index
+        metatable = parent and java_real(parent.__index)
     end
     return false
 end
@@ -255,6 +255,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -467,7 +469,7 @@ function AllBinaryGameCanvas:updateMeasurement(graphics)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.canvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
         end
 end
@@ -504,7 +506,7 @@ function AllBinaryGameCanvas:onDisplayChangeEvent(displayChangeEvent)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.canvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
         end
 end
@@ -528,7 +530,7 @@ java_overload(AllBinaryGameCanvas, "updateMenuFromEvent", 1, function(java_a1) r
 function AllBinaryGameCanvas:processSleep()
         java_super(RunnableCanvas, "processSleep", 0)(self)
         if AllBinaryMediaManager.update() then
-            if not self.primaryPlayerQueue:process() then
+            if not (self.primaryPlayerQueue:process()) then
                 self.secondaryPlayerQueue:process()
             end
         end
@@ -560,7 +562,7 @@ function AllBinaryGameCanvas:initMenu()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, "initMenu", e)
         end
 end
@@ -598,7 +600,7 @@ function AllBinaryGameCanvas:updateMenu()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, "initMenu", e)
         end
 end
@@ -743,7 +745,7 @@ function AllBinaryGameCanvas:init(gameLayerManager, buffered)
         self.gameStateTimeHelper:setStartTimeTNT()
         self:setHighScoreSubmitted(false)
         self:setLayerManager(gameLayerManager)
-        if not buffered then
+        if not (buffered) then
             local BUFF_MESSAGE = "XXX Not Buffering Causes Concurrency Issues XXX"
             self.logUtil:putF(BUFF_MESSAGE, self, self.commonStrings.CONSTRUCTOR)
         else
@@ -900,7 +902,7 @@ function AllBinaryGameCanvas:addCommands()
         local isOverScan = OperatingSystemFactory.getInstance():getOperatingSystemInstance():isOverScan()
         if J2MEUtil.isHTML() then
         elseif SWTUtil.isSWT then
-        elseif not isOverScan then
+        elseif not (isOverScan) then
             if TouchScreenFactory.getInstance():isTouch() and InGameFeatures.new():isAny() then
                 self:addCommand(InGameOptionsForm.DISPLAY)
             end
@@ -930,7 +932,7 @@ function AllBinaryGameCanvas:itemStateChanged(item)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, "itemStateChanged", e)
         end
 end
@@ -1157,11 +1159,11 @@ function AllBinaryGameCanvas:buildGame(portion)
         progressCanvas:addNormalPortion(portion, "Finishing..")
         self:updateColor()
         self:getStartIntermissionPaintable():update()
-        if not self:isRunningInAnotherThread() then
+        if not (self:isRunningInAnotherThread()) then
             return
         end
         progressCanvas:addNormalPortion(portion, "Finishing...")
-        if self:isMainCanvas() or not self:isInitialized() then
+        if self:isMainCanvas() or not (self:isInitialized()) then
             if features:isFeature(MainFeatureFactory.getInstance().LOAD_ONDEMAND) then
                 if self:getCustomCommandListener() ~= nil then
                     progressCanvas:end_()
@@ -1381,7 +1383,7 @@ java_overload(AllBinaryGameCanvas, "threadInit", 0)
 function AllBinaryGameCanvas:processGame()
         java_super(RunnableCanvas, "process", 0)(self)
         if AllBinaryMediaManager.update() then
-            if not self.primaryPlayerQueue:process() then
+            if not (self.primaryPlayerQueue:process()) then
                 self.secondaryPlayerQueue:process()
             end
         end
@@ -1442,7 +1444,7 @@ function AllBinaryGameCanvas:run()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
         end
 end
@@ -1508,7 +1510,7 @@ function AllBinaryGameCanvas:setRunning(running)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.SET_RUNNING, e)
         end
 end

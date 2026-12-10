@@ -138,7 +138,7 @@ local function java_instanceof(object, class)
     while metatable do
         if metatable == class then return true end
         local parent = getmetatable(metatable)
-        metatable = parent and parent.__index
+        metatable = parent and java_real(parent.__index)
     end
     return false
 end
@@ -189,6 +189,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -413,7 +415,7 @@ function GameMidlet:destroyApp(unconditional)
             PreLogUtil.put(tostring(GameStatisticsFactory.getInstance()), self, METHOD_NAME)
             local gameAdState = self.gameAdStateFactory:getCurrentInstance()
             gameAdState:getAdvertisements():stopAll()
-            if not self:isDestroyed() then
+            if not (self:isDestroyed()) then
                 self:stopGameCanvasRunnableInterface()
                 self:setGameCanvasRunnableInterface(NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE)
                 self:mediaShutdown()
@@ -425,7 +427,7 @@ function GameMidlet:destroyApp(unconditional)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, METHOD_NAME, e)
         end
         self.logUtil:putF(self.commonStrings.END, self, METHOD_NAME)
@@ -455,7 +457,7 @@ function GameMidlet:startApp()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, "startApp", e)
             self:destroyApp(false)
             self:notifyDestroyed()
@@ -515,7 +517,7 @@ function GameMidlet:commandAction(command, displayable)
                 local inApplicationPurchaseFactory = InApplicationPurchaseFactory.getInstance()
                 local list = LockableFeatureFactory.getInstance():getList()
                 local lockableFeature = list:get(0)
-                if list:size() > 0 and not inApplicationPurchaseFactory:isPurchased(lockableFeature) then
+                if list:size() > 0 and not (inApplicationPurchaseFactory:isPurchased(lockableFeature)) then
                     inApplicationPurchaseFactory:purchase(lockableFeature)
                 else
                     TextNotificationUtil.getInstance():fireSuccess("Already Purchased")
@@ -691,7 +693,7 @@ function GameMidlet:commandAction(command, displayable)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(tostring(StringMaker.new():append(self.commonStrings.EXCEPTION_LABEL):append(command:getLabel())), self, self.midletStrings.COMMAND_ACTION, e)
             if command ~= GameCommandsFactory.getInstance().EXIT_COMMAND then
                 self:exitProgress(false)

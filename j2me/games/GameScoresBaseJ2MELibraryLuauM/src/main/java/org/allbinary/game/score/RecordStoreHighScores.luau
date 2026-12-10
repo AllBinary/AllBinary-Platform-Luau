@@ -99,6 +99,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -238,7 +240,7 @@ function RecordStoreHighScores:addHighScore(newHighScore)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
         end
         do -- finally
@@ -250,7 +252,7 @@ function RecordStoreHighScores:addHighScore(newHighScore)
             end)
             if not try_ok then
                 local e = try_error
-                if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
                 self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
             end
         end
@@ -289,7 +291,7 @@ function RecordStoreHighScores:removeLowestHighScore()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, "removeLowestHighScore", e)
         end
         do -- finally
@@ -301,7 +303,7 @@ function RecordStoreHighScores:removeLowestHighScore()
             end)
             if not try_ok then
                 local e = try_error
-                if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
                 self.logUtil:put(self.commonStrings.EXCEPTION, self, "removeLowestHighScore", e)
             end
         end
@@ -342,7 +344,7 @@ function RecordStoreHighScores:load()
                     end)
                     if not try_ok then
                         local e = try_error
-                        if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                        if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
                         self.logUtil:put("EOF", self, self.commonStrings.LOAD, e)
                         error(e, 0)
                     end
@@ -351,7 +353,7 @@ function RecordStoreHighScores:load()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put("No High Scores", self, self.commonStrings.LOAD, e)
         end
         do -- finally
@@ -363,7 +365,7 @@ function RecordStoreHighScores:load()
             end)
             if not try_ok then
                 local e = try_error
-                if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
                 self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.LOAD, e)
             end
         end
@@ -385,7 +387,7 @@ java_overload(RecordStoreHighScores, "isTooManyHighScores", 0)
 -- throws Exception
 function RecordStoreHighScores:isBestScore(newHighScore)
         local try_ok, try_error, try_value = pcall(function()
-            if not self:isTooManyHighScores() then
+            if not (self:isTooManyHighScores()) then
                 self.logUtil:putF("Slot Available for a High Score", self, "isBestScore")
                 do return "__jreturn", true end
             else
@@ -404,7 +406,7 @@ function RecordStoreHighScores:isBestScore(newHighScore)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
             error(e, 0)
         end

@@ -107,7 +107,7 @@ end
 
 
 function ThreadPool:init()
-        if not self.isAlive then
+        if not (self.isAlive) then
             self.isAlive = true
             self.taskQueue = BasicArrayListD.new()
             local pooledThread = nil
@@ -128,7 +128,7 @@ end
 
 function ThreadPool:runTaskWithPriority(task)
         do -- synchronized (self)
-            if not self.isAlive then
+            if not (self.isAlive) then
                 self:init()
             end
             if task ~= nil then
@@ -156,7 +156,7 @@ end
 
 function ThreadPool:runTask(task)
         do -- synchronized (self)
-            if not self.isAlive then
+            if not (self.isAlive) then
                 self:init()
             end
             if task ~= nil then
@@ -171,7 +171,7 @@ end
 function ThreadPool:getTask()
         do -- synchronized (self)
             while self.taskQueue:size() == 0 do
-                if not self.isAlive then
+                if not (self.isAlive) then
                     return self.NULL_RUNNABLE
                 end
                 require("java.lang.Thread").waitOn(self)
@@ -211,7 +211,7 @@ end
 
 
 function ThreadPool:isBusy()
-        if not self.isAlive then
+        if not (self.isAlive) then
             return false
         end
         if self.taskQueue:size() > 0 then

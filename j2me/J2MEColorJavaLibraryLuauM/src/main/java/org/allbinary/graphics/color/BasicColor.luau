@@ -81,16 +81,16 @@ function BasicColor._jinit(self, alphaValue, value, name)
             tempValue = value
         end
         local alphaInt = (JR.band((JR.arshift(tempValue, 24)), 255))
-        self.alpha = alphaInt
+        self.alpha = (JR.band(java_int(alphaInt) + 0x8000, 0xFFFF) - 0x8000)
         self.alphaComponent = ((alphaInt + 0.0)) / 255.0
         local redInt = (JR.band((JR.arshift(tempValue, 16)), 255))
-        self.red = redInt
+        self.red = (JR.band(java_int(redInt) + 0x8000, 0xFFFF) - 0x8000)
         self.redComponent = ((redInt + 0.0)) / 255.0
         local greenInt = (JR.band((JR.arshift(tempValue, 8)), 255))
-        self.green = greenInt
+        self.green = (JR.band(java_int(greenInt) + 0x8000, 0xFFFF) - 0x8000)
         self.greenComponent = ((greenInt + 0.0)) / 255.0
         local blueInt = (JR.band((tempValue), 255))
-        self.blue = blueInt
+        self.blue = (JR.band(java_int(blueInt) + 0x8000, 0xFFFF) - 0x8000)
         self.blueComponent = ((blueInt + 0.0)) / 255.0
         self.value = tempValue
     return self

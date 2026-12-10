@@ -37,8 +37,10 @@ local BasicArrayListD = java_lazy("org.allbinary.util.BasicArrayListD")
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -97,7 +99,7 @@ function DatabaseEncoder.encode(value)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             local commonStrings = CommonStrings.getInstance()
             PreLogUtil.putOE(commonStrings.EXCEPTION, "DatabaseEncoder", "decode", e)
             return StringUtil.getInstance().EMPTY_STRING
@@ -121,7 +123,7 @@ function DatabaseEncoder.decode(value)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             local commonStrings = CommonStrings.getInstance()
             PreLogUtil.putSE(commonStrings.EXCEPTION, "DatabaseEncoder", "decode", e)
             return NullUtil.getInstance().NULL_BYTE_ARRAY

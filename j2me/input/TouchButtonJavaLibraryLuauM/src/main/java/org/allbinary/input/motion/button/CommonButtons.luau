@@ -65,8 +65,8 @@ function CommonButtons._jinit(self)
         local displayInfo = DisplayInfoSingleton.getInstance()
         local commonButtonSize = 128
         while commonButtonSize > 64 do
-            local totalColumns = displayInfo:getLastWidth() / commonButtonSize
-            local totalRows = displayInfo:getLastHeight() / commonButtonSize
+            local totalColumns = java_idiv(displayInfo:getLastWidth(), commonButtonSize)
+            local totalRows = java_idiv(displayInfo:getLastHeight(), commonButtonSize)
             local max = totalColumns
             if totalRows > max then
                 max = totalRows

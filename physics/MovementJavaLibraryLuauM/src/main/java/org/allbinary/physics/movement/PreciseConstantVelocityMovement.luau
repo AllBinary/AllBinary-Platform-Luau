@@ -64,6 +64,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -155,9 +157,9 @@ java_overload(PreciseConstantVelocityMovement, "init", 3, function(java_a1, java
 function PreciseConstantVelocityMovement:process(layer)
         local mathUtil = MathUtil.getInstance()
         local velocityProperties = self:getVelocityProperties()
-        self.accumulatedX = java_int((self.accumulatedX + velocityProperties:getVelocityXBasicDecimalP():getUnscaled()))
-        self.accumulatedY = java_int((self.accumulatedY + velocityProperties:getVelocityYBasicDecimalP():getUnscaled()))
-        self.accumulatedZ = java_int((self.accumulatedZ + velocityProperties:getVelocityZBasicDecimalP():getUnscaled()))
+        self.accumulatedX = java_int((JR.add(self.accumulatedX, velocityProperties:getVelocityXBasicDecimalP():getUnscaled())))
+        self.accumulatedY = java_int((JR.add(self.accumulatedY, velocityProperties:getVelocityYBasicDecimalP():getUnscaled())))
+        self.accumulatedZ = java_int((JR.add(self.accumulatedZ, velocityProperties:getVelocityZBasicDecimalP():getUnscaled())))
         layer:moveDXYZ(java_idiv(self.accumulatedX, self.factorValue), java_idiv(self.accumulatedY, self.factorValue), java_idiv(self.accumulatedZ, self.factorValue))
         if mathUtil:abs(self.accumulatedX) > self.factorValue then
             self.accumulatedX = 0

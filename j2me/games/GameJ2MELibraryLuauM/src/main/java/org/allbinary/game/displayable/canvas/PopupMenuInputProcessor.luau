@@ -87,6 +87,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -214,7 +216,7 @@ function PopupMenuInputProcessor:processInputList()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, GameInputStrings.getInstance().PROCESS_INPUT, e)
             return -1
         end
@@ -247,7 +249,7 @@ function PopupMenuInputProcessor:processMotionInput(motionGestureEvent)
         if motionGestureInput == touchMotionGestureFactory.RELEASED then
             local point = motionGestureEvent:getCurrentPoint()
             local rectPoint = self.rectangle:getPoint()
-            if self.rectangleCollisionUtil:isInside(rectPoint:getX(), rectPoint:getY(), self.rectangle:getMaxX() + 20, self.rectangle:getMaxY(), point:getX(), point:getY()) then
+            if self.rectangleCollisionUtil:isInside(rectPoint:getX(), rectPoint:getY(), JR.add(self.rectangle:getMaxX(), 20), self.rectangle:getMaxY(), point:getX(), point:getY()) then
                 if self.clickTimeHelper:isTimeTNT() then
                     local gameCanvas = self:getCanvas()
                     gameCanvas:toggleMenu()

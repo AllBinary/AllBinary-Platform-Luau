@@ -51,10 +51,10 @@ BasicGroupFactory.javaClassName = "org.allbinary.game.identification.BasicGroupF
 function BasicGroupFactory:_init_fields()
     self.NAME = "GROUP_NAME"
     self.NO_SUCH_GROUP = "No Such Group: "
-    self.GOOD = Group.new("Good Guys", 0)
-    self.ENEMY = Group.new("Bad Guys", 1)
-    self.ENEMY_ON_LEVEL = Group.new("Bad Guys on Level", 2)
-    self.NONE = Group.new("Not On A Team", 3)
+    self.GOOD = Group.new("Good Guys", (JR.band(java_int(0) + 0x8000, 0xFFFF) - 0x8000))
+    self.ENEMY = Group.new("Bad Guys", (JR.band(java_int(1) + 0x8000, 0xFFFF) - 0x8000))
+    self.ENEMY_ON_LEVEL = Group.new("Bad Guys on Level", (JR.band(java_int(2) + 0x8000, 0xFFFF) - 0x8000))
+    self.NONE = Group.new("Not On A Team", (JR.band(java_int(3) + 0x8000, 0xFFFF) - 0x8000))
     self.GOOD_ARRAY = {self.GOOD}
     self.ENEMY_ARRAY = {self.ENEMY}
     self.ENEMY_ON_LEVEL_ARRAY = {self.ENEMY, self.ENEMY_ON_LEVEL}

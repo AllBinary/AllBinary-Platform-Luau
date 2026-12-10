@@ -83,6 +83,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -187,7 +189,7 @@ java_overload(MineLayer, "initXYZ", 3, function(java_a1, java_a2, java_a3) retur
 
 
 function MineLayer:damage(damage, damageType)
-        self.totalDamage = self:getInitDamage() + 1
+        self.totalDamage = JR.add(self:getInitDamage(), 1)
 end
 java_overload(MineLayer, "damage", 2, function(java_a1, java_a2) return true and type(java_a1) == "number" and type(java_a2) == "number" end)
 

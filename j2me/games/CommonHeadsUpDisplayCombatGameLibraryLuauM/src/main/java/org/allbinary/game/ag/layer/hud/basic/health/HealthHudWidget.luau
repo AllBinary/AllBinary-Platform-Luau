@@ -37,8 +37,10 @@ local TimeDelayHelper = java_lazy("org.allbinary.time.TimeDelayHelper")
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -95,6 +97,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -194,7 +198,7 @@ function HealthHudWidget._jinit(self, animationInterface, healthInterface, locat
         self.animationInterface = animationInterface
         self.healthInterface = healthInterface
         self.healthInterface:addListener(self)
-        self.healthScale = (self.healthInterface:getMaxHealth() / 6) + 1
+        self.healthScale = JR.add((java_idiv(self.healthInterface:getMaxHealth(), 6)), 1)
         self:onHealthChange()
         self.updateMaxWidth = healthInterface:getMaxHealth() * 16
         self.updateMaxHeight = 16
@@ -213,7 +217,7 @@ end
 function HealthHudWidget:update()
         if self.xArray ~= nil then
             for index = 0, (self.xArray.n or #self.xArray) - 1 do
-                self.xArray[index + 1] = self:getX() + (index * 16)
+                self.xArray[index + 1] = JR.add(self:getX(), (index * 16))
             end
         end
 end
@@ -228,7 +232,7 @@ java_overload(HealthHudWidget, "setX", 1, function(java_a1) return true and type
 
 
 function HealthHudWidget:onHealthChange()
-        self.max = (self.healthInterface:getHealth() / self.healthScale)
+        self.max = (java_idiv(self.healthInterface:getHealth(), self.healthScale))
         self.timeDelayHelper = NoTimeDelayHelper.SINGLETON
         if self.max <= 1 and self.healthInterface:isAlive() then
             self.max = 1

@@ -76,6 +76,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -206,7 +208,7 @@ java_overload(LeftToRightImageAnimation, "setFrame", 1, function(java_a1) return
 
 
 function LeftToRightImageAnimation:update()
-        self.currentWidth = self:getDrawWidth() * self:getFrame() / self:getSize()
+        self.currentWidth = java_idiv(self:getDrawWidth() * self:getFrame(), self:getSize())
 end
 java_overload(LeftToRightImageAnimation, "update", 0)
 

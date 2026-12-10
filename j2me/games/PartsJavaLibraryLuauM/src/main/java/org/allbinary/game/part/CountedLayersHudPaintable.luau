@@ -130,7 +130,7 @@ function CountedLayersHudPaintable:paint(graphics)
         end
         if count > 0 then
             graphics:setColor(self.countedPartsBorder)
-            graphics:drawRect(lastWidth - (CountedLayersHudPaintable.XXStringWidth + self.dropSize), 40, CountedLayersHudPaintable.XXStringWidth + self.dropSize, (count * self.height) + 3)
+            graphics:drawRect(lastWidth - (JR.add(CountedLayersHudPaintable.XXStringWidth, self.dropSize)), 40, JR.add(CountedLayersHudPaintable.XXStringWidth, self.dropSize), (count * self.height) + 3)
         end
 end
 

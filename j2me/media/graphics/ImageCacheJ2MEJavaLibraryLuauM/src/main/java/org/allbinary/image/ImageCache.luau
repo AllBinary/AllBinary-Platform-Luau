@@ -99,6 +99,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -208,7 +210,7 @@ function ImageCache:get(caller, width, height)
         local foundIndex = self:getIndexWH(width, height)
         local image = self:getFromAvailable(foundIndex, width, height)
         if image == NullImage.NULL_IMAGE then
-            self.volume = self.volume + (width * height)
+            self.volume = JR.add(self.volume, (width * height))
             if self.volume > 32000 then
                 self.tsUtil:gc()
                 self.volume = 0
@@ -244,7 +246,7 @@ function ImageCache:getWithKey(key)
             end)
             if not try_ok then
                 local e = try_error
-                if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
                 self.logUtil:put("Exception: Trying Again After GC", self, self.commonStrings.GET, e)
                 self.logUtil:putF(tostring(StringMaker.new():append("InputStream: "):append(StringUtil.getInstance():toString(resourceInputStream))), self, self.commonStrings.GET)
                 self.tsUtil:gc()

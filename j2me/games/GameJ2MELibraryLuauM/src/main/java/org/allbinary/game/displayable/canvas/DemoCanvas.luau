@@ -200,6 +200,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -372,7 +374,7 @@ function DemoCanvas:onDisplayChangeEvent(displayChangeEvent)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.canvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
         end
 end
@@ -390,7 +392,7 @@ function DemoCanvas:getCustomCommands()
             local inApplicationPurchaseFactory = InApplicationPurchaseFactory.getInstance()
             if inApplicationPurchaseFactory:isEnabled() then
                 local list = LockableFeatureFactory.getInstance():getList()
-                if list:size() > 0 and not inApplicationPurchaseFactory:isPurchased(list:get(0)) then
+                if list:size() > 0 and not (inApplicationPurchaseFactory:isPurchased(list:get(0))) then
                     commandList:add(gameCommandsFactory.BUY_COMMAND)
                 end
             end
@@ -399,7 +401,7 @@ function DemoCanvas:getCustomCommands()
                 local isOverScan = OperatingSystemFactory.getInstance():getOperatingSystemInstance():isOverScan()
                 if SWTUtil.isSWT then
                     commandList:add(GameInputMappingCanvas.DISPLAY)
-                elseif not isOverScan then
+                elseif not (isOverScan) then
                     commandList:add(gameCommandsFactory.DISPLAY_OPTIONS)
                     commandList:add(gameCommandsFactory.DISPLAY_LOAD_FORM)
                     commandList:add(GameInputMappingCanvas.DISPLAY)
@@ -407,7 +409,7 @@ function DemoCanvas:getCustomCommands()
             end)
             if not try_ok then
                 local e = try_error
-                if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             end
             commandList:add(gameCommandsFactory.DISPLAY_ABOUT)
             local commandArray = commandList:toArray()
@@ -543,7 +545,7 @@ function DemoCanvas:addGameKeyEvent(keyCode, repeated)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put("Key Event Error", self, self.gameInputStrings.ADD_KEY_EVENT, e)
         end
 end
@@ -562,7 +564,7 @@ function DemoCanvas:removeGameKeyEvent(keyCode, repeated)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put("Key Event Error", self, self.gameInputStrings.REMOVE_KEY_EVENT, e)
         end
 end
@@ -662,7 +664,7 @@ function DemoCanvas:demoStateChange()
         if newState > 2 then
             newState = 0
         elseif newState == 2 then
-            if not self.highScoresHelper:isAnyHighScores() then
+            if not (self.highScoresHelper:isAnyHighScores()) then
                 newState = 0
             else
                 local highScores = self.highScoresHelper:getNextHighScores()
@@ -685,7 +687,7 @@ function DemoCanvas:updateDemoState()
         if self.state == 0 then
             self.highScoresPaintable = NullPaintable.getInstance()
             self.paintedSpecialAnimationInterface = self:getSpecialAnimationInterface()
-            if not self.demoGameRunnable:isRunning() and self.gameCanvas:isInitialized() then
+            if not (self.demoGameRunnable:isRunning()) and self.gameCanvas:isInitialized() then
                 self:getSpecialAnimationInterface():reset()
             end
         elseif self.state == 1 then
@@ -750,9 +752,9 @@ java_overload(DemoCanvas, "start", 0)
 
 
 function DemoCanvas:preDemoProcess()
-        if not self.gameCanvas:isInitialized() or self.gameCanvas:getTitle() == NullGameCanvas.NO_GAME then
+        if not (self.gameCanvas:isInitialized()) or self.gameCanvas:getTitle() == NullGameCanvas.NO_GAME then
             if AllBinaryMediaManager.update() then
-                if not PrimaryPlayerQueueFactory.getInstance():process() then
+                if not (PrimaryPlayerQueueFactory.getInstance():process()) then
                     SecondaryPlayerQueueFactory.getInstance():process()
                 end
             end
@@ -781,7 +783,7 @@ function DemoCanvas:process()
                 self.gameCanvas:setGameOver(false)
                 self:start()
             elseif self.gameCanvas == NullGameCanvas.getInstance() and demoGameMidlet:isReady() then
-                if not self.demoGameRunnable:isRunning() then
+                if not (self.demoGameRunnable:isRunning()) then
                     self:startDemoGame()
                     self.demoGameRunnable:setRunning(true)
                     local thread = self.threadFactoryUtil:getInstanceForRunnable(self.demoGameRunnable)
@@ -816,7 +818,7 @@ function DemoCanvas:showGamePaintable()
         local METHOD_NAME = "showGamePaintable"
         PreLogUtil.put(self.commonStrings.START, self, METHOD_NAME)
         local isDefault = J2MEUtil.isHTML()
-        if self.gameCanvas ~= NullGameCanvas.getInstance() and (self.gameCanvas:isRunning() or isDefault or SWTUtil.isSWT) and not self.gameCanvas:getType() == NullGameCanvas.TYPE then
+        if self.gameCanvas ~= NullGameCanvas.getInstance() and (self.gameCanvas:isRunning() or isDefault or SWTUtil.isSWT) and not (self.gameCanvas:getType() == NullGameCanvas.TYPE) then
             self.gameRunnable = self.gameCanvas.gameRunnable
             PreLogUtil.put("Showing Game", self, METHOD_NAME)
             self:setPaintableInterface(self.gameCanvas)
@@ -830,7 +832,7 @@ java_overload(DemoCanvas, "showGamePaintable", 0)
 
 
 function DemoCanvas:isReadyForStateChange()
-        return not self.demoGameRunnable:isRunning() and self.gameCanvas:isInitialized()
+        return not (self.demoGameRunnable:isRunning()) and self.gameCanvas:isInitialized()
 end
 java_overload(DemoCanvas, "isReadyForStateChange", 0)
 
@@ -838,7 +840,7 @@ java_overload(DemoCanvas, "isReadyForStateChange", 0)
 -- throws Exception
 function DemoCanvas:processGame()
         self.gameRunnable:run()
-        if not self.specialAnimationInterface:isComplete() and self:isReadyForStateChange() then
+        if not (self.specialAnimationInterface:isComplete()) and self:isReadyForStateChange() then
             self.specialAnimationInterface:nextFrame()
         end
         if self.timeDelayHelper:isTimeTNT() and self:isReadyForStateChange() then
@@ -869,7 +871,7 @@ function DemoCanvas:run()
             self:initPostPaint()
             self:updateDemoState()
             if features:isDefault(openGLFeatureFactory.OPENGL_AS_GAME_THREAD) then
-                while self.gameCanvas == NullGameCanvas.getInstance() or not self.gameCanvas:isInitialized() do
+                while self.gameCanvas == NullGameCanvas.getInstance() or not (self.gameCanvas:isInitialized()) do
                     self.loopTimeHelper:setStartTimeTNT()
                     self:processGame()
                     self:processLoopSleep()
@@ -894,7 +896,7 @@ function DemoCanvas:run()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
         end
         self.logUtil:putF(self.commonStrings.END_RUNNABLE, self, self.commonStrings.RUN)
@@ -927,7 +929,7 @@ function DemoCanvas:setRunning(running)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.SET_RUNNING, e)
         end
 end

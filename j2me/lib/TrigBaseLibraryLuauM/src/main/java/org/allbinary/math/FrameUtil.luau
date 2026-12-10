@@ -86,9 +86,9 @@ function FrameUtil:adjustAngleToFrameAngle(currentAngle)
             end
         end
         if currentAngle < 0 then
-            currentAngle = (currentAngle + angleFactory.TOTAL_ANGLE)
+            currentAngle = (JR.add(currentAngle, angleFactory.TOTAL_ANGLE))
             while currentAngle < 0 do
-                currentAngle = (currentAngle + angleFactory.TOTAL_ANGLE)
+                currentAngle = (JR.add(currentAngle, angleFactory.TOTAL_ANGLE))
             end
         end
         return currentAngle

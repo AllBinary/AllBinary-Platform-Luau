@@ -87,6 +87,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -218,7 +220,7 @@ function HorizontaRotationManeuverAI:processAI(allBinaryLayerManager)
             self:drop()
         end
         local displayInfo = DisplayInfoSingleton.getInstance()
-        if ownerLayerInterface:getX2() + ownerLayerInterface:getWidth() > displayInfo:getLastWidth() and frame == require("allbinary_java").number_value(angleIncrementInfo.RIGHT_FRAME, "intValue") then
+        if JR.add(ownerLayerInterface:getX2(), ownerLayerInterface:getWidth()) > displayInfo:getLastWidth() and frame == require("allbinary_java").number_value(angleIncrementInfo.RIGHT_FRAME, "intValue") then
             self:reverse()
             self:accelerate()
             self:drop()
@@ -267,10 +269,10 @@ function HorizontaRotationManeuverAI:drop()
         local displayInfo = DisplayInfoSingleton.getInstance()
         local ownerLayerInterface = self:getOwnerLayerInterface()
         local y = ownerLayerInterface:getYP()
-        if ownerLayerInterface:getY2() + ownerLayerInterface:getHeight() > displayInfo:getLastHeight() then
+        if JR.add(ownerLayerInterface:getY2(), ownerLayerInterface:getHeight()) > displayInfo:getLastHeight() then
             y = 0
         else
-            y = y + (ownerLayerInterface:getHeight() + 1)
+            y = y + (JR.add(ownerLayerInterface:getHeight(), 1))
         end
         ownerLayerInterface:setPosition(ownerLayerInterface:getXP(), y, ownerLayerInterface:getZP())
 end

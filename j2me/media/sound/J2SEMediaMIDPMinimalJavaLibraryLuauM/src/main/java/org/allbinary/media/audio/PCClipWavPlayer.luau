@@ -64,8 +64,10 @@ end
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -122,6 +124,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -222,7 +226,7 @@ function PCClipWavPlayer._jinit(self, inputStream)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
         end
         self.audioInputStream = audioInputStream
@@ -250,7 +254,7 @@ function PCClipWavPlayer:close()
                 end)
                 if not try_ok then
                     local e = try_error
-                    if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                    if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
                     PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
                 end
             end
@@ -290,7 +294,7 @@ function PCClipWavPlayer:start()
                 end)
                 if not try_ok then
                     local e = try_error
-                    if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                    if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
                     PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
                 end
             end
@@ -335,7 +339,7 @@ function PCClipWavPlayer:stop()
                 end)
                 if not try_ok then
                     local e = try_error
-                    if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                    if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
                     PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
                 end
             end

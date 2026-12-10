@@ -137,7 +137,7 @@ function AllBinaryMediaManager.createPlayer(resource)
             end)
             if not try_ok then
                 local e = try_error
-                if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
                 local logUtil = LogUtil.getInstance()
                 local commonString = CommonStrings.getInstance()
                 logUtil:put(commonString.EXCEPTION, AllBinaryMediaManager.THIS, AllBinaryMediaManager.CREATE_PLAYER, e)

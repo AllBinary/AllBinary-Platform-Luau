@@ -80,6 +80,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -196,7 +198,7 @@ java_overload(OneRowSpriteIndexedAnimationFactory, "init", 2, function(java_a1, 
 
 function OneRowSpriteIndexedAnimationFactory:initW(dx)
         self:init(dx, 0)
-        self.animationFactoryInitializationVisitor.dx = self.animationFactoryInitializationVisitor.dx + (-JR.arshift(self.animationFactoryInitializationVisitor.width, 2))
+        self.animationFactoryInitializationVisitor.dx = JR.add(self.animationFactoryInitializationVisitor.dx, (-JR.arshift(self.animationFactoryInitializationVisitor.width, 2)))
 end
 java_overload(OneRowSpriteIndexedAnimationFactory, "initW", 1, function(java_a1) return true and type(java_a1) == "number" end)
 

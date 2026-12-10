@@ -65,7 +65,7 @@ end
 
 function RotationAnimationFactory.createFactory()
         local totalAngle = AngleFactory.getInstance().TOTAL_ANGLE
-        return RotationAnimationFactory.new(totalAngle, java_int((totalAngle / GameConfigurationCentral.getInstance():getGameControlFidelity())))
+        return RotationAnimationFactory.new(totalAngle, (JR.band(java_int((totalAngle / GameConfigurationCentral.getInstance():getGameControlFidelity())) + 0x8000, 0xFFFF) - 0x8000))
 end
 
 

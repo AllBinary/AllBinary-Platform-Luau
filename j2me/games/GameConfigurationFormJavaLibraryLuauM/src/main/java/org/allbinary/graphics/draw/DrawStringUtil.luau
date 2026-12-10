@@ -84,7 +84,7 @@ function DrawStringUtil:drawCenterString(graphics, string_, offset, length, x, y
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             PreLogUtil.put(tostring(StringMaker.new():append("Exception: stringLength: "):appendint(#string_):append(" offset: "):appendint(offset):append(" currentLength: "):appendint(length)), self, "drawCenterString")
         end
 end

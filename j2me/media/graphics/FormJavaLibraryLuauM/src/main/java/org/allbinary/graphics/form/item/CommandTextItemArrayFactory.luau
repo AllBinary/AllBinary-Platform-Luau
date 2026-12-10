@@ -38,8 +38,10 @@ local CommandTextItem = java_lazy("org.allbinary.graphics.form.item.CommandTextI
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -98,8 +100,8 @@ function CommandTextItemArrayFactory:getInstance(vector, backgroundBasicColor, f
         local textItem = nil
         local priorityLimit = 7
         local displayInfo = DisplayInfoSingleton.getInstance()
-        local isLargeEnoughDisplayForBigMenu = (displayInfo:isPortrait() and displayInfo:getLastHeight() >= ScreenInfo.getInstance().MEDIUM_WIDTH) or (not displayInfo:isPortrait() and displayInfo:getLastWidth() >= ScreenInfo.getInstance().MEDIUM_WIDTH)
-        if not isLargeEnoughDisplayForBigMenu and size > 3 then
+        local isLargeEnoughDisplayForBigMenu = (displayInfo:isPortrait() and displayInfo:getLastHeight() >= ScreenInfo.getInstance().MEDIUM_WIDTH) or (not (displayInfo:isPortrait()) and displayInfo:getLastWidth() >= ScreenInfo.getInstance().MEDIUM_WIDTH)
+        if not (isLargeEnoughDisplayForBigMenu) and size > 3 then
             priorityLimit = 3
         end
         local command = nil

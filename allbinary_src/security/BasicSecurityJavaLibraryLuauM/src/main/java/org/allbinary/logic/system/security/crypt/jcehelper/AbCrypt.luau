@@ -91,7 +91,7 @@ function AbCrypt:init(keyAsString)
             end)
             if not try_ok then
                 local e = try_error
-                if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
                 PreLogUtil.putOE(commonStrings.EXCEPTION, self, commonStrings.INIT, e)
             end
             local key = self.tsUtil:getByteArray(keyAsString)
@@ -103,7 +103,7 @@ function AbCrypt:init(keyAsString)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             PreLogUtil.putOE("init Failed", self, commonStrings.INIT, e)
         end
 end
@@ -115,7 +115,7 @@ function AbCrypt:encrypt(array)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             PreLogUtil.putOE("Encrypt Failed", self, "encrypt", e)
             return NullUtil.getInstance().NULL_BYTE_ARRAY
         end
@@ -129,7 +129,7 @@ function AbCrypt:decrypt(array)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             PreLogUtil.putOE("decrypt Failed", self, "decrypt", e)
             return NullUtil.getInstance().NULL_BYTE_ARRAY
         end

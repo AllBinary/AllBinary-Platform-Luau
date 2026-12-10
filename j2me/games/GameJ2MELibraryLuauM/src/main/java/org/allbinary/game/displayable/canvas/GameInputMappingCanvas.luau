@@ -108,6 +108,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -277,7 +279,7 @@ function GameInputMappingCanvas:addGameKey(keyCode, repeated)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put("Key Event Error", self, self.gameInputStrings.ADD_KEY_EVENT, e)
         end
 end
@@ -344,7 +346,7 @@ function GameInputMappingCanvas:addNewMapping(gameKey, input)
         local METHOD_NAME = "addNewMapping"
         self.logUtil:putF(self.commonStrings.START, self, METHOD_NAME)
         local isInputAlreadyMapped = self.inputMapping:getInputMapping():isMapped(input)
-        if not isInputAlreadyMapped and not self.inputMapping:isSystemInput(input) then
+        if not (isInputAlreadyMapped) and not (self.inputMapping:isSystemInput(input)) then
             local stringBuffer = StringMaker.new()
             stringBuffer:append("Add Key Mapping : GameKey: ")
             stringBuffer:append(self.stringUtil:toString(self.selectedGameKey))

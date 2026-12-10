@@ -77,7 +77,7 @@ function ForcedLogUtil.log(message, anyType)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             PreLogUtil.putOE(CommonStrings.getInstance().EXCEPTION, anyType, "log", e)
         end
 end

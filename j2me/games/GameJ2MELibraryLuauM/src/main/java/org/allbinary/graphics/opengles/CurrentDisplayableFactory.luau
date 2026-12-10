@@ -54,7 +54,7 @@ local function java_instanceof(object, class)
     while metatable do
         if metatable == class then return true end
         local parent = getmetatable(metatable)
-        metatable = parent and parent.__index
+        metatable = parent and java_real(parent.__index)
     end
     return false
 end
@@ -172,7 +172,7 @@ function CurrentDisplayableFactory:update()
             local features = Features.getInstance()
             local stringMaker = StringMaker.new()
             stringMaker:append(self.stringUtil:toString(self.openGlReadydisplayable))
-            if SWTUtil.isSWT and not features:isDefault(OpenGLFeatureFactory.getInstance().OPENGL) then
+            if SWTUtil.isSWT and not (features:isDefault(OpenGLFeatureFactory.getInstance().OPENGL)) then
                 PreLogUtil.put(tostring(stringMaker:append(commonSeps.SPACE):append(SWTUtil.SWT):append(commonSeps.SPACE):append(self.RUNNABLE):append(self.stringUtil:toString(NullRunnable.getInstance()))), self, self.commonStrings.UPDATE)
                 self:setUsedRunnable(NullWaitGameRunnable.getInstance())
             elseif J2MEUtil.isHTML() then

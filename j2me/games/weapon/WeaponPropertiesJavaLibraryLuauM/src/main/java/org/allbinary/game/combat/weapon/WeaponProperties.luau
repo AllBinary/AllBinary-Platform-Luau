@@ -32,8 +32,10 @@ local SimpleWeaponProperties = require("org.allbinary.game.combat.weapon.SimpleW
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -90,6 +92,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -162,7 +166,7 @@ end
 function WeaponProperties._jinit(self, reloadTime, targetingTime, speed, damage, dissipation)
     java_super_init(SimpleWeaponProperties, self)
     WeaponProperties._init_fields(self)
-        if speed < self.MAX and speed ~= 0 and not WeaponProperties.messageSent then
+        if speed < self.MAX and speed ~= 0 and not (WeaponProperties.messageSent) then
             local MESSAGE = "Danger Danger Danger: Speed probably to slow if using 1 degree calculations as velocity for a single axis could be below 1024: "
             local commonStrings = CommonStrings.getInstance()
             PreLogUtil.put(tostring(StringMaker.new():append(MESSAGE):appendlong(speed)), self, commonStrings.CONSTRUCTOR)
@@ -257,7 +261,7 @@ end
 java_overload(WeaponProperties, "toString", 0)
 WeaponProperties.__tostring = function(self) return self:toString() end
 
-WeaponProperties.NULL_WEAPON_PROPERTIES = WeaponProperties.new(0, 0, 0, 0, 0)
+WeaponProperties.NULL_WEAPON_PROPERTIES = WeaponProperties.new(0, 0, 0, 0, (JR.band(java_int(0) + 0x8000, 0xFFFF) - 0x8000))
 WeaponProperties.messageSent = false
 WeaponProperties.DAMAGE = "Damage: "
 WeaponProperties.RANGE = "Range: "

@@ -93,6 +93,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -254,7 +256,7 @@ java_overload(WeaponLayer, "setGroupInterfaces", 0)
 
 -- throws Exception
 function WeaponLayer:processTick(allBinaryLayerManager)
-        if self:isExhausted() and not self:isDestroyed() then
+        if self:isExhausted() and not (self:isDestroyed()) then
             if self:isReadyForExplosion() then
                 local indexedAnimationInterface = self:getAnimationInterface()
                 local currentFrame = indexedAnimationInterface:getFrame()
@@ -309,7 +311,7 @@ java_overload(WeaponLayer, "isExhausted", 0)
 
 
 function WeaponLayer:getDamage(damageType)
-        if not self:isExhausted() then
+        if not (self:isExhausted()) then
             local total = self:getInitDamage() - self.totalDamage
             self:givePoints(total)
             return total

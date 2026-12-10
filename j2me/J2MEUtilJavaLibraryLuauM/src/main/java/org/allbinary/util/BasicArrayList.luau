@@ -163,7 +163,7 @@ end
 
 
 function BasicArrayList:addAll2(list)
-        self:ensureCapacity(self.currentIndex + list.currentIndex)
+        self:ensureCapacity(JR.add(self.currentIndex, list.currentIndex))
         local listSize = list.currentIndex
         for index = 0, listSize - 1 do
             self.objectArray[(function() local value = self.currentIndex self.currentIndex = value + 1 return value end)() + 1] = list.objectArray[index + 1]

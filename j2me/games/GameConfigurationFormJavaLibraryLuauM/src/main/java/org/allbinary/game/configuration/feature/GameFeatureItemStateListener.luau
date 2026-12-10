@@ -46,7 +46,7 @@ local function java_instanceof(object, class)
     while metatable do
         if metatable == class then return true end
         local parent = getmetatable(metatable)
-        metatable = parent and parent.__index
+        metatable = parent and java_real(parent.__index)
     end
     return false
 end
@@ -104,7 +104,7 @@ end
 
 
 function GameFeatureItemStateListener.add(gameFeature)
-        if not GameFeatureItemStateListener.toggleList:contains(gameFeature) then
+        if not (GameFeatureItemStateListener.toggleList:contains(gameFeature)) then
             GameFeatureItemStateListener.toggleList:add(gameFeature)
         end
 end
@@ -127,7 +127,7 @@ function GameFeatureItemStateListener:itemStateChanged(item)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             local commonStrings = CommonStrings.getInstance()
             self.logUtil:put(commonStrings.EXCEPTION, self, "itemStateChanged", e)
         end

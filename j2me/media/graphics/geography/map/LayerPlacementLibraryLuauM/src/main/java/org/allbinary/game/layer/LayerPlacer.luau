@@ -118,9 +118,9 @@ function LayerPlacer:process(layerPlacementInterface)
         while self.enumerationUtil:hasMoreElements(enumeration) do
             point = self.enumerationUtil:nextElement(enumeration)
             layerHashtable = hashtable:get(point)
-            x = point:getX() + relativePoint:getX()
-            y = point:getY() + relativePoint:getY()
-            z = point:getZ() + relativePoint:getZ()
+            x = JR.add(point:getX(), relativePoint:getX())
+            y = JR.add(point:getY(), relativePoint:getY())
+            z = JR.add(point:getZ(), relativePoint:getZ())
             layerInterface = layerInterfaceFactory:getNexInstance(layerHashtable, x, y, z)
             self.layerInterfaceVisitor:visit(layerInterface)
         end
@@ -134,13 +134,13 @@ function LayerPlacer:getPoint(layerPlacementInterface)
         if layerPlacementType == LayerPlacementTypeFactory.getInstance().MAP then
             local width = layerPlacementInterface:getWidth()
             local height = layerPlacementInterface:getHeight()
-            local x = ((self.dimension:getX() - width) / 2)
-            local y = ((self.dimension:getY() - height) / 2)
+            local x = (java_idiv((self.dimension:getX() - width), 2))
+            local y = (java_idiv((self.dimension:getY() - height), 2))
             return pointFactory:createXY(x, y)
         elseif layerPlacementType == LayerPlacementTypeFactory.getInstance().UP then
             local width = layerPlacementInterface:getWidth()
             local height = layerPlacementInterface:getHeight()
-            local x = ((self.dimension:getX() - width) / 2)
+            local x = (java_idiv((self.dimension:getX() - width), 2))
             local y = -height
             return pointFactory:createXY(x, y)
         else

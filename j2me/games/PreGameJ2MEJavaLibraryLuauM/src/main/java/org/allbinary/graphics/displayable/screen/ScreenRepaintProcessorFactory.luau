@@ -67,7 +67,7 @@ end
 
 
 function ScreenRepaintProcessorFactory:create(displayable)
-        if not J2MEUtil.isJ2ME() then
+        if not (J2MEUtil.isJ2ME()) then
             return ScreenRepaintProcessor.new(displayable)
         else
             return Processor.getInstance()

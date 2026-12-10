@@ -73,6 +73,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -170,19 +172,19 @@ end
 
 
 function RelativeLayerRelationship:getX()
-        return self.layer:getXP() + java_super(RelativeRelationship, "getX", 0)(self)
+        return JR.add(self.layer:getXP(), java_super(RelativeRelationship, "getX", 0)(self))
 end
 java_overload(RelativeLayerRelationship, "getX", 0)
 
 
 function RelativeLayerRelationship:getY()
-        return self.layer:getYP() + java_super(RelativeRelationship, "getY", 0)(self)
+        return JR.add(self.layer:getYP(), java_super(RelativeRelationship, "getY", 0)(self))
 end
 java_overload(RelativeLayerRelationship, "getY", 0)
 
 
 function RelativeLayerRelationship:getZ()
-        return self.layer:getZP() + java_super(RelativeRelationship, "getZ", 0)(self)
+        return JR.add(self.layer:getZP(), java_super(RelativeRelationship, "getZ", 0)(self))
 end
 java_overload(RelativeLayerRelationship, "getZ", 0)
 

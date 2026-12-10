@@ -42,7 +42,7 @@ local function java_instanceof(object, class)
     while metatable do
         if metatable == class then return true end
         local parent = getmetatable(metatable)
-        metatable = parent and parent.__index
+        metatable = parent and java_real(parent.__index)
     end
     return false
 end
@@ -107,7 +107,7 @@ function GameConfigurationUtil:update(gauge)
         local gameConfigurationSingleton = GameConfigurationSingleton.getInstance()
         local gameConfiguration = gameConfigurationSingleton:getInstanceByName(gauge:getLabel())
         local smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-        local value = smallIntegerSingletonFactory:getAt(gauge:getValue() + require("allbinary_java").number_value(gameConfiguration:getMinValue(), "intValue"))
+        local value = smallIntegerSingletonFactory:getAt(JR.add(gauge:getValue(), require("allbinary_java").number_value(gameConfiguration:getMinValue(), "intValue")))
         local stringBuffer = StringMaker.new()
         stringBuffer:append(self.GAUGE_UPDATE)
         stringBuffer:append(gameConfiguration:getName())
@@ -170,7 +170,7 @@ end
 function GameConfigurationUtil:updateCompetitionValue()
         self.logUtil:putF(self.commonStrings.START, self, "updateCompetitionValue")
         local gameConfigurationCentral = GameConfigurationCentral.getInstance()
-        self.COMPETITION_VALUE = require("allbinary_java").number_value(gameConfigurationCentral.COLLIDE_DAMAGE:getValue(), "intValue") + require("allbinary_java").number_value(gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL:getValue(), "intValue") + require("allbinary_java").number_value(gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL:getValue(), "intValue") + require("allbinary_java").number_value(gameConfigurationCentral.SPEED_CHALLENGE_LEVEL:getValue(), "intValue")
+        self.COMPETITION_VALUE = JR.add(JR.add(JR.add(require("allbinary_java").number_value(gameConfigurationCentral.COLLIDE_DAMAGE:getValue(), "intValue"), require("allbinary_java").number_value(gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL:getValue(), "intValue")), require("allbinary_java").number_value(gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL:getValue(), "intValue")), require("allbinary_java").number_value(gameConfigurationCentral.SPEED_CHALLENGE_LEVEL:getValue(), "intValue"))
         self.COMPETITION_VALUE = (JR.arshift(self.COMPETITION_VALUE, 2))
 end
 

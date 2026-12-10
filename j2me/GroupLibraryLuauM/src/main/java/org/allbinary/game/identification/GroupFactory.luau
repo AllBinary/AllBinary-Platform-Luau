@@ -32,8 +32,10 @@ local Group = java_lazy("org.allbinary.game.identification.Group")
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -118,7 +120,7 @@ function GroupFactory:init(groups, nameArray)
                 stringMaker:delete(0, stringMaker:length())
                 name = tostring(stringMaker:append(TEAM):appendint(size))
             end
-            self.list:add(Group.new(name, (size + 3)))
+            self.list:add(Group.new(name, (JR.band(java_int((size + 3)) + 0x8000, 0xFFFF) - 0x8000)))
             size = size + 1
         end
 end

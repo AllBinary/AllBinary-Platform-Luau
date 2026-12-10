@@ -94,6 +94,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -193,7 +195,7 @@ end
 function CommonGameInitialization:init(abeClientInformation, commandListener, level)
         java_super(BaseGameInitialization, "init", 3)(self, abeClientInformation, commandListener, level)
         local resourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
-        if not self:isGameInitialized() and level == resourceLoadingLevelFactory.LOAD_ALL:getLevel() then
+        if not (self:isGameInitialized()) and level == resourceLoadingLevelFactory.LOAD_ALL:getLevel() then
             self:setGameInitialized(true)
             local progressCanvas = ProgressCanvasFactory.getInstance()
             SmallIntegerSingletonFactory.getInstance():init()

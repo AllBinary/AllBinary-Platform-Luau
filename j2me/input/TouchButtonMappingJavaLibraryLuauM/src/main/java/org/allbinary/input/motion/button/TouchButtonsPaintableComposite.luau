@@ -90,6 +90,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -200,11 +202,11 @@ function TouchButtonsPaintableComposite:onCompleteMotionGestureInputEvent(comple
                 self.released = true
                 do return "__jreturn" end
             end
-            if motionGestureInput == TouchMotionGestureFactory.getInstance().NO_MOTION and not self.timeHelper:isTimeTNT() then
+            if motionGestureInput == TouchMotionGestureFactory.getInstance().NO_MOTION and not (self.timeHelper:isTimeTNT()) then
                 self.logUtil:putF(self.FAST_REPEAT, self, self.METHOD_NAME)
                 do return "__jreturn" end
             end
-            if not self.released then
+            if not (self.released) then
                 self.logUtil:putF(self.IGNORE, self, self.METHOD_NAME)
                 do return "__jreturn" end
             end
@@ -214,7 +216,7 @@ function TouchButtonsPaintableComposite:onCompleteMotionGestureInputEvent(comple
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.METHOD_NAME, e)
         end
         if try_ok and try_error == "__jreturn" then return try_value end

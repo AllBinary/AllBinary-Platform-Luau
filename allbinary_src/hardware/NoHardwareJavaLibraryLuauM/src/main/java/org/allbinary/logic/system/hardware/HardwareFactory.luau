@@ -124,7 +124,7 @@ function HardwareFactory:getInstance(os)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             error(e, 0)
         end
         if try_ok and try_error == "__jreturn" then return try_value end

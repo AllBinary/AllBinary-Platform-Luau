@@ -114,7 +114,7 @@ function OpenGLConfiguration._jinit(self)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
         end
     return self
@@ -203,7 +203,7 @@ function OpenGLConfiguration:write()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             error(e, 0)
         end
         do -- finally
@@ -219,7 +219,7 @@ function OpenGLConfiguration:init()
             local openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
             if self:isOpenGL() then
                 if features:isFeature(openGLFeatureFactory.OPENGL_2D) or features:isFeature(openGLFeatureFactory.OPENGL_3D) or features:isFeature(openGLFeatureFactory.OPENGL_2D_AND_3D) then
-                    if not features:isDefault(OpenGLFeatureFactory.getInstance().OPENGL) then
+                    if not (features:isDefault(OpenGLFeatureFactory.getInstance().OPENGL)) then
                         self.logUtil:putF("Turning on OpenGL as Default", self, self.commonStrings.INIT)
                         features:addDefault(OpenGLFeatureFactory.getInstance().OPENGL)
                         self.logUtil:putF("Using OpenGL Type Feature: " .. tostring(self:getType()), self, self.commonStrings.INIT)
@@ -238,7 +238,7 @@ function OpenGLConfiguration:init()
                 self.logUtil:putF("OpenGL is Off", self, self.commonStrings.INIT)
             end
         else
-            if self:isOpenGL() and not features:isDefault(OpenGLFeatureFactory.getInstance().OPENGL) then
+            if self:isOpenGL() and not (features:isDefault(OpenGLFeatureFactory.getInstance().OPENGL)) then
                 PreLogUtil.put("OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)", self, self.commonStrings.INIT)
             end
         end
@@ -253,7 +253,7 @@ function OpenGLConfiguration:update(gameFeature, colorLocked)
         local modified = false
         if gameFeature == openGLFeatureFactory.OPENGL then
             if features:isFeature(gameFeature) then
-                if not self:isOpenGL() then
+                if not (self:isOpenGL()) then
                     self:setOpenGL(true)
                     modified = true
                 end

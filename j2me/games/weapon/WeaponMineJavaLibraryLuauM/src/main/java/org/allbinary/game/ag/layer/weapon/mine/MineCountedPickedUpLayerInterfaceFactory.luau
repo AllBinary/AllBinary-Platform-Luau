@@ -84,6 +84,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -146,7 +148,7 @@ setmetatable(MineCountedPickedUpLayerInterfaceFactory, {__index = CountedPickedU
 
 function MineCountedPickedUpLayerInterfaceFactory:_init_fields()
     self.weaponLayerCircularStaticPool = MineLayerCircularStaticPool.getInstance()
-    self.weaponProperties = WeaponProperties.new(-1, -1, 0, 8000, 10)
+    self.weaponProperties = WeaponProperties.new(-1, -1, 0, 8000, (JR.band(java_int(10) + 0x8000, 0xFFFF) - 0x8000))
     self.smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
 end
 

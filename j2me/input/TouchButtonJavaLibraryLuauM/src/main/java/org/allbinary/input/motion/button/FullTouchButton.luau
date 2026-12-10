@@ -79,6 +79,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -164,15 +166,15 @@ function FullTouchButton:updateRectangle()
             local pointFactory = PointFactory.getInstance()
             local x = self.rawRectangle:getWidth() * self.cellPositionP:getColumn()
             local y = self.rawRectangle:getHeight() * self.cellPositionP:getRow()
-            self.rectangleP = Rectangle.new(pointFactory:createXY(x, y), self.rawRectangle:getWidth() + (2 * self.xBorder), self.rawRectangle:getHeight() + (2 * self.yBorder))
+            self.rectangleP = Rectangle.new(pointFactory:createXY(x, y), JR.add(self.rawRectangle:getWidth(), (2 * self.xBorder)), JR.add(self.rawRectangle:getHeight(), (2 * self.yBorder)))
             local point = self.rectangleP:getPoint()
-            self.animationX = point:getX() + self.xBorder
-            self.animationY = point:getY() + self.yBorder
+            self.animationX = JR.add(point:getX(), self.xBorder)
+            self.animationY = JR.add(point:getY(), self.yBorder)
             self.hintAnimationY = JR.arshift(self.animationY - self.rectangleP:getHeight(), 1)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, "updateRectangle", e)
         end
 end

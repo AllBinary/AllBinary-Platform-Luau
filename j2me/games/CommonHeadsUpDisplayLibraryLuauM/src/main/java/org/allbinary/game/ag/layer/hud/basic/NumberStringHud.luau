@@ -93,6 +93,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -214,7 +216,7 @@ end
 
 function NumberStringHud:updateMeasurement(graphics)
         local font = graphics:getFont()
-        self.offset = font:stringWidth(self.prependString) + MyFontProcessor.defaultCharWidth(font)
+        self.offset = JR.add(font:stringWidth(self.prependString), MyFontProcessor.defaultCharWidth(font))
         java_super(BasicHud, "updateMeasurement", 1)(self, graphics)
 end
 java_overload(NumberStringHud, "updateMeasurement", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "Graphics")) end)

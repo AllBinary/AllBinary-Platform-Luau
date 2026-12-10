@@ -142,7 +142,7 @@ function GameMotionGestureListener:released(ev)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             local stringBuffer = StringMaker.new()
             stringBuffer:append(self.commonStrings.EXCEPTION_LABEL)
             stringBuffer:append(StringUtil.getInstance():toString(ev:getMotionGesture()))
@@ -171,7 +171,7 @@ function GameMotionGestureListener:onMotionGestureEvent(ev)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             local stringBuffer = StringMaker.new()
             stringBuffer:append(self.commonStrings.EXCEPTION_LABEL)
             stringBuffer:append(StringUtil.getInstance():toString(ev:getMotionGesture()))

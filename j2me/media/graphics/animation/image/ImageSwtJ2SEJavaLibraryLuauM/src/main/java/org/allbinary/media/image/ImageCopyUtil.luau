@@ -46,8 +46,10 @@ local SwtOpenGLESImageBridge = java_lazy("org.allbinary.media.image.SwtOpenGLESI
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -126,7 +128,7 @@ end
 
 -- throws Exception
 function ImageCopyUtil:createImage(originalImage)
-        if not self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) then
+        if not (self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) then
             self.logUtil:putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
             return originalImage
         end
@@ -153,7 +155,7 @@ end
 -- throws Exception
 function ImageCopyUtil:createImageWH(originalImage, width, height, mutable)
         local originalImage2 = originalImage
-        if not self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) then
+        if not (self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) then
             self.logUtil:putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
             return originalImage
         end
@@ -199,7 +201,7 @@ end
 -- throws Exception
 function ImageCopyUtil:createImage2(originalImage, width, height, mutable)
         local originalImage2 = originalImage
-        if not self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) then
+        if not (self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) then
             self.logUtil:putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
             return originalImage
         end
@@ -218,8 +220,8 @@ function ImageCopyUtil:createImage2(originalImage, width, height, mutable)
                 openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75
                 if originalImage:getHeight() % 2 ~= 0 then
-                    openGLESImageProperties.scaleX2 = openGLESImageProperties.scaleX2 + (1.0 / (openGLWidth + 0.0))
-                    openGLESImageProperties.scaleY2 = openGLESImageProperties.scaleY2 + (1.0 / (openGLHeight + 0.0))
+                    openGLESImageProperties.scaleX2 = JR.add(openGLESImageProperties.scaleX2, (1.0 / (openGLWidth + 0.0)))
+                    openGLESImageProperties.scaleY2 = JR.add(openGLESImageProperties.scaleY2, (1.0 / (openGLHeight + 0.0)))
                 end
                 image = SwtOpenGLESImageBridge.asImage(openGLESImage)
             else
@@ -281,7 +283,7 @@ end
 
 -- throws Exception
 function ImageCopyUtil:createImageScale(originalImage, canvasScale, resize)
-        if not self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) then
+        if not (self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) then
             self.logUtil:putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
             return originalImage
         end
@@ -299,8 +301,8 @@ function ImageCopyUtil:createImageScale(originalImage, canvasScale, resize)
         if image:isMutable() then
             local originalImageData = (originalImage:getImage()):getImageData()
             local mutableImage2 = image
-            local halfWidthDelta = (newWidth - originalImage:getWidth()) / 2
-            local halfHeightDelta = (newHeight - originalImage:getHeight()) / 2
+            local halfWidthDelta = java_idiv((newWidth - originalImage:getWidth()), 2)
+            local halfHeightDelta = java_idiv((newHeight - originalImage:getHeight()), 2)
             local originalPixelArray = java_typed_array("I", java_new_array(0, originalImage:getWidth() * originalImage:getHeight()))
             local newPixelArray = java_typed_array("I", java_new_array(0, image:getWidth() * image:getHeight()))
             local width = originalImage:getWidth()
@@ -318,8 +320,8 @@ function ImageCopyUtil:createImageScale(originalImage, canvasScale, resize)
         else
             local originalImmutableImage = image
             local originalImageData = (originalImage:getImage()):getImageData()
-            local halfWidthDelta = (newWidth - originalImage:getWidth()) / 2
-            local halfHeightDelta = (newHeight - originalImage:getHeight()) / 2
+            local halfWidthDelta = java_idiv((newWidth - originalImage:getWidth()), 2)
+            local halfHeightDelta = java_idiv((newHeight - originalImage:getHeight()), 2)
             local originalPixelArray = java_typed_array("I", java_new_array(0, originalImage:getWidth() * originalImage:getHeight()))
             local newPixelArray = java_typed_array("I", java_new_array(0, image:getWidth() * image:getHeight()))
             local width = originalImage:getWidth()

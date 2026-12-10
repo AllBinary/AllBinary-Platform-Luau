@@ -69,6 +69,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -146,7 +148,7 @@ TempExplosionWeaponLayer.javaClassName = "org.allbinary.game.layer.weapon.TempEx
 setmetatable(TempExplosionWeaponLayer, {__index = SimpleWeaponLayer})
 
 function TempExplosionWeaponLayer:_init_fields()
-    self.weaponProperties = WeaponProperties.new(-1, -1, 0, 1000, 0)
+    self.weaponProperties = WeaponProperties.new(-1, -1, 0, 1000, (JR.band(java_int(0) + 0x8000, 0xFFFF) - 0x8000))
     self.timeDelayHelper = TimeDelayHelper.new(0)
 end
 
@@ -170,7 +172,7 @@ end
 function TempExplosionWeaponLayer:processTick(allBinaryLayerManager)
         if self.timeDelayHelper:isTime(GameTickTimeDelayHelperFactory.getInstance().startTime) then
             self:getCollidableInferface():collide(self, self)
-            self.totalDamage = self:getInitDamage() + 1
+            self.totalDamage = JR.add(self:getInitDamage(), 1)
         end
         java_super(SimpleWeaponLayer, "processTick", 1)(self, allBinaryLayerManager)
 end

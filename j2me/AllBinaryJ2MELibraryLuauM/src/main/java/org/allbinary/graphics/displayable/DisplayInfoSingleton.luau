@@ -47,8 +47,10 @@ local ScalableListener = java_lazy("org.allbinary.graphics.displayable.ScalableL
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -192,8 +194,8 @@ function DisplayInfoSingleton:setLastSizeForce(aLastWidth, aLastHeight, reason)
         self.logUtil:putF(tostring(stringMaker:append(self.FULL_WIDTH):appendint(aFullWidth):append(self.FULL_HEIGHT):appendint(aFullHeight):append(tostring(self))), self, self.SET_LAST_SIZE_METHOD_NAME)
         local operatingSystemInterface = OperatingSystemFactory.getInstance():getOperatingSystemInstance()
         if operatingSystemInterface:isOverScan() then
-            aLastWidth = aLastWidth * operatingSystemInterface:getOverScanXPercent() / 100
-            aLastHeight = aLastHeight * operatingSystemInterface:getOverScanYPercent() / 100
+            aLastWidth = java_idiv(aLastWidth * operatingSystemInterface:getOverScanXPercent(), 100)
+            aLastHeight = java_idiv(aLastHeight * operatingSystemInterface:getOverScanYPercent(), 100)
         end
         if operatingSystemInterface:isScalable() then
             if self:isPortraitWH(aLastWidth, aLastHeight) then
@@ -273,7 +275,7 @@ function DisplayInfoSingleton:process()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.FIRE_METHOD_NAME, e)
         end
 end
@@ -289,7 +291,7 @@ function DisplayInfoSingleton:processForced()
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.FIRE_METHOD_NAME, e)
         end
 end
@@ -305,13 +307,13 @@ function DisplayInfoSingleton:update(displayable, reason)
         if aLastWidth > 0 and aLastHeight > 0 then
             local features = Features.getInstance()
             local openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-            if not features:isDefault(openGLFeatureFactory.OPENGL) or self.last[self.WIDTH + 1] ~= aLastWidth or self.last[self.HEIGHT + 1] ~= aLastHeight then
+            if not (features:isDefault(openGLFeatureFactory.OPENGL)) or self.last[self.WIDTH + 1] ~= aLastWidth or self.last[self.HEIGHT + 1] ~= aLastHeight then
                 stringMaker:delete(0, stringMaker:length())
                 self.logUtil:putF(tostring(stringMaker:append(self.UPDATE_FROM_ORIENTATION_CHANGE)), self, self.commonStrings.UPDATE)
                 local operatingSystemInterface = OperatingSystemFactory.getInstance():getOperatingSystemInstance()
                 if operatingSystemInterface:isOverScan() then
-                    aLastWidth = aLastWidth * operatingSystemInterface:getOverScanXPercent() / 100
-                    aLastHeight = aLastHeight * operatingSystemInterface:getOverScanYPercent() / 100
+                    aLastWidth = java_idiv(aLastWidth * operatingSystemInterface:getOverScanXPercent(), 100)
+                    aLastHeight = java_idiv(aLastHeight * operatingSystemInterface:getOverScanYPercent(), 100)
                 end
                 if operatingSystemInterface:isScalable() then
                     if self:isPortraitWH(aLastWidth, aLastHeight) then

@@ -158,7 +158,7 @@ function PersistentInputMapping:init(abeClientInformation)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
             self.inputPersistance:deleteRecoreStore(abeClientInformation)
             self:setDefault(abeClientInformation)

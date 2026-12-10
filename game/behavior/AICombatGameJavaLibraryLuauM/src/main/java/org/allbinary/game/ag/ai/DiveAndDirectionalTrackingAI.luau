@@ -102,6 +102,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -228,7 +230,7 @@ function DiveAndDirectionalTrackingAI:processAI(allBinaryLayerManager)
             self:init()
             self.velocityInterface:zero()
         end
-        if not self.diveP then
+        if not (self.diveP) then
             self:target(allBinaryLayerManager)
         else
             self:dive()
@@ -279,7 +281,7 @@ function DiveAndDirectionalTrackingAI:target(allBinaryLayerManager)
                 self.directionOfTarget = directionFactory.RIGHT
             end
         end
-        if not self.initialDropped and self.directionOfTarget ~= directionFactory.NOT_BORDERED_WITH then
+        if not (self.initialDropped) and self.directionOfTarget ~= directionFactory.NOT_BORDERED_WITH then
             self:drop()
         end
         if self.initialDropped then
@@ -398,25 +400,25 @@ java_overload(DiveAndDirectionalTrackingAI, "drop", 0)
 
 function DiveAndDirectionalTrackingAI:isBeyondTarget()
         if self.directionOfTarget == self.directionFactory.DOWN then
-            if self:getOwnerLayerInterface():getYP() > self.lastTrackingLayerInterface:getYP() + self.MIN_DISTANCE then
+            if self:getOwnerLayerInterface():getYP() > JR.add(self.lastTrackingLayerInterface:getYP(), self.MIN_DISTANCE) then
                 return true
             else
                 return false
             end
         elseif self.directionOfTarget == self.directionFactory.UP then
-            if self:getOwnerLayerInterface():getYP() < self.lastTrackingLayerInterface:getYP() + self.MIN_DISTANCE then
+            if self:getOwnerLayerInterface():getYP() < JR.add(self.lastTrackingLayerInterface:getYP(), self.MIN_DISTANCE) then
                 return true
             else
                 return false
             end
         elseif self.directionOfTarget == self.directionFactory.RIGHT then
-            if self:getOwnerLayerInterface():getXP() > self.lastTrackingLayerInterface:getXP() + self.MIN_DISTANCE then
+            if self:getOwnerLayerInterface():getXP() > JR.add(self.lastTrackingLayerInterface:getXP(), self.MIN_DISTANCE) then
                 return true
             else
                 return false
             end
         elseif self.directionOfTarget == self.directionFactory.LEFT then
-            if self:getOwnerLayerInterface():getXP() < self.lastTrackingLayerInterface:getXP() + self.MIN_DISTANCE then
+            if self:getOwnerLayerInterface():getXP() < JR.add(self.lastTrackingLayerInterface:getXP(), self.MIN_DISTANCE) then
                 return true
             else
                 return false

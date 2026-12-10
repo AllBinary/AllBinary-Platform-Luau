@@ -95,12 +95,12 @@ end
 function TouchButtonFactory:toggle(save, list)
         if list ~= BasicArrayListUtil.getInstance():getImmutableInstance() then
             self.savedList = list
-            if not self.saved then
+            if not (self.saved) then
                 self.list = self.savedList
             end
         else
             if save then
-                if not self.saved then
+                if not (self.saved) then
                     self.saved = true
                     self.savedList = self.list
                     self.list = self.LIST

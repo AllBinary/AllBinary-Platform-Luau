@@ -143,7 +143,7 @@ end
 
 
 function PathUtil:adjustStart(path)
-        if not self:isValidStart(path) then
+        if not (self:isValidStart(path)) then
             path = tostring(self.abPathData.SEPARATOR) .. path
         end
         return path
@@ -151,7 +151,7 @@ end
 
 
 function PathUtil:adjustEnd(path)
-        if not self:isValidEnd(path) then
+        if not (self:isValidEnd(path)) then
             path = path .. tostring(self.abPathData.SEPARATOR)
         end
         return path

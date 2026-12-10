@@ -86,6 +86,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -232,7 +234,7 @@ function CustomTextBox:keyPressedByDevice(keyCode, deviceId)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.KEY_PRESSED, e)
         end
 end
@@ -248,10 +250,10 @@ function CustomTextBox:paint(graphics)
         graphics:setColor(self.backgroundColor)
         graphics:fillRect(0, 0, self.displayInfo:getLastWidth(), self.displayInfo:getLastHeight())
         graphics:setColor(self.foregroundColor)
-        if not J2MEUtil.isJ2ME() then
+        if not (J2MEUtil.isJ2ME()) then
             graphics:drawString(self:getTitle(), 8, 1, 0)
         end
-        self:paintXY(graphics, 8, graphics:getFont():getHeight() + 2)
+        self:paintXY(graphics, 8, JR.add(graphics:getFont():getHeight(), 2))
         java_super(GameCommandCanvas, "paint", 1)(self, graphics)
 end
 java_overload(CustomTextBox, "paint", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "Graphics")) end)

@@ -148,7 +148,7 @@ end
 
 function InputMapping:add(input, mappedToInput)
         local list = self:getMappedInput(input)
-        if not list:contains(mappedToInput) then
+        if not (list:contains(mappedToInput)) then
             list:add(mappedToInput)
             self.mappedList:add(mappedToInput)
         end

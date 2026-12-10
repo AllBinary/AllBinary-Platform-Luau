@@ -103,6 +103,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -237,7 +239,7 @@ java_overload(ScrollCurrentSelectionForm, "updateMeasurement", 1, function(java_
 
 
 function ScrollCurrentSelectionForm:processTempHorizontalForm()
-        self.dx = self.x - 30 + (JR.arshift(self.rectangle:getWidth(), 1))
+        self.dx = JR.add(self.x - 30, (JR.arshift(self.rectangle:getWidth(), 1)))
         self.dy = self.y
 end
 java_overload(ScrollCurrentSelectionForm, "processTempHorizontalForm", 0)
@@ -249,10 +251,10 @@ function ScrollCurrentSelectionForm:processHorizontalForm()
         local item = nil
         for index = 0, size - 1 do
             item = self:get(index)
-            totalWidth = totalWidth + (item:getMinimumWidth() + self.border)
+            totalWidth = totalWidth + (JR.add(item:getMinimumWidth(), self.border))
         end
-        self.dx = self.x + (JR.arshift(self.rectangle:getWidth(), 1)) - (JR.arshift(totalWidth, 1))
-        self.dy = self.y + (JR.arshift(self.rectangle:getHeight(), 1))
+        self.dx = JR.add(self.x, (JR.arshift(self.rectangle:getWidth(), 1))) - (JR.arshift(totalWidth, 1))
+        self.dy = JR.add(self.y, (JR.arshift(self.rectangle:getHeight(), 1)))
         if self.moveForSmallScreen then
             local maxTitleHeight = 175
             if self.dy < maxTitleHeight then
@@ -272,11 +274,11 @@ function ScrollCurrentSelectionForm:processVerticalForm()
             if self.maxWidth < item2:getMinimumWidth() then
                 self.maxWidth = item2:getMinimumWidth()
             end
-            totalHeight = totalHeight + (item2:getMinimumHeight() + self.border)
+            totalHeight = totalHeight + (JR.add(item2:getMinimumHeight(), self.border))
         end
-        self.dx = ((self.rectangle:getWidth() - self.maxWidth) / 2)
+        self.dx = (java_idiv((self.rectangle:getWidth() - self.maxWidth), 2))
         if self:size() > 0 then
-            self.dy = self.y + ((self.rectangle:getHeight() - totalHeight) / 2)
+            self.dy = JR.add(self.y, (java_idiv((self.rectangle:getHeight() - totalHeight), 2)))
             if self.moveForSmallScreen then
                 local maxTitleHeight = 175
                 if self.dy < maxTitleHeight then
@@ -303,7 +305,7 @@ java_overload(ScrollCurrentSelectionForm, "getXHorizontalForm", 4, function(java
 
 
 function ScrollCurrentSelectionForm:getXVerticalForm(index, item, dx, dy)
-        return self:getDiffX(item) + self.halfBorder
+        return JR.add(self:getDiffX(item), self.halfBorder)
 end
 java_overload(ScrollCurrentSelectionForm, "getXVerticalForm", 4, function(java_a1, java_a2, java_a3, java_a4) return true and type(java_a1) == "number" and (java_a2 == nil or java_is(java_a2, "ABCustomItem")) and type(java_a3) == "number" and type(java_a4) == "number" end)
 
@@ -357,7 +359,7 @@ function ScrollCurrentSelectionForm:paint(graphics)
         end)
         if not try_ok then
             local e = try_error
-            if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
             self.logUtil:put(self.commonStrings.EXCEPTION, self, self.canvasStrings.PAINT, e)
         end
 end

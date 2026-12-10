@@ -66,9 +66,9 @@ function TouchButtonLocationHelper._jinit(self)
         local displayInfo = DisplayInfoSingleton.getInstance()
         self.totalColumns = math.floor((displayInfo:getLastWidth() + 0.0) / (buttonSize + 0.0) + 0.5)
         self.totalRows = math.floor((displayInfo:getLastHeight() + 0.0) / (buttonSize + 0.0) + 0.5)
-        self.columnsRemainder = displayInfo:getLastWidth() % buttonSize
+        self.columnsRemainder = math.fmod(displayInfo:getLastWidth(), buttonSize)
         self.columnsRemainderHalf = (JR.arshift(self.columnsRemainder, 1))
-        self.rowsRemainder = displayInfo:getLastHeight() % buttonSize
+        self.rowsRemainder = math.fmod(displayInfo:getLastHeight(), buttonSize)
         self.rowsRemainderHalf = (JR.arshift(self.rowsRemainder, 1))
     return self
 end

@@ -81,6 +81,8 @@ local function java_is(object, name)
 end
 
 local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
     local init = rawget(base, "_jinit")
     if init ~= nil then return init(self, ...) end
     if base.new ~= nil then
@@ -216,8 +218,8 @@ java_overload(AllBinarySpriteRotationAnimationFactory, "init", 2, function(java_
 
 function AllBinarySpriteRotationAnimationFactory:initWH(dx, dy)
         self:init(dx, dy)
-        self.animationFactoryInitializationVisitor.dx = self.animationFactoryInitializationVisitor.dx + (-self.animationFactoryInitializationVisitor.width / 5)
-        self.animationFactoryInitializationVisitor.dy = self.animationFactoryInitializationVisitor.dy + (-self.animationFactoryInitializationVisitor.height / 5)
+        self.animationFactoryInitializationVisitor.dx = JR.add(self.animationFactoryInitializationVisitor.dx, (-self.animationFactoryInitializationVisitor.width / 5))
+        self.animationFactoryInitializationVisitor.dy = JR.add(self.animationFactoryInitializationVisitor.dy, (-self.animationFactoryInitializationVisitor.height / 5))
 end
 java_overload(AllBinarySpriteRotationAnimationFactory, "initWH", 2, function(java_a1, java_a2) return true and type(java_a1) == "number" and type(java_a2) == "number" end)
 

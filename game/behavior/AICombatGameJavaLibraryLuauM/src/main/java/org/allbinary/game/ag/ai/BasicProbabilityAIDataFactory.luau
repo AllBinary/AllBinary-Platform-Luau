@@ -31,8 +31,10 @@ local InputProbability = java_lazy("org.allbinary.game.ag.ai.InputProbability")
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
     end
     return array
 end
@@ -75,7 +77,7 @@ end
 
 
 function BasicProbabilityAIDataFactory:getInstance()
-        local likelyhoodIntegerArray = java_new_array(nil, Canvas.KEY_NUM9 + 1, 2)
+        local likelyhoodIntegerArray = java_new_array(nil, JR.add(Canvas.KEY_NUM9, 1), 2)
         local smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
         likelyhoodIntegerArray[Canvas.UP + 1][1] = smallIntegerSingletonFactory:getAt(0)
         likelyhoodIntegerArray[Canvas.UP + 1][2] = smallIntegerSingletonFactory:getAt(10)
@@ -91,7 +93,7 @@ function BasicProbabilityAIDataFactory:getInstance()
         likelyhoodIntegerArray[Canvas.KEY_NUM9 + 1][2] = smallIntegerSingletonFactory:getAt(30)
         likelyhoodIntegerArray[Canvas.KEY_NUM1 + 1][1] = smallIntegerSingletonFactory:getAt(30)
         likelyhoodIntegerArray[Canvas.KEY_NUM1 + 1][2] = smallIntegerSingletonFactory:getAt(40)
-        local repeatLikelyhoodIntegerArray = java_new_array(nil, Canvas.KEY_NUM9 + 1)
+        local repeatLikelyhoodIntegerArray = java_new_array(nil, JR.add(Canvas.KEY_NUM9, 1))
         repeatLikelyhoodIntegerArray[Canvas.UP + 1] = smallIntegerSingletonFactory:getAt(0)
         repeatLikelyhoodIntegerArray[Canvas.DOWN + 1] = smallIntegerSingletonFactory:getAt(0)
         repeatLikelyhoodIntegerArray[Canvas.LEFT + 1] = smallIntegerSingletonFactory:getAt(0)
